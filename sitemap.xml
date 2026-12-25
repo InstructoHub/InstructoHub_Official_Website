@@ -4,22 +4,22 @@
 
   <url>
        <loc>https://www.instructohub.com/</loc>
-       <lastmod>2026-09-09T09:20:48+00:00</lastmod>
+       <lastmod>2026-12-24T00:00:00+00:00</lastmod>
        <priority>1.0000</priority>
   </url>
   <url>
        <loc>https://www.instructohub.com/AI-First-LMS</loc>
-       <lastmod>2026-09-09T09:20:48+00:00</lastmod>
+       <lastmod>2026-12-24T00:00:00+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://www.instructohub.com/Advanced-Features</loc>
-       <lastmod>2026-09-09T09:20:48+00:00</lastmod>
+       <lastmod>2026-12-24T00:00:00+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://www.instructohub.com/AI-Suite</loc>
-       <lastmod>2026-09-09T09:20:48+00:00</lastmod>
+       <lastmod>2026-12-24T00:00:00+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
@@ -29,12 +29,12 @@
   </url>
   <url>
        <loc>https://www.instructohub.com/Pricing</loc>
-       <lastmod>2026-09-09T09:20:48+00:00</lastmod>
+       <lastmod>2026-12-24T00:00:00+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://www.instructohub.com/About</loc>
-       <lastmod>2026-09-09T09:20:48+00:00</lastmod>
+       <lastmod>2026-12-24T00:00:00+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
@@ -54,7 +54,12 @@
   </url>
   <url>
        <loc>https://www.instructohub.com/register</loc>
-       <lastmod>2026-09-09T09:20:48+00:00</lastmod>
+       <lastmod>2026-12-24T00:00:00+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://www.instructohub.com/blogs/</loc>
+       <lastmod>2026-12-24T00:00:00+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>

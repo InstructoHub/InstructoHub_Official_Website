@@ -2,7 +2,10 @@
 # https://www.instructohub.com
 
 # Allow all search engines
+# The site menu and footer load from /private/, so those two files stay open
 User-agent: *
+Allow: /private/header.html
+Allow: /private/footer.html
 Disallow: /private/
 Allow: /
 
@@ -13,17 +16,25 @@ Crawl-delay: 10
 Sitemap: https://www.instructohub.com/sitemap.xml
 
 User-agent: GPTBot
+Allow: /private/header.html
+Allow: /private/footer.html
 Disallow: /private/
 Allow: /
 
 User-agent: OAI-SearchBot
+Allow: /private/header.html
+Allow: /private/footer.html
 Disallow: /private/
 Allow: /
 
 User-agent: ChatGPT-User
+Allow: /private/header.html
+Allow: /private/footer.html
 Disallow: /private/
 Allow: /
 
 User-agent: Google-Extended
+Allow: /private/header.html
+Allow: /private/footer.html
 Disallow: /private/
 Allow: /

@@ -4,9 +4,9 @@ window.Launch = (() => {
   const KEY = "ih-launch";
   const palettes = [["Orange and teal", "#e16b3b", "#1b3942"], ["Yellow and navy", "#f2b705", "#14284b"], ["Green and forest", "#3fa66a", "#123524"], ["Sky and indigo", "#4aa8e0", "#2a2460"], ["Red and charcoal", "#c8323c", "#26262b"]];
   const kinds = {
-    School: ["Sunrise Academy", [["calculator", "Class 8 Mathematics"], ["leaf", "Class 9 Science"], ["globe", "Social Science"]]],
-    College: ["Sunrise College", [["flask-conical", "Engineering Chemistry"], ["cog", "Machine Design"], ["cpu", "Computer Programming"]]],
-    Business: ["Sunrise Industries", [["user-check", "New Joiner Onboarding"], ["shield-check", "Workplace Safety"], ["handshake", "Customer Service"]]]
+    School: ["Your Institution", [["calculator", "Class 8 Mathematics"], ["leaf", "Class 9 Science"], ["globe", "Social Science"]]],
+    College: ["Your Institution", [["flask-conical", "Engineering Chemistry"], ["cog", "Machine Design"], ["cpu", "Computer Programming"]]],
+    Business: ["Your Company", [["user-check", "New Joiner Onboarding"], ["shield-check", "Workplace Safety"], ["handshake", "Customer Service"]]]
   };
   const all = sel => document.querySelectorAll(sel);
   const textOn = hex => {

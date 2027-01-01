@@ -1,5 +1,6 @@
 # Copies private/header.html and private/footer.html into every page,
-# so the menu and footer are edited in one place only.
+# so the menu and footer are edited in one place only, then rebuilds the one
+# styling file, assets/css/site.css, from the classes used in the pages.
 name: Put the shared header and footer into every page
 
 on:
@@ -8,7 +9,10 @@ on:
     branches: [main]
     paths:
       - "**.html"
+      - "assets/js/**"
       - "tools/build-pages.js"
+      - "tools/build-css.js"
+      - "tools/css/**"
       - ".github/workflows/build-pages.yml"
 
 permissions:
@@ -26,17 +30,19 @@ jobs:
       - uses: actions/checkout@v5
       - name: Write the header and footer into the pages
         run: node tools/build-pages.js
+      - name: Rebuild the styling file
+        run: node tools/build-css.js
       - name: Save and publish if something changed
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet; then
-            echo "Every page already has the current header and footer"
+            echo "Every page is already up to date"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Update header and footer in every page"
+          git commit -am "Update shared header, footer and styling"
           git pull --rebase origin main
           git push origin HEAD:main
           # A push made by this job may not start a website build, so ask for one.

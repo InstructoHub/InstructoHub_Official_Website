@@ -1,0 +1,50 @@
+# Copies the feature list from the Google Sheet into Advanced-Features.html,
+# so search engines can read it. Runs daily at about 2:47 AM India time.
+name: Update features page from Google Sheet
+
+on:
+  schedule:
+    - cron: "17 21 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Update even if the sheet has lost more than half its features"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/update-features.yml"
+      - "tools/update-features.js"
+      - "assets/js/feature-list.js"
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-features
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Write the sheet's features into the page
+        run: node tools/update-features.js ${{ inputs.force && '--force' || '' }}
+      - name: Save and publish if something changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then
+            echo "Nothing to publish"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update features page from Google Sheet"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # A push made by this job may not start a website build, so ask for one.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"

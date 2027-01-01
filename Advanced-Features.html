@@ -136,30 +136,15 @@
           new Date().getFullYear();
       });
   </script>
-  <style>
-    #page-loader {
-      z-index: 50;
-    }
-
-    .loader-spinner {
-      border-top-color: #e16b3b;
-      border-right-color: transparent;
-      border-bottom-color: transparent;
-      border-left-color: transparent;
-    }
-  </style>
 </head>
 
 <body class="min-h-screen flex flex-col text-secondary">
-  <div id="page-loader" class="fixed inset-0 bg-white flex items-center justify-center transition-opacity duration-300">
-    <div class="loader-spinner w-16 h-16 border-4 rounded-full animate-spin"></div>
-  </div>
   <div class="w-full">
     <div class="h-12 md:block hidden"></div>
     <div class="h-16"></div>
   </div>
   <div id="header-placeholder"></div>
-  <main id="main-content" class="hidden">
+  <main id="main-content">
     <section class="py-20 bg-neutral-50 border-t border-neutral-200">
       <div class="container mx-auto px-4">
         <div class="text-center max-w-5xl mx-auto mb-16">
@@ -351,10 +336,10 @@
             <h3 class="text-lg font-semibold text-secondary mb-4">
               Core Platform Capabilities
             </h3>
-            <nav id="sidebar-nav" class="flex flex-col space-y-2"></nav>
+            <nav id="sidebar-nav" class="flex flex-col space-y-2"><!-- features-sidebar:start --><!-- features-sidebar:end --></nav>
           </aside>
           <div class="lg:col-span-3">
-            <div id="features-container" class="space-y-20"></div>
+            <div id="features-container" class="space-y-20"><!-- features:start --><!-- features:end --></div>
           </div>
         </div>
       </div>
@@ -586,6 +571,9 @@
       </button>
     </div>
   </div>
+  <!-- The list between the "features" markers is written by tools/update-features.js. Edit the Google Sheet, not this page. -->
+  <!-- features-data:start --><!-- features-data:end -->
+  <script src="/assets/js/feature-list.js"></script>
   <script>
     let globalFeatureList = [];
     let currentFeatureIndex = 0;
@@ -657,135 +645,44 @@
     document.addEventListener("DOMContentLoaded", function () {
       lucide.createIcons();
     });
-    function slugify(text) {
-      return text
-        .toLowerCase()
-        .replace(/ & /g, "-")
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-+|-+$/g, "");
-    }
-    function createFeatureItem(feature, globalIndex) {
-      return `
-            <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors" 
-                 onClick="openModal(${globalIndex})">
-              <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
-                <i data-lucide="${feature.icon}" class="w-5 h-5 text-brand"></i>
-                <span>${feature.name}</span>
-              </h4>
-              <p class="text-secondary/70 pl-7 text-sm">
-                ${feature.description}
-              </p>
-            </div>
-        `;
-    }
-    function createModule(module) {
-      return `
-            <div>
-              <h3 class="text-2xl font-semibold text-secondary mb-6 border-b border-neutral-200 pb-3">
-                ${module.title}
-              </h3>
-              <div class="grid md:grid-cols-2 gap-x-8 gap-y-6" id="module-${slugify(module.title)}">
-                </div>
-            </div>
-        `;
-    }
-    function createCategoryArticle(category) {
-      const slug = slugify(category.title);
-      const iconMap = {
-        "Administration & Management": "server-cog",
-        "Content & Course Management": "book-open-check",
-        "AI-Powered Suite": "sparkles",
-        "Assessment & Grading": "graduation-cap",
-        "Communication & Collaboration": "message-circle",
-        "Analytics & Reporting": "pie-chart",
-        "User Experience & Integrations": "globe-2",
-      };
-      const categoryIcon = iconMap[category.title] || "folder";
-      const modulesHtml = category.modules.map(createModule).join("");
-      return `
-            <article id="${slug}">
-              <div class="flex items-center gap-4 mb-5">
-                <div class="bg-brand/10 text-brand p-3 rounded-lg inline-block">
-                  <i data-lucide="${categoryIcon}" class="w-8 h-8"></i>
-                </div>
-                <h2 class="text-3xl font-bold text-secondary">
-                  ${category.title}
-                </h2>
-              </div>
-              <p class="text-lg text-secondary/70 mb-10">
-                ${category.description}
-              </p>
-              <div class="space-y-12">
-                ${modulesHtml}
-              </div>
-            </article>
-        `;
-    }
-    function createSidebarLink(category) {
-      const slug = slugify(category.title);
-      return `
-            <a href="#${slug}" class="font-medium text-secondary/70 hover:text-brand border-l-2 border-transparent hover:border-brand pl-3 transition-all">
-              ${category.title}
-            </a>
-        `;
-    }
-    function hideLoaderAndShowContent() {
-      document.getElementById("page-loader").classList.add("opacity-0");
-      setTimeout(() => {
-        document.getElementById("page-loader").classList.add("hidden");
-        document.getElementById("main-content").classList.remove("hidden");
-      }, 300);
+    // Shows the list already written in the page, then refreshes it from the Google Sheet.
+    function showFeatures(categories) {
+      const html = FeatureList.render(categories);
+      document.getElementById("features-container").innerHTML = html.main;
+      document.getElementById("sidebar-nav").innerHTML = html.sidebar;
+      lucide.createIcons();
+      initScrollInteractions();
     }
     async function loadFeatures() {
       const apiUrl = "https://script.google.com/macros/s/AKfycbySeZNvKzuOOpfVPDwi5sU7-qK6NNM6W0_NDkvY1GcAnhGVaiw9ALuJm5bKwwK8qrUEUw/exec";
-      const featuresContainer = document.getElementById("features-container");
-      const sidebarNav = document.getElementById("sidebar-nav");
+      const saved = JSON.parse(document.getElementById("features-data")?.textContent || "null");
+      if (saved) {
+        globalFeatureList = FeatureList.flatten(saved);
+        initScrollInteractions();
+      } else {
+        document.getElementById("features-container").innerHTML = '<p class="text-secondary/70 text-center text-xl">Loading features...</p>';
+      }
       try {
         const response = await fetch(apiUrl);
         if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-        const data = await response.json();
-        const categories = data.categories;
-        featuresContainer.innerHTML = "";
-        sidebarNav.innerHTML = "";
-        globalFeatureList = [];
-        const mainContentHtml = categories.map(createCategoryArticle).join("");
-        featuresContainer.innerHTML = mainContentHtml;
-        const sidebarHtml = categories.map(createSidebarLink).join("");
-        sidebarNav.innerHTML = sidebarHtml;
-        let globalIndex = 0;
-        categories.forEach(category => {
-          category.modules.forEach(module => {
-            const moduleContainer = document.getElementById(`module-${slugify(module.title)}`);
-            let moduleFeaturesHtml = "";
-            module.features.forEach(feature => {
-              const extendedFeature = {
-                ...feature,
-                categoryName: category.title,
-                moduleName: module.title
-              };
-              globalFeatureList.push(extendedFeature);
-              moduleFeaturesHtml += createFeatureItem(extendedFeature, globalIndex);
-              globalIndex++;
-            });
-            if (moduleContainer) {
-              moduleContainer.innerHTML = moduleFeaturesHtml;
-            }
-          });
-        });
-        lucide.createIcons();
-        initScrollInteractions();
-        hideLoaderAndShowContent();
+        const { categories } = await response.json();
+        FeatureList.check(categories);
+        if (!saved || FeatureList.render(saved).main !== FeatureList.render(categories).main) {
+          showFeatures(categories);
+        }
+        globalFeatureList = FeatureList.flatten(categories);
       } catch (error) {
         console.error("Error loading features data:", error);
-        featuresContainer.innerHTML = '<p class="text-danger-dark text-center text-xl">Failed to load features. Please try again later.</p>';
-        hideLoaderAndShowContent();
+        if (!saved) {
+          document.getElementById("features-container").innerHTML = '<p class="text-danger-dark text-center text-xl">Failed to load features. Please try again later.</p>';
+        }
       }
     }
     function initScrollInteractions() {
       const sections = document.querySelectorAll("article[id]");
       const navLinks = document.querySelectorAll("aside nav a");
       if (window.featureObserver) {
-        sections.forEach((section) => window.featureObserver.unobserve(section));
+        window.featureObserver.disconnect();
       }
       const observer = new IntersectionObserver(
         (entries) => {

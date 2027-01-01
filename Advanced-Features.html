@@ -336,10 +336,933 @@
             <h3 class="text-lg font-semibold text-secondary mb-4">
               Core Platform Capabilities
             </h3>
-            <nav id="sidebar-nav" class="flex flex-col space-y-2"><!-- features-sidebar:start --><!-- features-sidebar:end --></nav>
+            <nav id="sidebar-nav" class="flex flex-col space-y-2"><!-- features-sidebar:start -->
+              <a href="#administration-management" class="font-medium text-secondary/70 hover:text-brand border-l-2 border-transparent hover:border-brand pl-3 transition-all">Administration &amp; Management</a>
+              <a href="#course-development-management" class="font-medium text-secondary/70 hover:text-brand border-l-2 border-transparent hover:border-brand pl-3 transition-all">Course Development &amp; Management</a>
+              <a href="#ai-powered-education-suite" class="font-medium text-secondary/70 hover:text-brand border-l-2 border-transparent hover:border-brand pl-3 transition-all">AI-Powered Education Suite</a>
+              <a href="#assessment-grading" class="font-medium text-secondary/70 hover:text-brand border-l-2 border-transparent hover:border-brand pl-3 transition-all">Assessment &amp; Grading</a>
+              <a href="#communication-collaboration" class="font-medium text-secondary/70 hover:text-brand border-l-2 border-transparent hover:border-brand pl-3 transition-all">Communication &amp; Collaboration</a>
+              <a href="#analytics-reporting" class="font-medium text-secondary/70 hover:text-brand border-l-2 border-transparent hover:border-brand pl-3 transition-all">Analytics &amp; Reporting</a>
+              <a href="#user-experience-integrations" class="font-medium text-secondary/70 hover:text-brand border-l-2 border-transparent hover:border-brand pl-3 transition-all">User Experience &amp; Integrations</a>
+              <!-- features-sidebar:end --></nav>
           </aside>
           <div class="lg:col-span-3">
-            <div id="features-container" class="space-y-20"><!-- features:start --><!-- features:end --></div>
+            <div id="features-container" class="space-y-20"><!-- features:start -->
+          <article id="administration-management">
+            <div class="flex items-center gap-4 mb-5">
+              <div class="bg-brand/10 text-brand p-3 rounded-lg inline-block">
+                <i data-lucide="server-cog" class="w-8 h-8"></i>
+              </div>
+              <h2 class="text-3xl font-bold text-secondary">Administration &amp; Management</h2>
+            </div>
+            <p class="text-lg text-secondary/70 mb-10">Robust tools for global platform oversight, multi-tenancy, and individual institution management. Control everything from branding and security to users and system health.</p>
+            <div class="space-y-12">
+            <div>
+              <h3 class="text-2xl font-semibold text-secondary mb-6 border-b border-neutral-200 pb-3">Platform &amp; Tenant Management</h3>
+              <div class="grid md:grid-cols-2 gap-x-8 gap-y-6" id="module-platform-tenant-management">
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(0)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="server" class="w-5 h-5 text-brand"></i>
+                    <span>Create new tenants</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Create isolated tenant environments with unique subdomains.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(1)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="copy" class="w-5 h-5 text-brand"></i>
+                    <span>Tenant database management</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Copy configurations from existing tenants to new ones.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(2)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="toggle-right" class="w-5 h-5 text-brand"></i>
+                    <span>Tenant activation/deactivation</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Control tenant access without deleting data.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(3)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="trash-2" class="w-5 h-5 text-brand"></i>
+                    <span>Delete tenant</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Remove inactive or terminated tenants from the system.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(4)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="heart-pulse" class="w-5 h-5 text-brand"></i>
+                    <span>Tenant health monitoring</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">View infrastructure health status and ensure smooth operation.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(5)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="puzzle" class="w-5 h-5 text-brand"></i>
+                    <span>Global plugin management</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Install or uninstall plugins across all tenants or selectively.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(6)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="arrow-up-circle" class="w-5 h-5 text-brand"></i>
+                    <span>System-wide upgrades</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Upgrade all or selective tenants to the latest platform version.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(7)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="save" class="w-5 h-5 text-brand"></i>
+                    <span>Tenant Statistics</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">View tenant stats including total, active, and master tenant</p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-2xl font-semibold text-secondary mb-6 border-b border-neutral-200 pb-3">User Management</h3>
+              <div class="grid md:grid-cols-2 gap-x-8 gap-y-6" id="module-user-management">
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(8)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="user-plus" class="w-5 h-5 text-brand"></i>
+                    <span>Create users</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Add new users with email, name &amp; password. Supports bulk upload via CSV.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(9)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="key" class="w-5 h-5 text-brand"></i>
+                    <span>Tenant Admin credential generation</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Generate admin credentials for new tenants.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(10)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="user-check" class="w-5 h-5 text-brand"></i>
+                    <span>Edit users</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Modify user profile fields, roles, and access permissions.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(11)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="user-minus" class="w-5 h-5 text-brand"></i>
+                    <span>Delete users</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Remove users and revoke course access.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(12)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="user-cog" class="w-5 h-5 text-brand"></i>
+                    <span>Role assignment</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Assign student, teacher, and admin roles to users.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(13)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="users" class="w-5 h-5 text-brand"></i>
+                    <span>Bulk operations</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Perform mass user operations including enrollment and role changes.</p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-2xl font-semibold text-secondary mb-6 border-b border-neutral-200 pb-3">Branding &amp; System Configuration</h3>
+              <div class="grid md:grid-cols-2 gap-x-8 gap-y-6" id="module-branding-system-configuration">
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(14)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="palette" class="w-5 h-5 text-brand"></i>
+                    <span>Brand configuration</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Configure branding colors, logos, and login page design.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(15)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="wand-2" class="w-5 h-5 text-brand"></i>
+                    <span>AI-powered theming</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Use AI to generate brand-appropriate color schemes.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(16)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="image" class="w-5 h-5 text-brand"></i>
+                    <span>Logo management</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Upload and manage tenant-specific logos.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(17)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="monitor" class="w-5 h-5 text-brand"></i>
+                    <span>Login page design</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Customize tenant login page appearance.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(18)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="languages" class="w-5 h-5 text-brand"></i>
+                    <span>Language localization</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Define site-wide language packs for tenant-level localization.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(19)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="layout-grid" class="w-5 h-5 text-brand"></i>
+                    <span>Dashboard configuration</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Manage dashboard blocks with role-based permissions.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(20)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="panel-left" class="w-5 h-5 text-brand"></i>
+                    <span>Navigation control</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Configure left sidebar navigation per role.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(21)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="mail" class="w-5 h-5 text-brand"></i>
+                    <span>SMTP configuration</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Set up tenant-specific email settings.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(22)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="zap" class="w-5 h-5 text-brand"></i>
+                    <span>AI configuration</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Configure AI model and token management for the tenant.</p>
+                </div>
+              </div>
+            </div>
+            </div>
+          </article>
+          <article id="course-development-management">
+            <div class="flex items-center gap-4 mb-5">
+              <div class="bg-brand/10 text-brand p-3 rounded-lg inline-block">
+                <i data-lucide="folder" class="w-8 h-8"></i>
+              </div>
+              <h2 class="text-3xl font-bold text-secondary">Course Development &amp; Management</h2>
+            </div>
+            <p class="text-lg text-secondary/70 mb-10">Create, manage, and deliver engaging learning content. From building entire courses to uploading individual resources, these tools streamline content workflows.</p>
+            <div class="space-y-12">
+            <div>
+              <h3 class="text-2xl font-semibold text-secondary mb-6 border-b border-neutral-200 pb-3">Course Lifecycle</h3>
+              <div class="grid md:grid-cols-2 gap-x-8 gap-y-6" id="module-course-lifecycle">
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(23)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="plus-circle" class="w-5 h-5 text-brand"></i>
+                    <span>Create courses</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Create new course with all settings, descriptions, and thumbnails.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(24)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="plus-circle" class="w-5 h-5 text-brand"></i>
+                    <span>Live Classroom</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Support for integration with Google, Zoom for live learning</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(25)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="file-edit" class="w-5 h-5 text-brand"></i>
+                    <span>Edit courses</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Modify existing course settings, content, and enrolment setting.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(26)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="trash-2" class="w-5 h-5 text-brand"></i>
+                    <span>Delete courses</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Remove courses from the tenant catalog.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(27)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="rows-3" class="w-5 h-5 text-brand"></i>
+                    <span>Course categories</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Manage course categories with hierarchical organization.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(28)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="copy-plus" class="w-5 h-5 text-brand"></i>
+                    <span>Course listing</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Easy to manage course listing with pagination.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(29)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="shuffle" class="w-5 h-5 text-brand"></i>
+                    <span>Course restructuring</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Reorganize course modules and activities.</p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-2xl font-semibold text-secondary mb-6 border-b border-neutral-200 pb-3">Content Creation</h3>
+              <div class="grid md:grid-cols-2 gap-x-8 gap-y-6" id="module-content-creation">
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(30)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="folder-plus" class="w-5 h-5 text-brand"></i>
+                    <span>Create modules</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Add and organize course modules with drag-and-drop functionality.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(31)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="file-text" class="w-5 h-5 text-brand"></i>
+                    <span>Create pages</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Add rich text pages, assignments, quizzes, and forums manually.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(32)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="upload-cloud" class="w-5 h-5 text-brand"></i>
+                    <span>Add resources</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Upload files, videos, images, PDFs, PPTs, SCORM, H5P and other learning materials.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(33)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="file-edit" class="w-5 h-5 text-brand"></i>
+                    <span>Edit content</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Modify existing pages, assignments, quizzes, and discussions.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(34)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="trash-2" class="w-5 h-5 text-brand"></i>
+                    <span>Delete content</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Remove outdated content items to maintain a clean structure.</p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-2xl font-semibold text-secondary mb-6 border-b border-neutral-200 pb-3">Course Discovery</h3>
+              <div class="grid md:grid-cols-2 gap-x-8 gap-y-6" id="module-course-discovery">
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(35)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="search" class="w-5 h-5 text-brand"></i>
+                    <span>Course catalog</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Browse available courses with filtering and search.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(36)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="plus-circle" class="w-5 h-5 text-brand"></i>
+                    <span>Self-enrollment</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Allow students to enroll in available courses independently.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(37)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="filter" class="w-5 h-5 text-brand"></i>
+                    <span>Course filtering</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Filter courses by category, name, or keywords.</p>
+                </div>
+              </div>
+            </div>
+            </div>
+          </article>
+          <article id="ai-powered-education-suite">
+            <div class="flex items-center gap-4 mb-5">
+              <div class="bg-brand/10 text-brand p-3 rounded-lg inline-block">
+                <i data-lucide="folder" class="w-8 h-8"></i>
+              </div>
+              <h2 class="text-3xl font-bold text-secondary">AI-Powered Education Suite</h2>
+            </div>
+            <p class="text-lg text-secondary/70 mb-10">Our intelligent engine that automates tasks, personalizes learning, and provides deeper insights. These are the InstructoHub features that set your platform apart.</p>
+            <div class="space-y-12">
+            <div>
+              <h3 class="text-2xl font-semibold text-secondary mb-6 border-b border-neutral-200 pb-3">For Teachers &amp; Admins</h3>
+              <div class="grid md:grid-cols-2 gap-x-8 gap-y-6" id="module-for-teachers-admins">
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(38)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="wand-sparkles" class="w-5 h-5 text-brand"></i>
+                    <span>InstructoGen</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">AI-powered course curation from raw materials using InstructoGen.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(39)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="zap" class="w-5 h-5 text-brand"></i>
+                    <span>InstructoBoost</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">AI generation of quizzes, assignments, Visual Interactives and discussions.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(40)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="calendar" class="w-5 h-5 text-brand"></i>
+                    <span>InstructoPlan</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Create detailed, course-wise lesson plans automatically.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(41)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="check-check" class="w-5 h-5 text-brand"></i>
+                    <span>InstructoGrade</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">RUBRI based AI Gradeing suggestion with Evidence</p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-2xl font-semibold text-secondary mb-6 border-b border-neutral-200 pb-3">For Students</h3>
+              <div class="grid md:grid-cols-2 gap-x-8 gap-y-6" id="module-for-students">
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(42)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="message-circle" class="w-5 h-5 text-brand"></i>
+                    <span>Instructo Echo</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">24X7 - AI chatbot for course-specific help and contextual assistance.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(43)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="shuffle" class="w-5 h-5 text-brand"></i>
+                    <span>InstructoPractice</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">AI-powered practice mode with adaptive quiz generation (personalised Learning)</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(44)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="history" class="w-5 h-5 text-brand"></i>
+                    <span>Chat history</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">View individual AI chat history for each course.</p>
+                </div>
+              </div>
+            </div>
+            </div>
+          </article>
+          <article id="assessment-grading">
+            <div class="flex items-center gap-4 mb-5">
+              <div class="bg-brand/10 text-brand p-3 rounded-lg inline-block">
+                <i data-lucide="graduation-cap" class="w-8 h-8"></i>
+              </div>
+              <h2 class="text-3xl font-bold text-secondary">Assessment &amp; Grading</h2>
+            </div>
+            <p class="text-lg text-secondary/70 mb-10">A comprehensive suite for creating, managing, and grading assessments. Track submissions, provide feedback, and manage grades all in one place.</p>
+            <div class="space-y-12">
+            <div>
+              <h3 class="text-2xl font-semibold text-secondary mb-6 border-b border-neutral-200 pb-3">Assessment Tools</h3>
+              <div class="grid md:grid-cols-2 gap-x-8 gap-y-6" id="module-assessment-tools">
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(45)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="list-checks" class="w-5 h-5 text-brand"></i>
+                    <span>Create assignments</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Create assignments with instructions, due dates, and submission types.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(46)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="help-circle" class="w-5 h-5 text-brand"></i>
+                    <span>Create quizzes</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Create quizzes with multiple question types and scoring.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(47)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="file-up" class="w-5 h-5 text-brand"></i>
+                    <span>Assignment submission</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Students can submit assignments with text and file uploads.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(48)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="edit-3" class="w-5 h-5 text-brand"></i>
+                    <span>Quiz attempts</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Students can attempt quizzes with multiple question types.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(49)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="rotate-cw" class="w-5 h-5 text-brand"></i>
+                    <span>Re-submission</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Allow students to re-submit assignments and re-attempt quizzes.</p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-2xl font-semibold text-secondary mb-6 border-b border-neutral-200 pb-3">Grading &amp; Feedback</h3>
+              <div class="grid md:grid-cols-2 gap-x-8 gap-y-6" id="module-grading-feedback">
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(50)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="check-check" class="w-5 h-5 text-brand"></i>
+                    <span>Grade activities</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Grade assignments and quizzes with numeric scores and feedback.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(51)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="book-check" class="w-5 h-5 text-brand"></i>
+                    <span>InstructoGrade (AI Grading)</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Grade assignments by using AI.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(52)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="table-2" class="w-5 h-5 text-brand"></i>
+                    <span>Rubric Template Management</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">AI based rubric creation for auto grading</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(53)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="book" class="w-5 h-5 text-brand"></i>
+                    <span>Gradebook management</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">View and manage comprehensive gradebook for all students.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(54)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="clipboard-check" class="w-5 h-5 text-brand"></i>
+                    <span>Submission tracking</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Track submission timestamps and status for all students.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(55)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="loader-2" class="w-5 h-5 text-brand"></i>
+                    <span>Grading status</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Monitor pending and completed grading tasks.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(56)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="message-circle" class="w-5 h-5 text-brand"></i>
+                    <span>Feedback provision</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Provide detailed feedback on student submissions.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(57)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="star" class="w-5 h-5 text-brand"></i>
+                    <span>Score viewing</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Students can view quiz scores and assignment grades.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(58)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="book-open" class="w-5 h-5 text-brand"></i>
+                    <span>Gradebook access (Student)</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Students can view their personal gradebook with scores and feedback.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(59)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="check-square" class="w-5 h-5 text-brand"></i>
+                    <span>Activity completion</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Configure and track course and activity completion criteria.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(60)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="eye" class="w-5 h-5 text-brand"></i>
+                    <span>Preview as student</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">View course and assessments from the student perspective.</p>
+                </div>
+              </div>
+            </div>
+            </div>
+          </article>
+          <article id="communication-collaboration">
+            <div class="flex items-center gap-4 mb-5">
+              <div class="bg-brand/10 text-brand p-3 rounded-lg inline-block">
+                <i data-lucide="message-circle" class="w-8 h-8"></i>
+              </div>
+              <h2 class="text-3xl font-bold text-secondary">Communication &amp; Collaboration</h2>
+            </div>
+            <p class="text-lg text-secondary/70 mb-10">Connect your learning community. Foster engagement with integrated discussion forums, internal messaging, and more.</p>
+            <div class="space-y-12">
+            <div>
+              <h3 class="text-2xl font-semibold text-secondary mb-6 border-b border-neutral-200 pb-3">Community Tools</h3>
+              <div class="grid md:grid-cols-2 gap-x-8 gap-y-6" id="module-community-tools">
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(61)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="message-square" class="w-5 h-5 text-brand"></i>
+                    <span>Discussion forums</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Create and manage discussion forums and topics.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(62)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="messages-square" class="w-5 h-5 text-brand"></i>
+                    <span>Discussion participation</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Students can post new topics and reply to existing discussions.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(63)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="send" class="w-5 h-5 text-brand"></i>
+                    <span>Internal messaging</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Send and receive private messages within the LMS.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(64)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="history" class="w-5 h-5 text-brand"></i>
+                    <span>Message history</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">View conversation history and message threading.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(65)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="users" class="w-5 h-5 text-brand"></i>
+                    <span>Contact management</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Add and manage messaging contacts.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(66)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="star" class="w-5 h-5 text-brand"></i>
+                    <span>Message starring</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Star important messages for easy access.</p>
+                </div>
+              </div>
+            </div>
+            </div>
+          </article>
+          <article id="analytics-reporting">
+            <div class="flex items-center gap-4 mb-5">
+              <div class="bg-brand/10 text-brand p-3 rounded-lg inline-block">
+                <i data-lucide="pie-chart" class="w-8 h-8"></i>
+              </div>
+              <h2 class="text-3xl font-bold text-secondary">Analytics &amp; Reporting</h2>
+            </div>
+            <p class="text-lg text-secondary/70 mb-10">Turn data into action. Get a complete view of platform usage, tenant activity, teacher performance, and student progress with role-based dashboards.</p>
+            <div class="space-y-12">
+            <div>
+              <h3 class="text-2xl font-semibold text-secondary mb-6 border-b border-neutral-200 pb-3">Admin Reporting</h3>
+              <div class="grid md:grid-cols-2 gap-x-8 gap-y-6" id="module-admin-reporting">
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(67)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="bar-chart-2" class="w-5 h-5 text-brand"></i>
+                    <span>Tenant reporting</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Generate tenant-level reports for usage, uptime, and version analysis.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(68)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="history" class="w-5 h-5 text-brand"></i>
+                    <span>Audit logging</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Maintain comprehensive audit logs of all tenant operations.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(69)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="pie-chart" class="w-5 h-5 text-brand"></i>
+                    <span>Tenant analytics</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">View tenant-level analytics and user activity.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(70)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="clipboard-list" class="w-5 h-5 text-brand"></i>
+                    <span>User activity logs</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Access detailed user activity logs and audit trails.</p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-2xl font-semibold text-secondary mb-6 border-b border-neutral-200 pb-3">Teacher Analytics</h3>
+              <div class="grid md:grid-cols-2 gap-x-8 gap-y-6" id="module-teacher-analytics">
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(71)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="presentation" class="w-5 h-5 text-brand"></i>
+                    <span>Teaching dashboard</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Access comprehensive teaching dashboard with course overview.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(72)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="line-chart" class="w-5 h-5 text-brand"></i>
+                    <span>Teaching metrics</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">View key teaching statistics and performance indicators.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(73)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="alert-triangle" class="w-5 h-5 text-brand"></i>
+                    <span>Teaching Summary</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">See assignments to grade, pending discussions, or live sessions.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(74)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="rocket" class="w-5 h-5 text-brand"></i>
+                    <span>Quick actions</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Efficient access to assignment and quiz tracking across courses.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(75)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="history" class="w-5 h-5 text-brand"></i>
+                    <span>Student activity logs</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Monitor student last access times and engagement.</p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-2xl font-semibold text-secondary mb-6 border-b border-neutral-200 pb-3">Student Analytics</h3>
+              <div class="grid md:grid-cols-2 gap-x-8 gap-y-6" id="module-student-analytics">
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(76)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="user" class="w-5 h-5 text-brand"></i>
+                    <span>Learning dashboard</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Personalized dashboard with course progress and metrics.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(77)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="bar-chart" class="w-5 h-5 text-brand"></i>
+                    <span>Learning metrics</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">View completed, in-progress, and not started courses.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(78)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="line-chart" class="w-5 h-5 text-brand"></i>
+                    <span>Progress tracking</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Monitor overall course completion percentage visually.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(79)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="list-checks" class="w-5 h-5 text-brand"></i>
+                    <span>Recent activity</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Track recent learning activities and progress.</p>
+                </div>
+              </div>
+            </div>
+            </div>
+          </article>
+          <article id="user-experience-integrations">
+            <div class="flex items-center gap-4 mb-5">
+              <div class="bg-brand/10 text-brand p-3 rounded-lg inline-block">
+                <i data-lucide="globe-2" class="w-8 h-8"></i>
+              </div>
+              <h2 class="text-3xl font-bold text-secondary">User Experience &amp; Integrations</h2>
+            </div>
+            <p class="text-lg text-secondary/70 mb-10">A seamless, secure, and personal experience for every user. Includes core authentication, profile management, and interface customization features.</p>
+            <div class="space-y-12">
+            <div>
+              <h3 class="text-2xl font-semibold text-secondary mb-6 border-b border-neutral-200 pb-3">Authentication &amp; Security</h3>
+              <div class="grid md:grid-cols-2 gap-x-8 gap-y-6" id="module-authentication-security">
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(80)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="lock" class="w-5 h-5 text-brand"></i>
+                    <span>Secure login</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Username/password authentication with session management.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(81)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="key" class="w-5 h-5 text-brand"></i>
+                    <span>Password reset</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Forgot password functionality with email verification.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(82)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="qr-code" class="w-5 h-5 text-brand"></i>
+                    <span>QR code login</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Mobile app login via QR code for quick access.</p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-2xl font-semibold text-secondary mb-6 border-b border-neutral-200 pb-3">Personalization &amp; Interface</h3>
+              <div class="grid md:grid-cols-2 gap-x-8 gap-y-6" id="module-personalization-interface">
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(83)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="user-check" class="w-5 h-5 text-brand"></i>
+                    <span>Profile editing</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Update personal information, contact details, and preferences.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(84)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="user-circle-2" class="w-5 h-5 text-brand"></i>
+                    <span>Avatar upload</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Upload and manage profile pictures.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(85)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="lock" class="w-5 h-5 text-brand"></i>
+                    <span>Password change</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Secure password change functionality.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(86)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="layout-grid" class="w-5 h-5 text-brand"></i>
+                    <span>Dashboard customization</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Personalize dashboard layout and widget visibility.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(87)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="palette" class="w-5 h-5 text-brand"></i>
+                    <span>Theme selection</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Choose from available themes and color schemes.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(88)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="smartphone" class="w-5 h-5 text-brand"></i>
+                    <span>Mobile optimization</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Responsive design optimized for mobile devices.</p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-2xl font-semibold text-secondary mb-6 border-b border-neutral-200 pb-3">Core User Tools</h3>
+              <div class="grid md:grid-cols-2 gap-x-8 gap-y-6" id="module-core-user-tools">
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(89)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="bell" class="w-5 h-5 text-brand"></i>
+                    <span>Notification system</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Receive and manage all platform notifications.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(90)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="sliders-horizontal" class="w-5 h-5 text-brand"></i>
+                    <span>Custom alerts</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Configure notification frequency and types.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(91)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="calendar" class="w-5 h-5 text-brand"></i>
+                    <span>Calendar &amp; Event viewing</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">View all calendar events and course schedules.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(92)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="list-checks" class="w-5 h-5 text-brand"></i>
+                    <span>Deadline tracking</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">Track all assignment and quiz deadlines in one place.</p>
+                </div>
+                <div class="feature-item cursor-pointer group hover:bg-neutral-50 p-4 -m-4 rounded-xl transition-colors"
+                  onClick="openModal(93)">
+                  <h4 class="text-lg font-semibold text-secondary mb-1 flex items-center gap-2 group-hover:text-brand transition-colors">
+                    <i data-lucide="laptop" class="w-5 h-5 text-brand"></i>
+                    <span>Course access</span>
+                  </h4>
+                  <p class="text-secondary/70 pl-7 text-sm">View and access enrolled courses with progress indicators.</p>
+                </div>
+              </div>
+            </div>
+            </div>
+          </article>
+            <!-- features:end --></div>
           </div>
         </div>
       </div>
@@ -572,7 +1495,9 @@
     </div>
   </div>
   <!-- The list between the "features" markers is written by tools/update-features.js. Edit the Google Sheet, not this page. -->
-  <!-- features-data:start --><!-- features-data:end -->
+  <!-- features-data:start -->
+  <script type="application/json" id="features-data">[{"title":"Administration & Management","description":"Robust tools for global platform oversight, multi-tenancy, and individual institution management. Control everything from branding and security to users and system health.","modules":[{"title":"Platform & Tenant Management","features":[{"icon":"server","name":"Create new tenants","description":"Create isolated tenant environments with unique subdomains.","image":"https://instructohub.com/assets/features/instructohub_create_new_tenants.png"},{"icon":"copy","name":"Tenant database management","description":"Copy configurations from existing tenants to new ones.","image":"https://instructohub.com/assets/features/instructohub_tenant_database_management.png"},{"icon":"toggle-right","name":"Tenant activation/deactivation","description":"Control tenant access without deleting data.","image":"https://instructohub.com/assets/features/instructohub_tenant_activation_deactivation.png"},{"icon":"trash-2","name":"Delete tenant","description":"Remove inactive or terminated tenants from the system.","image":"https://instructohub.com/assets/features/instructohub_delete_tenant.png"},{"icon":"heart-pulse","name":"Tenant health monitoring","description":"View infrastructure health status and ensure smooth operation.","image":"https://instructohub.com/assets/features/instructohub_tenant_health_monitoring.png"},{"icon":"puzzle","name":"Global plugin management","description":"Install or uninstall plugins across all tenants or selectively.","image":"https://instructohub.com/assets/features/instructohub_global_plugin_management.png"},{"icon":"arrow-up-circle","name":"System-wide upgrades","description":"Upgrade all or selective tenants to the latest platform version.","image":"https://instructohub.com/assets/features/instructohub_global_plugin_management.png"},{"icon":"save","name":"Tenant Statistics","description":"View tenant stats including total, active, and master tenant","image":"https://instructohub.com/assets/features/instructohub_tenant_statistics.png"}]},{"title":"User Management","features":[{"icon":"user-plus","name":"Create users","description":"Add new users with email, name & password. Supports bulk upload via CSV.","image":"https://instructohub.com/assets/features/instructohub_create_users.png"},{"icon":"key","name":"Tenant Admin credential generation","description":"Generate admin credentials for new tenants.","image":"https://instructohub.com/assets/features/instructohub_tenant_admin_credential_generation.png"},{"icon":"user-check","name":"Edit users","description":"Modify user profile fields, roles, and access permissions.","image":"https://instructohub.com/assets/features/instructohub_edit_users.png"},{"icon":"user-minus","name":"Delete users","description":"Remove users and revoke course access.","image":"https://instructohub.com/assets/features/instructohub_delete_users.png"},{"icon":"user-cog","name":"Role assignment","description":"Assign student, teacher, and admin roles to users.","image":"https://instructohub.com/assets/features/instructohub_role_assignment.png"},{"icon":"users","name":"Bulk operations","description":"Perform mass user operations including enrollment and role changes.","image":"https://instructohub.com/assets/features/instructohub_bulk_operations.png"}]},{"title":"Branding & System Configuration","features":[{"icon":"palette","name":"Brand configuration","description":"Configure branding colors, logos, and login page design.","image":"https://instructohub.com/assets/features/instructohub_brand_configuration.png"},{"icon":"wand-2","name":"AI-powered theming","description":"Use AI to generate brand-appropriate color schemes.","image":"https://instructohub.com/assets/features/instructohub_ai-powered_theming.png"},{"icon":"image","name":"Logo management","description":"Upload and manage tenant-specific logos.","image":"https://instructohub.com/assets/features/instructohub_logo_management.png"},{"icon":"monitor","name":"Login page design","description":"Customize tenant login page appearance.","image":"https://instructohub.com/assets/features/instructohub_login_page_design.png"},{"icon":"languages","name":"Language localization","description":"Define site-wide language packs for tenant-level localization.","image":"https://instructohub.com/assets/features/instructohub_language_localization.png"},{"icon":"layout-grid","name":"Dashboard configuration","description":"Manage dashboard blocks with role-based permissions.","image":"https://instructohub.com/assets/features/instructohub_dashboard_configuration.png"},{"icon":"panel-left","name":"Navigation control","description":"Configure left sidebar navigation per role.","image":"https://instructohub.com/assets/features/instructohub_sidebar_configuration.png"},{"icon":"mail","name":"SMTP configuration","description":"Set up tenant-specific email settings.","image":"https://instructohub.com/assets/features/instructohub_smtp_configuration.png"},{"icon":"zap","name":"AI configuration","description":"Configure AI model and token management for the tenant.","image":"https://instructohub.com/assets/features/instructohub_ai_configuration.png"}]}]},{"title":"Course Development & Management","description":"Create, manage, and deliver engaging learning content. From building entire courses to uploading individual resources, these tools streamline content workflows.","modules":[{"title":"Course Lifecycle","features":[{"icon":"plus-circle","name":"Create courses","description":"Create new course with all settings, descriptions, and thumbnails.","image":"https://instructohub.com/assets/features/instructohub_create_courses.png"},{"icon":"plus-circle","name":"Live Classroom","description":"Support for integration with Google, Zoom for live learning","image":""},{"icon":"file-edit","name":"Edit courses","description":"Modify existing course settings, content, and enrolment setting.","image":"https://instructohub.com/assets/features/instructohub_edit_courses.png"},{"icon":"trash-2","name":"Delete courses","description":"Remove courses from the tenant catalog.","image":"https://instructohub.com/assets/features/instructohub_delete_courses.png"},{"icon":"rows-3","name":"Course categories","description":"Manage course categories with hierarchical organization.","image":"https://instructohub.com/assets/features/instructohub_course_categories.png"},{"icon":"copy-plus","name":"Course listing","description":"Easy to manage course listing with pagination.","image":"https://instructohub.com/assets/features/instructohub_course_listing.png"},{"icon":"shuffle","name":"Course restructuring","description":"Reorganize course modules and activities.","image":"https://instructohub.com/assets/features/instructohub_course_restructuring.png"}]},{"title":"Content Creation","features":[{"icon":"folder-plus","name":"Create modules","description":"Add and organize course modules with drag-and-drop functionality.","image":"https://instructohub.com/assets/features/instructohub_create_modules.png"},{"icon":"file-text","name":"Create pages","description":"Add rich text pages, assignments, quizzes, and forums manually.","image":"https://instructohub.com/assets/features/instructohub_create_pages.png"},{"icon":"upload-cloud","name":"Add resources","description":"Upload files, videos, images, PDFs, PPTs, SCORM, H5P and other learning materials.","image":"https://instructohub.com/assets/features/instructohub_add_resources.png"},{"icon":"file-edit","name":"Edit content","description":"Modify existing pages, assignments, quizzes, and discussions.","image":"https://instructohub.com/assets/features/instructohub_edit_content.png"},{"icon":"trash-2","name":"Delete content","description":"Remove outdated content items to maintain a clean structure.","image":"https://instructohub.com/assets/features/instructohub_delete_content.png"}]},{"title":"Course Discovery","features":[{"icon":"search","name":"Course catalog","description":"Browse available courses with filtering and search.","image":"https://instructohub.com/assets/features/instructohub_course_catalog.png"},{"icon":"plus-circle","name":"Self-enrollment","description":"Allow students to enroll in available courses independently.","image":"https://instructohub.com/assets/features/instructohub_self-enrollment.png"},{"icon":"filter","name":"Course filtering","description":"Filter courses by category, name, or keywords.","image":"https://instructohub.com/assets/features/instructohub_course_filtering.png"}]}]},{"title":"AI-Powered Education Suite","description":"Our intelligent engine that automates tasks, personalizes learning, and provides deeper insights. These are the InstructoHub features that set your platform apart.","modules":[{"title":"For Teachers & Admins","features":[{"icon":"wand-sparkles","name":"InstructoGen","description":"AI-powered course curation from raw materials using InstructoGen.","image":"https://instructohub.com/assets/features/instructohub_instructogen.png"},{"icon":"zap","name":"InstructoBoost","description":"AI generation of quizzes, assignments, Visual Interactives and discussions.","image":"https://instructohub.com/assets/features/instructohub_instructoboost.png"},{"icon":"calendar","name":"InstructoPlan","description":"Create detailed, course-wise lesson plans automatically.","image":"https://instructohub.com/assets/features/instructohub_instructoplan.png"},{"icon":"check-check","name":"InstructoGrade","description":"RUBRI based AI Gradeing suggestion with Evidence","image":"https://instructohub.com/assets/features/instructohub_instructograde.png"}]},{"title":"For Students","features":[{"icon":"message-circle","name":"Instructo Echo","description":"24X7 - AI chatbot for course-specific help and contextual assistance.","image":"https://instructohub.com/assets/features/instructohub_instructo_echo.png"},{"icon":"shuffle","name":"InstructoPractice","description":"AI-powered practice mode with adaptive quiz generation (personalised Learning)","image":"https://instructohub.com/assets/features/instructohub_instructopace.png"},{"icon":"history","name":"Chat history","description":"View individual AI chat history for each course.","image":"https://instructohub.com/assets/features/instructohub_chat_history.png"}]}]},{"title":"Assessment & Grading","description":"A comprehensive suite for creating, managing, and grading assessments. Track submissions, provide feedback, and manage grades all in one place.","modules":[{"title":"Assessment Tools","features":[{"icon":"list-checks","name":"Create assignments","description":"Create assignments with instructions, due dates, and submission types.","image":"https://instructohub.com/assets/features/instructohub_create_assignments.png"},{"icon":"help-circle","name":"Create quizzes","description":"Create quizzes with multiple question types and scoring.","image":"https://instructohub.com/assets/features/instructohub_create_quizzes.png"},{"icon":"file-up","name":"Assignment submission","description":"Students can submit assignments with text and file uploads.","image":"https://instructohub.com/assets/features/instructohub_assignment_submission.png"},{"icon":"edit-3","name":"Quiz attempts","description":"Students can attempt quizzes with multiple question types.","image":"https://instructohub.com/assets/features/instructohub_quiz_attempts.png"},{"icon":"rotate-cw","name":"Re-submission","description":"Allow students to re-submit assignments and re-attempt quizzes.","image":"https://instructohub.com/assets/features/instructohub_re-submission.png"}]},{"title":"Grading & Feedback","features":[{"icon":"check-check","name":"Grade activities","description":"Grade assignments and quizzes with numeric scores and feedback.","image":"https://instructohub.com/assets/features/instructohub_grade_activities.png"},{"icon":"book-check","name":"InstructoGrade (AI Grading)","description":"Grade assignments by using AI.","image":"https://instructohub.com/assets/features/instructohub_instructograde_(ai_grading).png"},{"icon":"table-2","name":"Rubric Template Management","description":"AI based rubric creation for auto grading","image":""},{"icon":"book","name":"Gradebook management","description":"View and manage comprehensive gradebook for all students.","image":"https://instructohub.com/assets/features/instructohub_gradebook_management.png"},{"icon":"clipboard-check","name":"Submission tracking","description":"Track submission timestamps and status for all students.","image":"https://instructohub.com/assets/features/instructohub_gradebook_management.png"},{"icon":"loader-2","name":"Grading status","description":"Monitor pending and completed grading tasks.","image":"https://instructohub.com/assets/features/instructohub_grading_status.png"},{"icon":"message-circle","name":"Feedback provision","description":"Provide detailed feedback on student submissions.","image":"https://instructohub.com/assets/features/instructohub_feedback_provision.png"},{"icon":"star","name":"Score viewing","description":"Students can view quiz scores and assignment grades.","image":"https://instructohub.com/assets/features/instructohub_score_viewing.png"},{"icon":"book-open","name":"Gradebook access (Student)","description":"Students can view their personal gradebook with scores and feedback.","image":"https://instructohub.com/assets/features/instructohub_gradebook_access_(student).png"},{"icon":"check-square","name":"Activity completion","description":"Configure and track course and activity completion criteria.","image":"https://instructohub.com/assets/features/instructohub_activity_completion.png"},{"icon":"eye","name":"Preview as student","description":"View course and assessments from the student perspective.","image":"https://instructohub.com/assets/features/instructohub_preview_as_student.png"}]}]},{"title":"Communication & Collaboration","description":"Connect your learning community. Foster engagement with integrated discussion forums, internal messaging, and more.","modules":[{"title":"Community Tools","features":[{"icon":"message-square","name":"Discussion forums","description":"Create and manage discussion forums and topics.","image":"https://instructohub.com/assets/features/instructohub_discussion_forums.png"},{"icon":"messages-square","name":"Discussion participation","description":"Students can post new topics and reply to existing discussions.","image":"https://instructohub.com/assets/features/instructohub_discussion_participation.png"},{"icon":"send","name":"Internal messaging","description":"Send and receive private messages within the LMS.","image":"https://instructohub.com/assets/features/instructohub_internal_messaging.png"},{"icon":"history","name":"Message history","description":"View conversation history and message threading.","image":"https://instructohub.com/assets/features/instructohub_internal_history.png"},{"icon":"users","name":"Contact management","description":"Add and manage messaging contacts.","image":"https://instructohub.com/assets/features/instructohub_internal_add_and_manage.png"},{"icon":"star","name":"Message starring","description":"Star important messages for easy access.","image":"https://instructohub.com/assets/features/instructohub_message_starring.png"}]}]},{"title":"Analytics & Reporting","description":"Turn data into action. Get a complete view of platform usage, tenant activity, teacher performance, and student progress with role-based dashboards.","modules":[{"title":"Admin Reporting","features":[{"icon":"bar-chart-2","name":"Tenant reporting","description":"Generate tenant-level reports for usage, uptime, and version analysis.","image":"https://instructohub.com/assets/features/instructohub_tenant_reporting.png"},{"icon":"history","name":"Audit logging","description":"Maintain comprehensive audit logs of all tenant operations.","image":"https://instructohub.com/assets/features/instructohub_audit_logging.png"},{"icon":"pie-chart","name":"Tenant analytics","description":"View tenant-level analytics and user activity.","image":"https://instructohub.com/assets/features/instructohub_tenant_analytics.png"},{"icon":"clipboard-list","name":"User activity logs","description":"Access detailed user activity logs and audit trails.","image":"https://instructohub.com/assets/features/instructohub_user_activity_logs.png"}]},{"title":"Teacher Analytics","features":[{"icon":"presentation","name":"Teaching dashboard","description":"Access comprehensive teaching dashboard with course overview.","image":"https://instructohub.com/assets/features/instructohub_teaching_dashboard.png"},{"icon":"line-chart","name":"Teaching metrics","description":"View key teaching statistics and performance indicators.","image":"https://instructohub.com/assets/features/instructohub_teaching_metrics.png"},{"icon":"alert-triangle","name":"Teaching Summary","description":"See assignments to grade, pending discussions, or live sessions.","image":"https://instructohub.com/assets/features/instructohub_teaching_summary.png"},{"icon":"rocket","name":"Quick actions","description":"Efficient access to assignment and quiz tracking across courses.","image":"https://instructohub.com/assets/features/instructohub_quick_actions.png"},{"icon":"history","name":"Student activity logs","description":"Monitor student last access times and engagement.","image":"https://instructohub.com/assets/features/instructohub_user_activity_logs.png"}]},{"title":"Student Analytics","features":[{"icon":"user","name":"Learning dashboard","description":"Personalized dashboard with course progress and metrics.","image":"https://instructohub.com/assets/features/instructohub_learning_dashboard.png"},{"icon":"bar-chart","name":"Learning metrics","description":"View completed, in-progress, and not started courses.","image":"https://instructohub.com/assets/features/instructohub_learning_metrics.png"},{"icon":"line-chart","name":"Progress tracking","description":"Monitor overall course completion percentage visually.","image":"https://instructohub.com/assets/features/instructohub_edit_users.png"},{"icon":"list-checks","name":"Recent activity","description":"Track recent learning activities and progress.","image":"https://instructohub.com/assets/features/instructohub_recent_activity.png"}]}]},{"title":"User Experience & Integrations","description":"A seamless, secure, and personal experience for every user. Includes core authentication, profile management, and interface customization features.","modules":[{"title":"Authentication & Security","features":[{"icon":"lock","name":"Secure login","description":"Username/password authentication with session management.","image":"https://instructohub.com/assets/features/instructohub_secure_login.png"},{"icon":"key","name":"Password reset","description":"Forgot password functionality with email verification.","image":"https://instructohub.com/assets/features/instructohub_password_reset.png"},{"icon":"qr-code","name":"QR code login","description":"Mobile app login via QR code for quick access.","image":"https://instructohub.com/assets/features/instructohub_qr_code_login.png"}]},{"title":"Personalization & Interface","features":[{"icon":"user-check","name":"Profile editing","description":"Update personal information, contact details, and preferences.","image":"https://instructohub.com/assets/features/instructohub_profile_editing.png"},{"icon":"user-circle-2","name":"Avatar upload","description":"Upload and manage profile pictures.","image":"https://instructohub.com/assets/features/instructohub_avatar_upload.png"},{"icon":"lock","name":"Password change","description":"Secure password change functionality.","image":"https://instructohub.com/assets/features/instructohub_password_change.png"},{"icon":"layout-grid","name":"Dashboard customization","description":"Personalize dashboard layout and widget visibility.","image":"https://instructohub.com/assets/features/instructohub_dashboard_customization.png"},{"icon":"palette","name":"Theme selection","description":"Choose from available themes and color schemes.","image":"https://instructohub.com/assets/features/instructohub_theme_selection.png"},{"icon":"smartphone","name":"Mobile optimization","description":"Responsive design optimized for mobile devices.","image":"https://instructohub.com/assets/features/instructohub_mobile_optimization.png"}]},{"title":"Core User Tools","features":[{"icon":"bell","name":"Notification system","description":"Receive and manage all platform notifications.","image":"https://instructohub.com/assets/features/instructohub_notification_system.png"},{"icon":"sliders-horizontal","name":"Custom alerts","description":"Configure notification frequency and types.","image":"https://instructohub.com/assets/features/instructohub_custom_alerts.png"},{"icon":"calendar","name":"Calendar & Event viewing","description":"View all calendar events and course schedules.","image":"https://instructohub.com/assets/features/instructohub_calendar_&_event_viewing.png"},{"icon":"list-checks","name":"Deadline tracking","description":"Track all assignment and quiz deadlines in one place.","image":"https://instructohub.com/assets/features/instructohub_deadline_tracking.png"},{"icon":"laptop","name":"Course access","description":"View and access enrolled courses with progress indicators.","image":"https://instructohub.com/assets/features/instructohub_course_access.png"}]}]}]</script>
+  <!-- features-data:end -->
   <script src="/assets/js/feature-list.js"></script>
   <script>
     let globalFeatureList = [];

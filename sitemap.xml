@@ -43,6 +43,11 @@
        <priority>0.8000</priority>
   </url>
   <url>
+       <loc>https://www.instructohub.com/policy/terms</loc>
+       <lastmod>2027-01-01T10:05:00+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
        <loc>https://www.instructohub.com/policy/privacy</loc>
        <lastmod>2026-09-09T09:20:48+00:00</lastmod>
        <priority>0.8000</priority>

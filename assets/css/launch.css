@@ -1,5 +1,5 @@
 /* Shared by the home page and the sign-up page: launch layout and the live LMS sample. */
-:root { --wrap: 1280px; --c1: #e16b3b; --c2: #1b3942; --on1: #1b1b1b; --on2: #ffffff; }
+:root { --wrap: 1280px; --c1: #e0d5b2; --c2: #304b78; --on1: #1b1b1b; --on2: #ffffff; }
 .launch-page { color: #1b3942; }
 .launch-page h1, .launch-page h2, .launch-page h3 { text-wrap: balance; line-height: 1.1; }
 .launch-page h2 { font-size: clamp(28px, 3.4vw, 42px); font-weight: 600; }

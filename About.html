@@ -73,6 +73,13 @@
     .pain small { display: block; font-size: 15px; font-weight: 600; color: #933c1d; margin-bottom: 4px; }
     .learn { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 40px; font-size: 18px; line-height: 1.6; }
     .learn b { display: block; font-size: 22px; margin-bottom: 6px; }
+    .thanks { background: #e0d5b2; }
+    .thanks .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; margin-top: 40px; }
+    .thanks h3 { font-size: 23px; font-weight: 600; line-height: 1.25; margin-bottom: 12px; }
+    .thanks p { max-width: 58ch; }
+    .thanks p + p { margin-top: 14px; }
+    .thanks a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #b44a22; }
+    @media (max-width: 860px) { .thanks .two { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
     .lead3 { background: #fff; border-top: 1px solid #cfd5d7; }
     .people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 44px; }
     .people img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 6px; margin-bottom: 18px; background: #e7eaeb; }
@@ -288,6 +295,24 @@
           <li><b>Keep the price simple.</b> Every plan has every feature. You pay for the number of users, and nothing is locked away.</li>
           <li><b>Keep the teacher in charge.</b> AI is most useful when it prepares a draft and a teacher has the final word.</li>
         </ul>
+      </div>
+    </section>
+
+    <section class="thanks">
+      <div class="in">
+        <h2>I did not build this alone</h2>
+        <div class="two">
+          <div>
+            <h3>Amitabh Vira, who showed me the way</h3>
+            <p>Amitabh has been my boss, my mentor and my friend through many of these years. He leads <a href="https://netprophetsglobal.com/" target="_blank" rel="noopener">NetProphets Cyberworks</a>, where I head EdTech and where I learned what it takes to run large learning platforms.</p>
+            <p>Today we are also partners in InstructoHub. Thank you, Amitabh, for the trust and for the honest advice.</p>
+          </div>
+          <div>
+            <h3>Divyansh Bansal, who keeps asking why</h3>
+            <p>After his bachelor's degree and a master's in Maryland, USA, Divyansh could have taken a regular job. He was looking for work he could care about, and he found it here.</p>
+            <p>He brings young energy, a hunger to learn and a habit of questioning what the rest of us have got used to. After 17 years with LMSs, I need that more than I expected.</p>
+          </div>
+        </div>
       </div>
     </section>
 

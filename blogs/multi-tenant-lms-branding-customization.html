@@ -106,20 +106,7 @@
       }
     };
   </script>
-  <script>
-    fetch("/private/header.html").then(r => r.text()).then(d => {
-      document.getElementById("header-placeholder").innerHTML = d;
-      lucide.createIcons();
-      const h = document.getElementById("header");
-      window.addEventListener("scroll", () => h.classList.toggle("scrolled", window.scrollY > 10));
-    });
-    fetch("/private/footer.html").then(r => r.text()).then(d => {
-      document.getElementById("footer-placeholder").innerHTML = d;
-      lucide.createIcons();
-      document.getElementById("current-year").textContent = new Date().getFullYear();
-    });
-  </script>
-  <meta property="og:type" content="article">
+    <meta property="og:type" content="article">
   <meta property="og:site_name" content="InstructoHub">
   <meta property="og:title" content="Multi-Tenant LMS: Branding and Customization Explained">
   <meta property="og:description" content="Discover how a Multi-Tenant LMS supports custom branding, separate learning environments, flexible user roles, and scalable learning for multiple organisations.">
@@ -139,7 +126,112 @@
     <div class="h-12 md:block hidden"></div>
     <div class="h-16"></div>
   </div>
-  <div id="header-placeholder"></div>
+  <!-- header:start (edit private/header.html, not here) -->
+<style>
+  #contact-bar { transition: all .3s ease-in-out; overflow: hidden; }
+  #header.scrolled #contact-bar { max-height: 0; padding-top: 0; padding-bottom: 0; opacity: 0; transform: translateY(-100%); }
+</style>
+<header class="w-full fixed top-0 z-50 transition-all duration-300" id="header">
+  <div class="bg-secondary text-white py-3 hidden md:block" id="contact-bar">
+    <div class="container mx-auto px-4">
+      <div class="flex justify-between items-center">
+        <div class="flex gap-8">
+          <a href="mailto:info@instructohub.com" class="flex items-center gap-2 text-gray-300 hover:text-brand transition-colors">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+            <span>info@instructohub.com</span>
+          </a>
+          <a href="tel:+919910093433" class="flex items-center gap-2 text-gray-300 hover:text-brand transition-colors">
+            <i data-lucide="phone" class="w-4 h-4"></i>
+            <span>+919910093433</span>
+          </a>
+          <a href="#" class="flex items-center gap-2 text-gray-300 hover:text-brand transition-colors">
+            <i data-lucide="map-pin" class="w-4 h-4"></i>
+            <span>Noida, UP, India</span>
+          </a>
+        </div>
+        <div class="flex gap-6">
+          <a href="https://x.com/InstructoH75197" class="text-gray-300 hover:text-brand transition-colors" aria-label="Twitter">
+            <svg class="w-5 h-5" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/people/InstructoHub/61572722776722/" class="text-gray-300 hover:text-brand transition-colors" aria-label="Facebook">
+            <svg class="w-5 h-5" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256C0 376 82.7 476.8 194.2 504.5l0-170.3-52.8 0 0-78.2 52.8 0 0-33.7c0-87.1 39.4-127.5 125-127.5 16.2 0 44.2 3.2 55.7 6.4l0 70.8c-6-.6-16.5-1-29.6-1-42 0-58.2 15.9-58.2 57.2l0 27.8 83.6 0-14.4 78.2-69.3 0 0 175.9C413.8 494.8 512 386.9 512 256z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/instructohub" class="text-gray-300 hover:text-brand transition-colors" aria-label="LinkedIn">
+            <svg class="w-5 h-5" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M100.3 448l-92.9 0 0-299.1 92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8 0 39.5 5.7 25.9 15.8 15.8s23.8-15.8 38-15.8 27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.6c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7l0 148.1-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3l0 164.3-.1 0z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@InstructoHub-AI" class="text-gray-300 hover:text-brand transition-colors" aria-label="Youtube">
+            <svg class="w-5 h-5" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M549.7 124.1C543.5 100.4 524.9 81.8 501.4 75.5 458.9 64 288.1 64 288.1 64S117.3 64 74.7 75.5C51.2 81.8 32.7 100.4 26.4 124.1 15 167 15 256.4 15 256.4s0 89.4 11.4 132.3c6.3 23.6 24.8 41.5 48.3 47.8 42.6 11.5 213.4 11.5 213.4 11.5s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zM232.2 337.6l0-162.4 142.7 81.2-142.7 81.2z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="border-b bg-white py-3 lg:py-4" id="nav-bar">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between gap-4">
+        <a href="/" class="flex-shrink-0">
+          <img src="/assets/images/website/Instructo_hub_logo.png" alt="InstructoHub Learning Management System in India" class="h-7 min-[360px]:h-8 lg:h-7 xl:h-8 w-auto max-w-none" /></a>
+        <nav aria-label="Main" class="hidden lg:flex items-center gap-5 xl:gap-8 whitespace-nowrap text-[15px] xl:text-base">
+          <a href="/" class="relative py-2 text-[#1b3942] hover:text-[#b44a22] transition-colors aria-[current]:font-semibold aria-[current]:text-[#b44a22]">Home</a>
+          <div class="relative group">
+            <button type="button" aria-haspopup="true" class="flex items-center gap-1 relative py-2 text-[#1b3942] hover:text-[#b44a22] transition-colors aria-[current]:font-semibold aria-[current]:text-[#b44a22] group-has-[[aria-current]]:font-semibold group-has-[[aria-current]]:text-[#b44a22]"><span>Products</span><i data-lucide="chevron-down" class="h-4 w-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180"></i></button>
+            <div class="invisible absolute left-0 top-full z-50 w-[21rem] whitespace-normal pt-3 opacity-0 transition-opacity duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              <div class="rounded-xl border border-neutral-200 bg-[#fdf6f2] p-2 shadow-xl">
+                <a href="/AI-First-LMS" class="flex gap-3 rounded-lg p-3 text-[#1b3942] hover:bg-white aria-[current]:bg-white transition-colors"><span class="grid h-10 w-10 flex-none place-items-center rounded-lg bg-[#fce8e0] text-[#b44a22]"><i data-lucide="graduation-cap" class="h-5 w-5"></i></span><span><span class="block font-semibold leading-snug">AI-First LMS</span><span class="block text-sm leading-snug text-[#435a62]">Courses, quizzes and grading with AI built in</span></span></a>
+                <a href="/Advanced-Features" class="flex gap-3 rounded-lg p-3 text-[#1b3942] hover:bg-white aria-[current]:bg-white transition-colors"><span class="grid h-10 w-10 flex-none place-items-center rounded-lg bg-[#fce8e0] text-[#b44a22]"><i data-lucide="list-checks" class="h-5 w-5"></i></span><span><span class="block font-semibold leading-snug">Advanced Features</span><span class="block text-sm leading-snug text-[#435a62]">The full list of what the LMS can do</span></span></a>
+                <a href="/AI-Suite" class="flex gap-3 rounded-lg p-3 text-[#1b3942] hover:bg-white aria-[current]:bg-white transition-colors"><span class="grid h-10 w-10 flex-none place-items-center rounded-lg bg-[#fce8e0] text-[#b44a22]"><i data-lucide="sparkles" class="h-5 w-5"></i></span><span><span class="block font-semibold leading-snug">AI Suite</span><span class="block text-sm leading-snug text-[#435a62]">AI tools for the LMS you already use</span></span></a>
+              </div>
+            </div>
+          </div>
+          <a href="/Mission" class="relative py-2 text-[#1b3942] hover:text-[#b44a22] transition-colors aria-[current]:font-semibold aria-[current]:text-[#b44a22]">Mission & Vision</a>
+          <a href="/blogs" aria-current="true" class="relative py-2 text-[#1b3942] hover:text-[#b44a22] transition-colors aria-[current]:font-semibold aria-[current]:text-[#b44a22]">Blogs</a>
+          <a href="/Pricing" class="relative py-2 text-[#1b3942] hover:text-[#b44a22] transition-colors aria-[current]:font-semibold aria-[current]:text-[#b44a22]">Pricing</a>
+          <div class="relative group">
+            <button type="button" aria-haspopup="true" class="flex items-center gap-1 relative py-2 text-[#1b3942] hover:text-[#b44a22] transition-colors aria-[current]:font-semibold aria-[current]:text-[#b44a22] group-has-[[aria-current]]:font-semibold group-has-[[aria-current]]:text-[#b44a22]"><span>About Us</span><i data-lucide="chevron-down" class="h-4 w-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180"></i></button>
+            <div class="invisible absolute left-0 top-full z-50 w-56 whitespace-normal pt-3 opacity-0 transition-opacity duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              <div class="rounded-xl border border-neutral-200 bg-[#fdf6f2] p-2 shadow-xl">
+                <a href="/About" class="flex items-center gap-3 rounded-lg p-3 text-[#1b3942] hover:bg-white aria-[current]:bg-white transition-colors"><i data-lucide="users" class="h-5 w-5 text-[#b44a22]"></i><span class="font-medium">Our Journey</span></a>
+                <a href="/Contact" class="flex items-center gap-3 rounded-lg p-3 text-[#1b3942] hover:bg-white aria-[current]:bg-white transition-colors"><i data-lucide="phone" class="h-5 w-5 text-[#b44a22]"></i><span class="font-medium">Contact Us</span></a>
+              </div>
+            </div>
+          </div>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="/register" class="hidden sm:inline-flex h-11 px-4 xl:px-6 items-center justify-center whitespace-nowrap rounded-md bg-[#b44a22] font-bold text-white hover:bg-[#933c1d] transition-colors">Get Your LMS Now</a>
+          <button type="button" class="-mr-2 grid h-11 w-11 place-items-center rounded-md text-[#1b3942] hover:bg-[#fdf4f0] lg:hidden" id="menu-button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><i data-lucide="menu" class="h-7 w-7" id="menu-icon"></i><i data-lucide="x" class="h-7 w-7 hidden" id="close-icon"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hidden max-h-[calc(100vh-60px)] overflow-y-auto border-b bg-white shadow-xl lg:hidden" id="mobile-menu">
+    <div class="container mx-auto px-4 py-4">
+      <div class="grid gap-x-8 md:grid-cols-[2fr_3fr]">
+        <a href="/" class="flex min-h-[48px] items-center gap-3 rounded-lg px-3 font-medium text-[#1b3942] hover:bg-[#fdf4f0] aria-[current]:bg-[#fdf4f0] aria-[current]:font-semibold aria-[current]:text-[#b44a22] md:col-start-1 md:row-start-1 transition-colors"><i data-lucide="house" class="h-5 w-5 flex-none text-[#b44a22]"></i>Home</a>
+        <div class="my-2 rounded-xl bg-[#fdf6f2] p-2 md:col-start-2 md:row-span-6 md:row-start-1 md:my-0 md:self-start md:p-3">
+          <p class="px-3 pb-1 pt-2 text-sm font-semibold text-[#435a62]">Products</p>
+          <a href="/AI-First-LMS" class="flex gap-3 rounded-lg p-3 text-[#1b3942] hover:bg-white aria-[current]:bg-white transition-colors"><span class="grid h-10 w-10 flex-none place-items-center rounded-lg bg-[#fce8e0] text-[#b44a22]"><i data-lucide="graduation-cap" class="h-5 w-5"></i></span><span><span class="block font-semibold leading-snug">AI-First LMS</span><span class="block text-sm leading-snug text-[#435a62]">Courses, quizzes and grading with AI built in</span></span></a>
+          <a href="/Advanced-Features" class="flex gap-3 rounded-lg p-3 text-[#1b3942] hover:bg-white aria-[current]:bg-white transition-colors"><span class="grid h-10 w-10 flex-none place-items-center rounded-lg bg-[#fce8e0] text-[#b44a22]"><i data-lucide="list-checks" class="h-5 w-5"></i></span><span><span class="block font-semibold leading-snug">Advanced Features</span><span class="block text-sm leading-snug text-[#435a62]">The full list of what the LMS can do</span></span></a>
+          <a href="/AI-Suite" class="flex gap-3 rounded-lg p-3 text-[#1b3942] hover:bg-white aria-[current]:bg-white transition-colors"><span class="grid h-10 w-10 flex-none place-items-center rounded-lg bg-[#fce8e0] text-[#b44a22]"><i data-lucide="sparkles" class="h-5 w-5"></i></span><span><span class="block font-semibold leading-snug">AI Suite</span><span class="block text-sm leading-snug text-[#435a62]">AI tools for the LMS you already use</span></span></a>
+        </div>
+        <a href="/Mission" class="flex min-h-[48px] items-center gap-3 rounded-lg px-3 font-medium text-[#1b3942] hover:bg-[#fdf4f0] aria-[current]:bg-[#fdf4f0] aria-[current]:font-semibold aria-[current]:text-[#b44a22] md:col-start-1 md:row-start-2 transition-colors"><i data-lucide="target" class="h-5 w-5 flex-none text-[#b44a22]"></i>Mission & Vision</a>
+        <a href="/blogs" aria-current="true" class="flex min-h-[48px] items-center gap-3 rounded-lg px-3 font-medium text-[#1b3942] hover:bg-[#fdf4f0] aria-[current]:bg-[#fdf4f0] aria-[current]:font-semibold aria-[current]:text-[#b44a22] md:col-start-1 md:row-start-3 transition-colors"><i data-lucide="newspaper" class="h-5 w-5 flex-none text-[#b44a22]"></i>Blogs</a>
+        <a href="/Pricing" class="flex min-h-[48px] items-center gap-3 rounded-lg px-3 font-medium text-[#1b3942] hover:bg-[#fdf4f0] aria-[current]:bg-[#fdf4f0] aria-[current]:font-semibold aria-[current]:text-[#b44a22] md:col-start-1 md:row-start-4 transition-colors"><i data-lucide="indian-rupee" class="h-5 w-5 flex-none text-[#b44a22]"></i>Pricing</a>
+        <a href="/About" class="flex min-h-[48px] items-center gap-3 rounded-lg px-3 font-medium text-[#1b3942] hover:bg-[#fdf4f0] aria-[current]:bg-[#fdf4f0] aria-[current]:font-semibold aria-[current]:text-[#b44a22] md:col-start-1 md:row-start-5 transition-colors"><i data-lucide="users" class="h-5 w-5 flex-none text-[#b44a22]"></i>Our Journey</a>
+        <a href="/Contact" class="flex min-h-[48px] items-center gap-3 rounded-lg px-3 font-medium text-[#1b3942] hover:bg-[#fdf4f0] aria-[current]:bg-[#fdf4f0] aria-[current]:font-semibold aria-[current]:text-[#b44a22] md:col-start-1 md:row-start-6 transition-colors"><i data-lucide="phone" class="h-5 w-5 flex-none text-[#b44a22]"></i>Contact Us</a>
+      </div>
+      <div class="mt-3 border-t border-neutral-200 pt-4 sm:hidden">
+        <a href="/register" class="flex h-12 w-full items-center justify-center whitespace-nowrap rounded-md bg-[#b44a22] font-bold text-white hover:bg-[#933c1d] transition-colors">Get Your LMS Now</a>
+      </div>
+      <div class="mt-2 flex justify-center gap-3 md:hidden">
+        <a href="https://x.com/InstructoH75197" aria-label="X" class="grid h-11 w-11 place-items-center rounded-full text-[#435a62] hover:bg-[#fdf4f0] hover:text-[#b44a22]"><svg class="w-5 h-5" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z"/></svg></a>
+        <a href="https://www.facebook.com/people/InstructoHub/61572722776722/" aria-label="Facebook" class="grid h-11 w-11 place-items-center rounded-full text-[#435a62] hover:bg-[#fdf4f0] hover:text-[#b44a22]"><svg class="w-5 h-5" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256C0 376 82.7 476.8 194.2 504.5l0-170.3-52.8 0 0-78.2 52.8 0 0-33.7c0-87.1 39.4-127.5 125-127.5 16.2 0 44.2 3.2 55.7 6.4l0 70.8c-6-.6-16.5-1-29.6-1-42 0-58.2 15.9-58.2 57.2l0 27.8 83.6 0-14.4 78.2-69.3 0 0 175.9C413.8 494.8 512 386.9 512 256z"/></svg></a>
+        <a href="https://www.linkedin.com/company/instructohub" aria-label="LinkedIn" class="grid h-11 w-11 place-items-center rounded-full text-[#435a62] hover:bg-[#fdf4f0] hover:text-[#b44a22]"><svg class="w-5 h-5" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M100.3 448l-92.9 0 0-299.1 92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8 0 39.5 5.7 25.9 15.8 15.8s23.8-15.8 38-15.8 27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.6c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7l0 148.1-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3l0 164.3-.1 0z"/></svg></a>
+        <a href="https://www.youtube.com/@InstructoHub-AI" aria-label="YouTube" class="grid h-11 w-11 place-items-center rounded-full text-[#435a62] hover:bg-[#fdf4f0] hover:text-[#b44a22]"><svg class="w-5 h-5" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M549.7 124.1C543.5 100.4 524.9 81.8 501.4 75.5 458.9 64 288.1 64 288.1 64S117.3 64 74.7 75.5C51.2 81.8 32.7 100.4 26.4 124.1 15 167 15 256.4 15 256.4s0 89.4 11.4 132.3c6.3 23.6 24.8 41.5 48.3 47.8 42.6 11.5 213.4 11.5 213.4 11.5s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zM232.2 337.6l0-162.4 142.7 81.2-142.7 81.2z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- header:end -->
   <main class="flex-grow">
     <header class="w-full bg-[#1b3942] text-white py-20 md:py-24 relative overflow-hidden">
       <div class="absolute inset-0 bg-gradient-to-r from-[#142b32] to-[#1b3942] opacity-90"></div>
@@ -334,11 +426,108 @@
       </div>
     </section>
   </main>
-  <div id="footer-placeholder"></div>
+  <!-- footer:start (edit private/footer.html, not here) -->
+<footer class="bg-secondary text-white border-t-4 border-brand">
+  <div class="container mx-auto px-4">
+    <div class="py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <div>
+          <img src="/assets/images/website/Instructo_hub_logo_white.png"
+            alt="InstructoHub Learning Management System in India" class="mb-6 max-w-[180px]" />
+          <p class="text-gray-300 mt-4">
+            Empowering education through innovative learning solutions.
+          </p>
+          <div class="flex space-x-4 mt-6">
+            <a href="https://x.com/InstructoH75197" target="_blank"
+              class="bg-brand p-2 rounded-full text-white hover:bg-brand-600 transition-colors" aria-label="Twitter">
+              <i class="fa-brands fa-x-twitter"></i>
+            </a>
+            <a href="https://www.facebook.com/people/InstructoHub/61572722776722/" target="_blank"
+              class="bg-brand p-2 rounded-full text-white hover:bg-brand-600 transition-colors" aria-label="Facebook">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="https://www.linkedin.com/company/instructohub" target="_blank"
+              class="bg-brand p-2 rounded-full text-white hover:bg-brand-600 transition-colors" aria-label="LinkedIn">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+            <a href="https://www.youtube.com/@InstructoHub-AI" target="_blank"
+              class="bg-brand p-2 rounded-full text-white hover:bg-brand-600 transition-colors" aria-label="Youtube">
+              <i class="fa-brands fa-youtube"></i>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h3
+            class="text-lg font-semibold mb-6 relative after:content-[''] after:absolute after:left-0 after:-bottom-2 after:h-1 after:w-16 after:bg-brand">
+            Quick Links
+          </h3>
+          <nav class="space-y-1">
+            <a href="/" class="block text-gray-300 hover:text-brand transition-colors">Home</a>
+            <span class="block text-gray-300 pt-1 font-medium">Products</span>
+            <a href="/AI-First-LMS" class="block text-gray-300 hover:text-brand transition-colors pl-4">AI-First
+              LMS</a>
+            <a href="/Advanced-Features" class="block text-gray-300 hover:text-brand transition-colors pl-8">Advanced
+              Features</a>
+            <a href="/AI-Suite" class="block text-gray-300 hover:text-brand transition-colors pl-4">AI
+              Suite</a>
+            <a href="/Mission" class="block text-gray-300 hover:text-brand transition-colors">Mission &
+              Vision</a>
+            <a href="/blogs" class="block text-gray-300 hover:text-brand transition-colors">Blogs</a>
+            <a href="/Pricing" class="block text-gray-300 hover:text-brand transition-colors">Pricing</a>
+            <a href="/About" class="block text-gray-300 hover:text-brand transition-colors">About Us</a>
+          </nav>
+        </div>
+        <div>
+          <a href="/Contact"
+            class="inline-block mb-6 px-4 py-2 bg-brand text-white rounded hover:bg-brand-600 transition-colors">
+            Contact Us
+          </a>
+          <div class="space-y-4">
+            <a href="#" class="flex items-start group">
+              <div class="text-brand mr-3 mt-1">
+                <i data-lucide="map-pin" class="w-[18px] h-[18px]"></i>
+              </div>
+              <span class="text-gray-300 group-hover:text-brand transition-colors">Noida, UP, India</span>
+            </a>
+            <a href="mailto:info@instructohub.com" class="flex items-start group">
+              <div class="text-brand mr-3 mt-1">
+                <i data-lucide="mail" class="w-[18px] h-[18px]"></i>
+              </div>
+              <span class="text-gray-300 group-hover:text-brand transition-colors">info@instructohub.com</span>
+            </a>
+            <a href="tel:+919910093433" class="flex items-start group">
+              <div class="text-brand mr-3 mt-1">
+                <i data-lucide="phone" class="w-[18px] h-[18px]"></i>
+              </div>
+              <span class="text-gray-300 group-hover:text-brand transition-colors">+919910093433</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-gray-700 py-6">
+      <div class="flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+        <p class="text-sm text-gray-300">
+          © <span id="current-year"></span> InstructoHub, All Rights Reserved
+        </p>
+        <div class="flex space-x-6 mt-4 md:mt-0">
+          <a href="/policy/privacy" class="text-sm text-gray-300 hover:text-brand transition-colors">
+            Privacy Policy
+          </a>
+          <a href="/policy/terms" class="text-sm text-gray-300 hover:text-brand transition-colors">
+            Terms of Service
+          </a>
+          <a href="/policy/cancellation_and_refunds" class="text-sm text-gray-300 hover:text-brand transition-colors">
+            Cancellation and Refunds
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/site-menu.js?v=1"></script>
+<!-- footer:end -->
   <script>
-    function toggleMobileMenu() {
-      ["mobile-menu", "menu-icon", "close-icon"].forEach(i => document.getElementById(i).classList.toggle("hidden"));
-    }
     document.addEventListener("DOMContentLoaded", () => lucide.createIcons());
   </script>
 </body>

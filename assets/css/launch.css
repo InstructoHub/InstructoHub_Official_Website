@@ -1,18 +1,18 @@
 /* Shared by the home page and the sign-up page: launch layout and the live LMS sample. */
-:root { --c1: #e16b3b; --c2: #1b3942; --on1: #1b1b1b; --on2: #ffffff; }
+:root { --wrap: 1280px; --c1: #e16b3b; --c2: #1b3942; --on1: #1b1b1b; --on2: #ffffff; }
 .launch-page { color: #1b3942; }
 .launch-page h1, .launch-page h2, .launch-page h3 { text-wrap: balance; line-height: 1.1; }
 .launch-page h2 { font-size: clamp(28px, 3.4vw, 42px); font-weight: 600; }
 .launch-page h3 { font-size: 20px; font-weight: 600; line-height: 1.25; }
 .launch-page p, .launch-page dd { font-size: 17px; line-height: 1.55; }
-.wrap { max-width: 1280px; margin: 0 auto; padding: 88px 16px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 88px 16px; }
 .lead { font-size: 19px !important; color: #435a62; max-width: 58ch; margin-top: 14px; }
 .btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 6px; background: #b44a22; color: #fff; font-weight: 700; font-size: 18px; }
 .btn:hover { background: #933c1d; }
 .launch-page a:focus-visible, .launch-page button:focus-visible, .launch-page input:focus-visible, .launch-page summary:focus-visible { outline: 3px solid #e16b3b; outline-offset: 3px; }
 
 .launch { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); min-height: min(720px, calc(100vh - 112px)); }
-.launch-form { display: flex; justify-content: flex-start; align-items: center; padding: 36px 32px 36px max(16px, calc((100vw - 1280px) / 2 + 16px)); }
+.launch-form { display: flex; justify-content: flex-start; align-items: center; padding: 36px 32px 36px max(16px, calc((100vw - var(--wrap)) / 2 + 16px)); }
 .launch-inner { width: 100%; max-width: 540px; }
 .launch h1 { font-size: clamp(36px, 3.8vw, 54px); font-weight: 600; letter-spacing: -.015em; line-height: 1.05; }
 #try-form { margin-top: 26px; }
@@ -72,3 +72,8 @@
 }
 @media (prefers-reduced-motion: reduce) { .launch-page *, .making * { transition: none !important; animation: none !important; } }
 .launch-page [hidden], .making [hidden] { display: none !important; }
+/* Same width as the site menu on large screens. */
+@media (min-width: 1536px) {
+  :root { --wrap: 1536px; }
+  .launch-inner { max-width: 620px; }
+}

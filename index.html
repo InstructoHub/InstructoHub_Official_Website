@@ -113,21 +113,44 @@
       },
     };
   </script>
+  <link rel="stylesheet" href="/assets/css/launch.css" />
+  <script src="/assets/js/launch.js"></script>
   <style>
-    .parallax-bg {
-      background-image: url("/assets/images/website/parallax.png");
-      background-attachment: fixed;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-size: cover;
-    }
+    .steps { background: #1b3942; color: #fff; }
+    .steps ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 40px; }
+    .steps li svg { width: 36px; height: 36px; color: #f09c7d; margin-bottom: 16px; }
+    .steps li p { color: #cfd5d7; margin-top: 8px; }
+    .live { margin-top: 48px; padding-top: 28px; border-top: 1px solid #435a62; font-size: clamp(20px, 3vw, 34px) !important; overflow-wrap: anywhere; }
+    .live span { color: #cfd5d7; display: inline-block; }
 
-    .capability-content {
-      display: none;
-    }
+    .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 32px; margin-top: 44px; }
+    .shots .big { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+    .shots img { width: 100%; height: auto; border: 1px solid #cfd5d7; border-radius: 8px; }
+    .shots figcaption p { margin-top: 8px; color: #435a62; }
+    .shots figure:not(.big) figcaption { margin-top: 18px; }
+    .shots .big h3 { font-size: 28px; }
+    .more { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 44px; }
+    .more a, .link, .faq p a { color: #933c1d; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 
-    .capability-content.active {
-      display: block;
+    .who { background: #fce8e0; }
+    .who dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 56px; margin-top: 40px; }
+    .who dt { font-size: 22px; font-weight: 600; margin-bottom: 8px; }
+
+    .start { background: #b44a22; color: #fff; }
+    .start .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px; padding-top: 64px; padding-bottom: 64px; }
+    .start p { margin-top: 10px; }
+    .start .btn { background: #fff; color: #933c1d; }
+    .start .btn:hover { background: #fdf4f0; }
+    .start .link { color: #fff; }
+
+    .faq .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 48px; }
+    .faq details { border-bottom: 1px solid #cfd5d7; }
+    .faq summary { cursor: pointer; padding: 18px 0; font-size: 18px; font-weight: 600; }
+    .faq details p { padding: 0 0 20px 20px; color: #435a62; max-width: 66ch; }
+
+    @media (max-width: 767px) {
+      .steps ol, .shots, .shots .big, .who dl, .faq .wrap { grid-template-columns: minmax(0, 1fr); }
+      .faq .wrap { gap: 20px; }
     }
 
     #contact-bar {
@@ -352,596 +375,124 @@
       </div>
     </div>
   </div>
-  <main class="flex-grow">
-    <div id="home" class="relative bg-white pt-20">
-      <div class="container mx-auto px-4">
-        <div class="w-full mb-16">
-          <h1 class="text-7xl mb-6 text-secondary">
-            Your <span class="text-brand">AI-Powered</span> Learning Platform.
-          </h1>
+  <main class="flex-grow launch-page">
+    <section class="launch" id="launch">
+      <div class="launch-form">
+        <div class="launch-inner">
+          <h1>Launch your own branded LMS in minutes.</h1>
+          <p class="lead">InstructoHub is an AI-powered learning platform for schools, colleges and businesses in India. Type your name below and see it as yours.</p>
+          <form id="try-form">
+            <label for="try-name">Your institution or company</label>
+            <input id="try-name" class="field" type="text" maxlength="40" autocomplete="off" placeholder="Sunrise Academy" />
+            <div class="row">
+              <div>
+                <span class="lbl" id="lbl-colours">Your colours</span>
+                <div class="swatches" id="swatches" role="group" aria-labelledby="lbl-colours"></div>
+              </div>
+              <div>
+                <span class="lbl" id="lbl-for">Made for</span>
+                <div class="kinds" id="kinds" role="group" aria-labelledby="lbl-for"></div>
+              </div>
+            </div>
+            <div class="cta">
+              <a class="btn" href="/register">Create my LMS</a>
+              <span>Free for up to 5 users</span>
+            </div>
+          </form>
         </div>
       </div>
-      <div class="w-full overflow-hidden">
-        <img src="/assets/images/website/banner.png" alt="Hero" class="w-full h-auto" />
-      </div>
-    </div>
-    <section id="about" class="pt-24 bg-white pb-20">
-      <div class="container mx-auto px-4">
-        <div class="flex items-center mb-6">
-          <div class="w-2 h-2 bg-brand rounded-full mr-3"></div>
-          <span class="text-sm uppercase tracking-wider text-secondary">About Us</span>
-        </div>
-        <div class="grid md:grid-cols-1 gap-12 items-center">
-          <div>
-            <h2 class="text-5xl mb-6 leading-tight text-secondary">
-              Best Learning Management System in India - InstructoHub
-            </h2>
-          </div>
-          <div class="border-l-2 border-solid p-4 border-brand">
-            <p class="text-2xl pb-6 text-secondary-700">
-              At InstructoHub, we're not just participating in the future of education - we're building it. As
-              the Best Learning Management System in India, our mission is to empower institutions with
-              transformative AI, making learning more personalized, efficient, and impactful. Whether
-              you're looking for a Learning Management System for universities or colleges in India, our
-              platform is designed to meet evolving academic needs.
-            </p>
-            <p class="text-2xl pb-6 text-secondary-700">
-              We understand that every institution is unique. That's why we offer flexible pathways to AI-
-              enabled learning. You can launch a complete, AI-first ecosystem - ideal as an affordable AI
-              LMS for small schools - or enhance your existing system with our intelligent solutions. Our
-              platform also supports advanced capabilities like 24/7 student support, AI, and a smart
-              chatbot tutor for students, ensuring continuous learning and engagement beyond the
-              classroom.
-            </p>
-            <p class="text-2xl pb-6 text-secondary-700">
-              For organizations, InstructoHub also functions as a powerful corporate training LMS and
-              employee training and development platform, helping businesses streamline training,
-              improve workforce skills, and drive productivity.
-            </p>
+      <div class="stage" id="stage">
+        <div class="browser" aria-label="Sample of your own LMS" role="img">
+          <div class="bar"><i></i><i></i><i></i><span><b data-url>sunriseacademy</b>.instructohub.com</span></div>
+          <div class="app">
+            <div class="side">
+              <div class="mono" data-mono></div>
+              <div class="nav on"><i data-lucide="layout-dashboard"></i>Dashboard</div>
+              <div class="nav"><i data-lucide="book-open"></i>Courses</div>
+              <div class="nav"><i data-lucide="calendar"></i>Calendar</div>
+              <div class="nav"><i data-lucide="settings"></i>Admin</div>
+            </div>
+            <div class="body">
+              <div class="top"><strong data-name></strong><i data-lucide="bell"></i></div>
+              <p class="hello">Good morning, Admin!</p>
+              <div class="sub"><span>My courses</span><em>Add course</em></div>
+              <div class="cards" data-cards></div>
+            </div>
           </div>
         </div>
+        <p class="note">A sample view. Your real LMS is created when you sign up.</p>
       </div>
     </section>
-    <section class="py-20 bg-neutral-50">
-      <div class="container mx-auto px-4">
-        <div class="text-center max-w-3xl mx-auto">
-          <h2 class="text-4xl font-semibold text-secondary">
-            An Ecosystem for Every Educator
-          </h2>
-          <p class="text-2xl text-secondary-700 mt-4">
-            Our AI-First LMS is engineered with the flexibility to serve the
-            unique needs of any learning environment.
-          </p>
-        </div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-12">
-          <div
-            class="bg-white p-8 text-center rounded-2xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border-t-4 border-brand-200">
-            <i data-lucide="university" class="w-12 h-12 text-brand mx-auto mb-4"></i>
-            <h3 class="text-2xl font-semibold text-secondary">
-              Higher Education
-            </h3>
-            <p class="text-secondary-700 mt-2">
-              For universities and colleges building a dynamic, scalable
-              digital campus.
-            </p>
-          </div>
-          <div
-            class="bg-white p-8 text-center rounded-2xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border-t-4 border-brand-200">
-            <i data-lucide="school" class="w-12 h-12 text-brand mx-auto mb-4"></i>
-            <h3 class="text-2xl font-semibold text-secondary">
-              K-12 Institutions
-            </h3>
-            <p class="text-secondary-700 mt-2">
-              Empowering teachers and engaging students from primary to
-              secondary school.
-            </p>
-          </div>
-          <div
-            class="bg-white p-8 text-center rounded-2xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border-t-4 border-brand-200">
-            <i data-lucide="briefcase" class="w-12 h-12 text-brand mx-auto mb-4"></i>
-            <h3 class="text-2xl font-semibold text-secondary">
-              Corporate Training
-            </h3>
-            <p class="text-secondary-700 mt-2">
-              For businesses focused on effective employee onboarding and
-              skill development.
-            </p>
-          </div>
-          <div
-            class="bg-white p-8 text-center rounded-2xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border-t-4 border-brand-200">
-            <i data-lucide="rocket" class="w-12 h-12 text-brand mx-auto mb-4"></i>
-            <h3 class="text-2xl font-semibold text-secondary">
-              EdTech Innovators
-            </h3>
-            <p class="text-secondary-700 mt-2">
-              The perfect headless foundation for startups building the next
-              big thing in education.
-            </p>
-          </div>
-        </div>
+
+    <section class="steps">
+      <div class="wrap">
+        <h2>One short form, and your LMS is live</h2>
+        <ol>
+          <li><i data-lucide="building-2"></i><h3>Add your name and logo</h3><p>Choose your web address too. You see at once if it is available.</p></li>
+          <li><i data-lucide="palette"></i><h3>Pick your colours</h3><p>Two or more brand colours are enough. You can change the theme later.</p></li>
+          <li><i data-lucide="key-round"></i><h3>Set your admin login</h3><p>Press the button, and keep the window open while we set up your database and secure address.</p></li>
+        </ol>
+        <p class="live"><span>Then sign in at</span> <strong><b data-url>sunriseacademy</b><wbr>.instructohub.com</strong></p>
       </div>
     </section>
-    <section id="products" class="py-20">
-      <div class="container mx-auto px-4">
-        <div class="flex items-center mb-8">
-          <div class="w-2 h-2 bg-brand rounded-full mr-3"></div>
-          <span class="text-sm uppercase tracking-wider text-secondary">CHOOSE YOUR PATH TO AI</span>
+
+    <section class="ready">
+      <div class="wrap">
+        <h2>You do not start with an empty LMS</h2>
+        <p class="lead">The AI tools for teachers and learners are already inside. These are real screens from InstructoHub.</p>
+        <div class="shots">
+          <figure class="big">
+            <img src="/assets/images/home/course-builder.webp" width="1400" height="877" loading="lazy" alt="InstructoGen arranging course modules in the InstructoHub LMS" />
+            <figcaption><h3>Build a course from your own material</h3><p>Upload your content. InstructoGen suggests the modules, and you arrange and approve them.</p></figcaption>
+          </figure>
+          <figure>
+            <img src="/assets/images/home/ai-tutor.webp" width="1400" height="732" loading="lazy" alt="InstructoEcho, the chatbot tutor for students, answering a chemistry question" />
+            <figcaption><h3>A chatbot tutor for students, 24/7</h3><p>InstructoEcho answers questions about the course, at any hour.</p></figcaption>
+          </figure>
+          <figure>
+            <img src="/assets/images/home/practice.webp" width="1400" height="697" loading="lazy" alt="InstructoPace self-practice question with four options" />
+            <figcaption><h3>Practice at each learner's own pace</h3><p>InstructoPace™ gives adaptive questions from the course, with instant feedback.</p></figcaption>
+          </figure>
         </div>
-        <h2 class="text-5xl mb-6 leading-tight text-secondary">
-          Corporate Training LMS & Multi-tenant LMS for Scalable Learning
-        </h2>
-        <div class="border-l-2 border-solid p-4 border-brand mb-16">
-          <p class="text-2xl pb-4 text-secondary-700">
-            We understand that a Learning Management System is the operational and academic core
-            of the institution. InstructoHub offers a powerful employee training and development platform
-            designed for both education and enterprise needs. Whether you need a Learning
-            Management System for universities or a scalable Multi-tenant LMS, our solution adapts to
-            your growth.
-            <br>
-            <br>
-            For institutions building a next-generation ecosystem, our customizable AI-First platform
-            works as an affordable AI LMS for small schools while also supporting advanced use cases
-            like White-label LMS deployments. For organizations and colleges enhancing existing
-            systems, our AI Suite integrates features like 24/7 student support AI and a smart chatbot
-            tutor for students, ensuring seamless adoption without migration.
-          </p>
-        </div>
-        <div class="grid md:grid-cols-2 gap-8">
-          <div
-            class="bg-secondary p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300 border-t-4 border-brand flex flex-col">
-            <div class="flex-grow">
-              <i data-lucide="rocket" class="w-12 h-12 text-brand mb-4"></i>
-              <h3 class="text-3xl font-semibold text-white mb-3">
-                Your Personalized, AI-Powered Learning Solution in Minutes
-              </h3>
-              <p class="text-xl text-white mb-6">
-                Forget about lengthy sales calls, complex forms, and
-                implementation hassles. We believe you should be able to
-                launch your digital campus today. This pathway offers a
-                complete, standalone learning ecosystem built on a foundation
-                of intuitive design and powerful AI. It's designed for
-                immediate impact, allowing you to go from registration to a
-                fully operational, personalized LMS in a fraction of the time
-                traditionally required.
-              </p>
-              <ul class="text-lg space-y-4 text-white mb-6">
-                <li class="flex items-start">
-                  <i data-lucide="check-circle"
-                    class="w-5 h-5 text-brand mr-3 mt-1 flex-shrink-0"></i><span><strong>Effortless Onboarding &
-                      Intuitive Design:</strong>
-                    Incredibly easy to adopt for both educators and learners
-                    with a clean interface.</span>
-                </li>
-                <li class="flex items-start">
-                  <i data-lucide="check-circle" class="w-5 h-5 text-brand mr-3 mt-1 flex-shrink-0"></i><span><strong>AI
-                      Assistant for Educators:</strong> Helps with
-                    automated course creation, intelligent assessments, and
-                    sophisticated grading assistance.</span>
-                </li>
-                <li class="flex items-start">
-                  <i data-lucide="check-circle" class="w-5 h-5 text-brand mr-3 mt-1 flex-shrink-0"></i><span><strong>AI
-                      Assistant for Students:</strong> Delivers 24/7
-                    support and adaptive learning paths that adjust to each
-                    student's individual pace.</span>
-                </li>
-              </ul>
-            </div>
-            <div class="mt-auto pt-6">
-              <a href="/AI-First-LMS"
-                class="inline-block bg-brand text-white font-semibold py-3 px-6 rounded-md hover:bg-brand-600 transition-colors">
-                Launch Your AI-First Campus Today
-              </a>
-            </div>
-          </div>
-          <div
-            class="bg-neutral-50 p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300 border-t-4 border-brand flex flex-col">
-            <div class="flex-grow">
-              <i data-lucide="zap" class="w-12 h-12 text-brand mb-4"></i>
-              <h3 class="text-3xl font-semibold text-secondary mb-3">
-                Upgrade Your Current LMS with an Instant Intelligence Layer
-              </h3>
-              <p class="text-xl text-secondary-700 mb-6">
-                This pathway allows you to elevate the learning platform you
-                already use. The InstructoHub AI Suite is a powerful upgrade
-                that seamlessly integrates to unlock a new dimension of
-                intelligence. Instantly enhance your platform with a
-                collection of specialized AI tools designed to automate course
-                creation, enrich content, and streamline administration.
-              </p>
-              <ul class="text-lg space-y-4 text-secondary-700 mb-6">
-                <li class="flex items-start">
-                  <i data-lucide="check-circle"
-                    class="w-5 h-5 text-brand mr-3 mt-1 flex-shrink-0"></i><span><strong>Automate Course Creation &
-                      Grading:</strong>
-                    Empower educators with InstructoGen to build
-                    curriculum-aligned content and use AI to automate the
-                    grading process.</span>
-                </li>
-                <li class="flex items-start">
-                  <i data-lucide="check-circle"
-                    class="w-5 h-5 text-brand mr-3 mt-1 flex-shrink-0"></i><span><strong>Enhance Student
-                      Engagement:</strong> Provide
-                    instant support with an AI-powered chatbot and offer InstructoPace, an adaptive, self-paced practice module for learners to
-                    master concepts.</span>
-                </li>
-                <li class="flex items-start">
-                  <i data-lucide="check-circle"
-                    class="w-5 h-5 text-brand mr-3 mt-1 flex-shrink-0"></i><span><strong>Centralized AI Control &
-                      Insights:</strong> From
-                    a single dashboard, manage AI settings, monitor usage and
-                    ROI, and implement institution-wide AI policies to ensure
-                    impact.</span>
-                </li>
-              </ul>
-            </div>
-            <div class="mt-auto pt-6">
-              <a href="/AI-Suite"
-                class="inline-block bg-brand text-white font-semibold py-3 px-6 rounded-md hover:bg-brand-600 transition-colors">
-                Enhance Your LMS with the AI Suite
-              </a>
-            </div>
-          </div>
-        </div>
+        <p class="more"><a href="/AI-First-LMS">See how the AI-First LMS works</a><a href="/Advanced-Features">See all features</a></p>
       </div>
     </section>
-    <div class="relative w-full h-[500px] overflow-hidden">
-      <div class="absolute inset-0 w-full h-full bg-no-repeat bg-center bg-cover parallax-bg">
-        <div class="absolute inset-0 bg-secondary-900/80"></div>
-      </div>
-      <div class="container mx-auto px-4 relative h-full flex items-center">
-        <div class="max-w-3xl">
-          <p class="text-3xl md:text-4xl leading-relaxed text-white italic">
-            "Our goal is to enhance learning, empower educators, and create
-            long-term value through AI-driven innovation in education space."
-          </p>
-        </div>
-      </div>
-    </div>
-    <section id="capabilities" class="py-24 bg-neutral-50">
-      <div class="container mx-auto px-4">
-        <div class="flex items-center mb-8">
-          <div class="w-2 h-2 bg-brand rounded-full mr-3"></div>
-          <span class="text-sm uppercase tracking-wider text-secondary">CORE CAPABILITIES</span>
-        </div>
-        <h2 class="text-5xl mb-6 leading-tight text-secondary">
-          An Intelligent Foundation for Modern Education
-        </h2>
-        <div class="border-l-2 border-solid p-4 border-brand mb-16">
-          <p class="text-2xl pb-4 text-secondary-700">
-            Our platform is built on four key pillars that leverage AI to
-            create a more effective, efficient, and engaging learning
-            ecosystem for everyone involved.
-          </p>
-        </div>
-        <div class="grid md:grid-cols-3 gap-8 lg:gap-12">
-          <div class="md:col-span-1">
-            <ul id="capability-tabs" class="space-y-4">
-              <li>
-                <button data-target="tab-1"
-                  class="capability-tab w-full text-left p-4 rounded-lg transition-all duration-300 bg-brand text-white shadow-md">
-                  <div class="flex items-center">
-                    <i data-lucide="award" class="w-6 h-6 mr-3"></i>
-                    <span class="font-semibold">Advance Teaching Excellence</span>
-                  </div>
-                </button>
-              </li>
-              <li>
-                <button data-target="tab-2"
-                  class="capability-tab w-full text-left p-4 rounded-lg transition-all duration-300 bg-white hover:bg-gray-100">
-                  <div class="flex items-center">
-                    <i data-lucide="graduation-cap" class="w-6 h-6 mr-3 text-brand"></i>
-                    <span class="font-semibold text-secondary">Accelerate Student Success</span>
-                  </div>
-                </button>
-              </li>
-              <li>
-                <button data-target="tab-3"
-                  class="capability-tab w-full text-left p-4 rounded-lg transition-all duration-300 bg-white hover:bg-gray-100">
-                  <div class="flex items-center">
-                    <i data-lucide="trending-up" class="w-6 h-6 mr-3 text-brand"></i>
-                    <span class="font-semibold text-secondary">Build for Tomorrow's Needs</span>
-                  </div>
-                </button>
-              </li>
-              <li>
-                <button data-target="tab-4"
-                  class="capability-tab w-full text-left p-4 rounded-lg transition-all duration-300 bg-white hover:bg-gray-100">
-                  <div class="flex items-center">
-                    <i data-lucide="shield-check" class="w-6 h-6 mr-3 text-brand"></i>
-                    <span class="font-semibold text-secondary">Ensure Platform Integrity</span>
-                  </div>
-                </button>
-              </li>
-            </ul>
-          </div>
-          <div id="capability-content-area" class="md:col-span-2 bg-white p-8 rounded-2xl shadow-lg">
-            <div id="tab-1" class="capability-content animate-fadeIn active">
-              <h3 class="text-3xl font-semibold text-secondary mb-4">
-                Advance Teaching Excellence
-              </h3>
-              <p class="text-lg text-secondary-700 mb-6">
-                Give your faculty the gift of time. Our AI co-pilot automates
-                tedious administrative work - from lesson planning to grading
-                - allowing educators to transition from task managers to true
-                mentors who can focus on high-impact, personalized
-                instruction.
-              </p>
-              <ul class="space-y-3 text-lg text-secondary-700">
-                <li class="flex items-center">
-                  <i data-lucide="arrow-right" class="w-4 h-4 text-brand mr-3 flex-shrink-0"></i>Build pedagogically
-                  sound courses in minutes, not weeks.
-                </li>
-                <li class="flex items-center">
-                  <i data-lucide="arrow-right" class="w-4 h-4 text-brand mr-3 flex-shrink-0"></i>Reclaim hundreds of
-                  hours with automated grading.
-                </li>
-                <li class="flex items-center">
-                  <i data-lucide="arrow-right" class="w-4 h-4 text-brand mr-3 flex-shrink-0"></i>Empower faculty to
-                  focus on what they do best: teach.
-                </li>
-              </ul>
-            </div>
-            <div id="tab-2" class="capability-content animate-fadeIn">
-              <h3 class="text-3xl font-semibold text-secondary mb-4">
-                Accelerate Student Success
-              </h3>
-              <p class="text-lg text-secondary-700 mb-6">
-                Create a dynamic learning environment that adapts to every
-                student. Our platform delivers personalized learning paths
-                that address knowledge gaps and challenge high-achievers,
-                fostering both competence and confidence. This leads to higher
-                engagement, better retention, and improved outcomes.
-              </p>
-              <ul class="space-y-3 text-lg text-secondary-700">
-                <li class="flex items-center">
-                  <i data-lucide="arrow-right" class="w-4 h-4 text-brand mr-3 flex-shrink-0"></i>Deliver truly adaptive
-                  learning journeys at scale.
-                </li>
-                <li class="flex items-center">
-                  <i data-lucide="arrow-right" class="w-4 h-4 text-brand mr-3 flex-shrink-0"></i>Provide 24/7 academic
-                  support with intelligent AI tutors.
-                </li>
-                <li class="flex items-center">
-                  <i data-lucide="arrow-right" class="w-4 h-4 text-brand mr-3 flex-shrink-0"></i>Boost student
-                  confidence with InstructoPace, our adaptive self-practice module.
-                </li>
-              </ul>
-            </div>
-            <div id="tab-3" class="capability-content animate-fadeIn">
-              <h3 class="text-3xl font-semibold text-secondary mb-4">
-                Build for Tomorrow's Needs
-              </h3>
-              <p class="text-lg text-secondary-700 mb-6">
-                Invest in a platform engineered for evolution. Our headless
-                architecture and commitment to continuous innovation mean
-                you're not just buying a solution for today, but a partnership
-                for the future. Stay at the vanguard of educational technology
-                without costly migrations or overhauls.
-              </p>
-              <ul class="space-y-3 text-lg text-secondary-700">
-                <li class="flex items-center">
-                  <i data-lucide="arrow-right" class="w-4 h-4 text-brand mr-3 flex-shrink-0"></i>Benefit from a
-                  flexible, scalable investment model.
-                </li>
-                <li class="flex items-center">
-                  <i data-lucide="arrow-right" class="w-4 h-4 text-brand mr-3 flex-shrink-0"></i>Seamlessly integrate
-                  the latest AI advancements as they
-                  emerge.
-                </li>
-                <li class="flex items-center">
-                  <i data-lucide="arrow-right" class="w-4 h-4 text-brand mr-3 flex-shrink-0"></i>Ensure long-term value
-                  with a future-proof foundation.
-                </li>
-              </ul>
-            </div>
-            <div id="tab-4" class="capability-content animate-fadeIn">
-              <h3 class="text-3xl font-semibold text-secondary mb-4">
-                Ensure Platform Integrity & Governance
-              </h3>
-              <p class="text-lg text-secondary-700 mb-6">
-                Deploy AI with confidence. Our powerful admin dashboard gives
-                you total control over your AI ecosystem. Manage policies,
-                monitor costs, and ensure security and compliance from a
-                centralized hub, providing a safe, scalable, and future-ready
-                platform for your entire institution.
-              </p>
-              <ul class="space-y-3 text-lg text-secondary-700">
-                <li class="flex items-center">
-                  <i data-lucide="arrow-right" class="w-4 h-4 text-brand mr-3 flex-shrink-0"></i>Implement granular,
-                  institution-wide AI policies.
-                </li>
-                <li class="flex items-center">
-                  <i data-lucide="arrow-right" class="w-4 h-4 text-brand mr-3 flex-shrink-0"></i>Monitor ROI, feature
-                  adoption, and usage across campus.
-                </li>
-                <li class="flex items-center">
-                  <i data-lucide="arrow-right" class="w-4 h-4 text-brand mr-3 flex-shrink-0"></i>Integrate preferred AI
-                  models and custom APIs securely.
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
+
+    <section class="who" id="about">
+      <div class="wrap">
+        <h2>A Learning Management System for every kind of institution</h2>
+        <dl>
+          <div><dt>Schools</dt><dd>An affordable AI LMS for small schools, and for larger K-12 groups. Start small and add classes as you grow.</dd></div>
+          <div><dt>Universities and colleges</dt><dd>A Learning Management System for universities and colleges in India: courses, assignments, quizzes and gradebook in one place.</dd></div>
+          <div><dt>Businesses</dt><dd>A corporate training LMS for onboarding, compliance and skills. An employee training and development platform under your own brand.</dd></div>
+          <div><dt>Training companies and EdTech startups</dt><dd>A white-label LMS with your name on it. With a multi-tenant LMS, each client gets a separate space.</dd></div>
+        </dl>
       </div>
     </section>
-    <section class="py-24 bg-white border-t border-neutral-200">
-      <div class="container mx-auto px-4">
-        <div class="flex items-center mb-8">
-          <div class="w-2 h-2 bg-brand rounded-full mr-3"></div>
-          <span class="text-sm uppercase tracking-wider text-secondary">FAQs</span>
+
+    <section class="start">
+      <div class="wrap">
+        <div>
+          <h2>Start free, with up to 5 users</h2>
+          <p>Add more users when you are ready. We host it, so you need no server and no technical team.</p>
         </div>
-        <h2 class="text-5xl mb-6 leading-tight text-secondary">
-          Frequently Asked Questions
-        </h2>
-        <div class="border-l-2 border-solid p-4 border-brand mb-16">
-          <p class="text-2xl pb-4 text-secondary-700">
-            Everything you need to know about InstructoHub and our AI-powered LMS.
-          </p>
-        </div>
-        <div class="max-w-full space-y-4" id="faq-container">
-          <div
-            class="faq-item bg-neutral-50 border border-neutral-200 rounded-xl overflow-hidden transition-all duration-300">
-            <button class="faq-toggle w-full flex justify-between items-center p-6 text-left">
-              <span class="text-lg font-semibold text-secondary">
-                What Makes InstructoHub The Best Learning Management System In India?
-              </span>
-              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-brand transition-transform duration-300"></i>
-            </button>
-            <div
-              class="faq-content max-h-0 overflow-hidden opacity-0 px-6 bg-white text-secondary-700 text-lg transition-all duration-500 ease-in-out">
-              <div class="pb-6 pt-2">
-                InstructoHub stands out as the Best Learning Management System in India due to its AI-powered features,
-                user-friendly interface, and scalability for institutions and businesses. It supports personalized
-                learning, automation, and advanced analytics for better outcomes.
-              </div>
-            </div>
-          </div>
-          <div
-            class="faq-item bg-neutral-50 border border-neutral-200 rounded-xl overflow-hidden transition-all duration-300">
-            <button class="faq-toggle w-full flex justify-between items-center p-6 text-left">
-              <span class="text-lg font-semibold text-secondary">
-                Is InstructoHub Suitable As A Learning Management System For Universities?
-              </span>
-              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-brand transition-transform duration-300"></i>
-            </button>
-            <div
-              class="faq-content max-h-0 overflow-hidden opacity-0 px-6 bg-white text-secondary-700 text-lg transition-all duration-500 ease-in-out">
-              <div class="pb-6 pt-2">
-                Yes, InstructoHub is a highly effective Learning Management System for universities, offering tools for
-                course management, assessments, collaboration, and performance tracking tailored to higher education
-                needs.
-              </div>
-            </div>
-          </div>
-          <div
-            class="faq-item bg-neutral-50 border border-neutral-200 rounded-xl overflow-hidden transition-all duration-300">
-            <button class="faq-toggle w-full flex justify-between items-center p-6 text-left">
-              <span class="text-lg font-semibold text-secondary">
-                Can Colleges Use InstructoHub As The Best Online LMS in India?
-              </span>
-              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-brand transition-transform duration-300"></i>
-            </button>
-            <div
-              class="faq-content max-h-0 overflow-hidden opacity-0 px-6 bg-white text-secondary-700 text-lg transition-all duration-500 ease-in-out">
-              <div class="pb-6 pt-2">
-                Absolutely. InstructoHub is considered one of the best online LMS for colleges in India, helping
-                institutions manage online classes, student engagement, and academic workflows efficiently.
-              </div>
-            </div>
-          </div>
-          <div
-            class="faq-item bg-neutral-50 border border-neutral-200 rounded-xl overflow-hidden transition-all duration-300">
-            <button class="faq-toggle w-full flex justify-between items-center p-6 text-left">
-              <span class="text-lg font-semibold text-secondary">
-                Does InstructoHub Offer A Corporate Training LMS For Businesses?
-              </span>
-              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-brand transition-transform duration-300"></i>
-            </button>
-            <div
-              class="faq-content max-h-0 overflow-hidden opacity-0 px-6 bg-white text-secondary-700 text-lg transition-all duration-500 ease-in-out">
-              <div class="pb-6 pt-2">
-                Yes, InstructoHub functions as a robust corporate training LMS, enabling organizations to deliver
-                structured training programs, track employee progress, and enhance workforce productivity.
-              </div>
-            </div>
-          </div>
-          <div
-            class="faq-item bg-neutral-50 border border-neutral-200 rounded-xl overflow-hidden transition-all duration-300">
-            <button class="faq-toggle w-full flex justify-between items-center p-6 text-left">
-              <span class="text-lg font-semibold text-secondary">
-                How Does InstructoHub Support Employee Training And Development?
-              </span>
-              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-brand transition-transform duration-300"></i>
-            </button>
-            <div
-              class="faq-content max-h-0 overflow-hidden opacity-0 px-6 bg-white text-secondary-700 text-lg transition-all duration-500 ease-in-out">
-              <div class="pb-6 pt-2">
-                As an employee training and development platform, InstructoHub provides tools for onboarding, skill
-                development, compliance training, and performance monitoring in one centralized system.
-              </div>
-            </div>
-          </div>
-          <div
-            class="faq-item bg-neutral-50 border border-neutral-200 rounded-xl overflow-hidden transition-all duration-300">
-            <button class="faq-toggle w-full flex justify-between items-center p-6 text-left">
-              <span class="text-lg font-semibold text-secondary">
-                Is There An Affordable AI LMS For Small Schools?
-              </span>
-              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-brand transition-transform duration-300"></i>
-            </button>
-            <div
-              class="faq-content max-h-0 overflow-hidden opacity-0 px-6 bg-white text-secondary-700 text-lg transition-all duration-500 ease-in-out">
-              <div class="pb-6 pt-2">
-                Yes, InstructoHub offers an affordable AI LMS for small schools, allowing smaller institutions to access
-                advanced features like automation, AI-based learning paths, and digital classrooms without high costs.
-              </div>
-            </div>
-          </div>
-          <div
-            class="faq-item bg-neutral-50 border border-neutral-200 rounded-xl overflow-hidden transition-all duration-300">
-            <button class="faq-toggle w-full flex justify-between items-center p-6 text-left">
-              <span class="text-lg font-semibold text-secondary">
-                What Is 24/7 Student Support AI in InstructoHub?
-              </span>
-              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-brand transition-transform duration-300"></i>
-            </button>
-            <div
-              class="faq-content max-h-0 overflow-hidden opacity-0 px-6 bg-white text-secondary-700 text-lg transition-all duration-500 ease-in-out">
-              <div class="pb-6 pt-2">
-                InstructoHub includes 24/7 student support AI, which ensures students receive instant assistance
-                anytime, improving learning continuity and reducing dependency on manual support systems.
-              </div>
-            </div>
-          </div>
-          <div
-            class="faq-item bg-neutral-50 border border-neutral-200 rounded-xl overflow-hidden transition-all duration-300">
-            <button class="faq-toggle w-full flex justify-between items-center p-6 text-left">
-              <span class="text-lg font-semibold text-secondary">
-                How Does The Chatbot Tutor For Students Work?
-              </span>
-              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-brand transition-transform duration-300"></i>
-            </button>
-            <div
-              class="faq-content max-h-0 overflow-hidden opacity-0 px-6 bg-white text-secondary-700 text-lg transition-all duration-500 ease-in-out">
-              <div class="pb-6 pt-2">
-                The chatbot tutor for students in InstructoHub uses AI to answer queries, provide study guidance, and
-                offer personalized recommendations, enhancing student engagement and learning efficiency.
-              </div>
-            </div>
-          </div>
-          <div
-            class="faq-item bg-neutral-50 border border-neutral-200 rounded-xl overflow-hidden transition-all duration-300">
-            <button class="faq-toggle w-full flex justify-between items-center p-6 text-left">
-              <span class="text-lg font-semibold text-secondary">
-                Does InstructoHub Provide White-label LMS Solutions?
-              </span>
-              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-brand transition-transform duration-300"></i>
-            </button>
-            <div
-              class="faq-content max-h-0 overflow-hidden opacity-0 px-6 bg-white text-secondary-700 text-lg transition-all duration-500 ease-in-out">
-              <div class="pb-6 pt-2">
-                Yes, InstructoHub offers a fully customizable White-label LMS, allowing institutions and businesses to
-                brand the platform as their own and deliver a seamless, personalized learning experience.
-              </div>
-            </div>
-          </div>
-          <div
-            class="faq-item bg-neutral-50 border border-neutral-200 rounded-xl overflow-hidden transition-all duration-300">
-            <button class="faq-toggle w-full flex justify-between items-center p-6 text-left">
-              <span class="text-lg font-semibold text-secondary">
-                What Is A Multi-tenant LMS, And How Does InstructoHub Support It?
-              </span>
-              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-brand transition-transform duration-300"></i>
-            </button>
-            <div
-              class="faq-content max-h-0 overflow-hidden opacity-0 px-6 bg-white text-secondary-700 text-lg transition-all duration-500 ease-in-out">
-              <div class="pb-6 pt-2">
-                A Multi-tenant LMS allows multiple users or organizations to operate independently within a single
-                system. InstructoHub's multi-tenant architecture enables efficient management, scalability, and secure
-                data separation for different clients or departments.
-              </div>
-            </div>
-          </div>
+        <div class="cta"><a class="btn" href="/register">Create my LMS</a><a class="link" href="/Pricing">See pricing</a></div>
+      </div>
+    </section>
+
+    <section class="faq">
+      <div class="wrap">
+        <h2>Questions people ask first</h2>
+        <div>
+          <details open><summary>How long does it take to launch my LMS?</summary><p>A few minutes. You fill in one form with your name, logo, colours and admin login, and the system creates your LMS while you wait.</p></details>
+          <details><summary>Which is the best learning management system in India for my institution?</summary><p>The one your teachers and learners will really use. That is why you can create a free InstructoHub LMS for up to 5 users, try it with your own course, and then decide.</p></details>
+          <details><summary>Is InstructoHub suitable for universities and colleges?</summary><p>Yes. It has course management, assignments, quizzes, discussion forums, a gradebook and reports.</p></details>
+          <details><summary>Is there an affordable AI LMS for small schools?</summary><p>Yes. The free plan covers up to 5 users, and paid plans are charged per user. The <a href="/Pricing">Pricing page</a> has the details.</p></details>
+          <details><summary>Can we use it as a corporate training LMS?</summary><p>Yes. Companies use it for onboarding, skill development and compliance training, and can track each employee's progress.</p></details>
+          <details><summary>Do you offer a white-label LMS?</summary><p>Yes. Your name, logo, colours and web address are on the platform, so learners see your brand.</p></details>
+          <details><summary>What is a multi-tenant LMS?</summary><p>One platform that runs many separate LMSs. Each organisation or department has its own space, users and data.</p></details>
+          <details><summary>How does the chatbot tutor for students work?</summary><p>InstructoEcho answers questions about the course a student is studying. It is available 24/7, and teachers stay in charge of the content.</p></details>
+          <details><summary>We already have an LMS. Can we still use your AI tools?</summary><p>Yes. Our <a href="/AI-Suite">AI Suite</a> adds them to an existing LMS.</p></details>
         </div>
       </div>
     </section>
@@ -1068,71 +619,39 @@
     }
     document.addEventListener("DOMContentLoaded", function () {
       lucide.createIcons();
-      const tabs = document.querySelectorAll(".capability-tab");
-      const contents = document.querySelectorAll(".capability-content");
-      if (tabs.length > 0 && contents.length > 0) {
-        tabs.forEach((tab) => {
-          tab.addEventListener("click", () => {
-            const target = tab.getAttribute("data-target");
-            tabs.forEach((t) => {
-              t.classList.remove("bg-brand", "text-white", "shadow-md");
-              t.classList.add("bg-white", "hover:bg-gray-100");
-              const span = t.querySelector("span");
-              if (span) {
-                span.classList.add("text-secondary");
-              }
-              const icon = t.querySelector("svg");
-              if (icon) {
-                icon.classList.add("text-brand");
-              }
-            });
-            tab.classList.add("bg-brand", "text-white", "shadow-md");
-            tab.classList.remove("bg-white", "hover:bg-gray-100");
-            const activeSpan = tab.querySelector("span");
-            if (activeSpan) {
-              activeSpan.classList.remove("text-secondary");
-            }
-            const activeIcon = tab.querySelector("svg");
-            if (activeIcon) {
-              activeIcon.classList.remove("text-brand");
-            }
-            contents.forEach((content) => {
-              content.classList.remove("active");
-              if (content.id === target) {
-                content.classList.add("active");
-              }
-            });
-          });
-        });
-      }
       const yearSpan = document.getElementById("current-year");
       if (yearSpan) {
         yearSpan.textContent = new Date().getFullYear();
       }
     });
-    document.querySelectorAll(".faq-toggle").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const item = btn.closest(".faq-item");
-        const content = item.querySelector(".faq-content");
-        const inner = content.firstElementChild;
-        const icon = item.querySelector(".faq-icon");
-        const isOpen = content.classList.contains("open");
-        document.querySelectorAll(".faq-content").forEach((el) => {
-          el.style.maxHeight = null;
-          el.classList.remove("open", "opacity-100");
-          el.classList.add("opacity-0");
-        });
-        document.querySelectorAll(".faq-icon").forEach((ic) => {
-          ic.classList.remove("rotate-180");
-        });
-        if (!isOpen) {
-          content.classList.add("open", "opacity-100");
-          content.classList.remove("opacity-0");
-          content.style.maxHeight = inner.scrollHeight + "px";
-          icon.classList.add("rotate-180");
-        }
+    {
+      // Live sample of a visitor's own LMS. The sign-up page picks up the same details.
+      const $ = id => document.getElementById(id), input = $("try-name");
+      const [, a0, b0] = Launch.palettes[0], kept = Launch.load();
+      const state = { name: kept.name, c1: kept.c1 || a0, c2: kept.c2 || b0, kind: kept.kind || "School" };
+      const paint = () => {
+        const sample = Launch.kinds[state.kind][0], name = state.name.trim() || sample;
+        input.placeholder = sample;
+        Launch.setName(name);
+        Launch.setAddress(Launch.slug(name) || "yourname");
+        Launch.setColours(state.c1, state.c2);
+        Launch.markSwatch($("swatches"), state.c1, state.c2);
+      };
+      const change = part => { Object.assign(state, part); Launch.save(state); paint(); };
+      Launch.swatches($("swatches"), (c1, c2) => change({ c1, c2 }));
+      Object.keys(Launch.kinds).forEach(kind => {
+        const btn = document.createElement("button");
+        btn.type = "button"; btn.textContent = kind;
+        btn.setAttribute("aria-pressed", kind === state.kind);
+        btn.addEventListener("click", () => { Launch.press($("kinds"), btn); Launch.setKind(kind); change({ kind }); });
+        $("kinds").append(btn);
       });
-    });
+      input.value = state.name;
+      input.addEventListener("input", () => change({ name: input.value }));
+      $("try-form").addEventListener("submit", e => { e.preventDefault(); location.href = "/register"; });
+      Launch.setKind(state.kind);
+      paint();
+    }
   </script>
 </body>
 

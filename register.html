@@ -132,33 +132,88 @@
           new Date().getFullYear();
       });
   </script>
+  <link rel="stylesheet" href="/assets/css/launch.css" />
+  <script src="/assets/js/launch.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap');
+    #contact-bar { transition: all .3s ease-in-out; overflow: hidden; }
+    #header.scrolled #contact-bar { max-height: 0; padding-top: 0; padding-bottom: 0; opacity: 0; }
+    .signup .launch { overflow: visible; }
+    .signup .launch-form { align-items: flex-start; padding-top: 48px; padding-bottom: 72px; }
+    .signup h1 { font-size: clamp(34px, 3.4vw, 48px); }
+    .signup .stage { position: sticky; top: 77px; height: calc(100vh - 77px); align-self: start; }
+    .signup fieldset { min-width: 0; margin-top: 36px; padding-top: 28px; border-top: 1px solid #cfd5d7; }
+    .signup legend { float: left; width: 100%; display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 600; margin-bottom: 18px; }
+    .signup legend + * { clear: both; }
+    .signup legend svg { width: 26px; height: 26px; padding: 5px; border-radius: 50%; border: 2px solid #a0acb0; color: transparent; stroke-width: 3; transition: all .3s; }
+    .signup .done legend svg { background: var(--c2); border-color: var(--c2); color: var(--on2); }
+    .signup label { margin-top: 18px; }
+    .signup legend + label { margin-top: 0; }
+    .signup label small, .drop small { font-weight: 400; font-size: 14px; color: #435a62; }
+    .signup .field { height: 50px; font-size: 17px; border: 1px solid #728389; }
+    .signup .field:focus { border-color: #1b3942; outline: 3px solid #f5b9a2; outline-offset: 0; }
+    .signup .field.wrong { border-color: #b91c1c; }
+    .address { display: flex; }
+    .address .field { border-radius: 6px 0 0 6px; border-right: 0; flex: 1; min-width: 0; }
+    .address span { display: flex; align-items: center; padding: 0 14px; background: #e7eaeb; border: 1px solid #728389; border-radius: 0 6px 6px 0; font-size: 16px; }
+    .hint { font-size: 15px !important; color: #435a62; margin-top: 8px; }
+    .hint.good { color: #2e6930; font-weight: 600; }
+    .hint.bad { color: #b91c1c; font-weight: 600; }
+    .drop { position: relative; border: 2px dashed #a0acb0; border-radius: 6px; padding: 18px; }
+    .drop.over, .drop:hover, .drop:focus-within { border-color: #b44a22; background: #fdf4f0; }
+    .drop input[type=file] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+    .drop > div { display: flex; align-items: center; gap: 14px; }
+    .drop > div[hidden] { display: none; }
+    .drop svg { width: 28px; height: 28px; flex: none; }
+    .drop small { display: block; }
+    .drop img { width: 52px; height: 52px; object-fit: contain; flex: none; }
+    #preview-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #remove-btn, .plain { position: relative; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; color: #933c1d; }
+    .palette, .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .palette { margin-top: 12px; }
+    .pair label { margin-top: 0; }
+    .pair + .pair { margin-top: 14px; }
+    .pair + .hint + .pair { margin-top: 14px; }
+    .tone { display: flex; }
+    .tone input[type=color] { width: 54px; height: 50px; padding: 4px; border: 1px solid #728389; border-right: 0; border-radius: 6px 0 0 6px; background: #fff; cursor: pointer; flex: none; }
+    .tone .field { border-radius: 0 6px 6px 0; }
+    .secret { position: relative; }
+    .secret .field { padding-right: 68px; }
+    .secret button { position: absolute; right: 0; top: 0; height: 50px; padding: 0 14px; font-size: 15px; font-weight: 600; color: #933c1d; }
+    .rules { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+    .rules li { font-size: 12px; line-height: 1.4; padding: 2px 7px; border-radius: 4px; background: #e7eaeb; color: #1b3942; transition: all .25s; }
+    .rules li.ok { background: var(--c2); color: var(--on2); }
+    .g-recaptcha { margin-top: 32px; min-height: 78px; }
+    .status { margin-top: 16px; padding: 14px 16px; border-radius: 6px; background: #fdecec; color: #991b1b; font-weight: 600; }
+    .signup #submit-btn { width: 100%; justify-content: center; margin-top: 20px; min-height: 58px; font-size: 20px; }
+    #submit-btn:disabled { opacity: .6; cursor: wait; }
 
-    .mt-root {
-      font-family: 'Inter', sans-serif;
+    .making { position: fixed; inset: 0; z-index: 60; overflow: auto; display: grid; place-items: center; padding: 32px 20px; background: var(--c2); color: var(--on2); text-align: center; animation: rise .5s ease-out; }
+    .making[hidden] { display: none; }
+    .making-in { width: 100%; max-width: 640px; }
+    .seal { position: relative; width: 148px; height: 148px; margin: 0 auto 32px; display: grid; place-items: center; }
+    .seal::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 5px solid var(--c1); border-right-color: transparent; animation: turn 1.6s linear infinite; }
+    .made .seal::before { border-right-color: var(--c1); animation: none; }
+    .seal .mono { width: 104px; height: 104px; margin: 0; border-radius: 50%; font-size: 38px; overflow: hidden; }
+    .seal .mono img { padding: 16px; }
+    .making h2 { font-size: clamp(28px, 5vw, 46px); font-weight: 600; line-height: 1.1; text-wrap: balance; overflow-wrap: anywhere; }
+    #step-message { font-size: 20px; margin-top: 14px; min-height: 2.8em; }
+    .track { height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--on2) 25%, transparent); overflow: hidden; }
+    #progress-fill { height: 100%; width: 0; background: var(--c1); transition: width .4s linear; }
+    .making-url { margin-top: 24px; font-size: 20px; overflow-wrap: anywhere; }
+    #making-note { margin-top: 10px; font-size: 16px; }
+    .making .btn { margin-top: 24px; background: var(--c1); color: var(--on1); }
+    @keyframes turn { to { transform: rotate(1turn); } }
+    @keyframes rise { from { opacity: 0; } }
+
+    @media (max-width: 1023px) {
+      .signup .launch-form { order: 2; padding-top: 32px; }
+      .signup .stage { position: static; height: auto; order: 1; }
     }
-
-    .mt-serif {
-      font-family: 'Fraunces', serif;
-    }
-
-    .mt-input {
-      background: #ffffff;
-      outline: none;
-    }
-
-    .mt-input:focus {
-      border-color: #e16b3b;
-    }
-
-    .mt-field-wrap:focus-within .mt-field-icon {
-      color: #e16b3b;
-    }
-
-    .grain {
-      background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, .08) 1px, transparent 0);
-      background-size: 22px 22px;
+    @media (max-width: 767px) {
+      .signup .stage { padding-top: 20px; }
+      .signup .stage .sub, .signup .stage .cards, .signup .stage .nav:nth-child(n+4) { display: none; }
+      .signup .pair, .signup .palette { grid-template-columns: minmax(0, 1fr); }
+      .address span { padding: 0 8px; font-size: 14px; }
     }
   </style>
 </head>
@@ -166,375 +221,100 @@
 <body class="min-h-screen flex flex-col text-secondary">
   <div id="header-placeholder"></div>
 
-  <div id="creation-loader"
-    class="fixed inset-0 bg-[#1b3942] flex items-center justify-center z-50 backdrop-blur-md hidden p-4">
-    <div class="bg-white rounded-3xl shadow-2xl p-6 sm:p-8 w-full max-w-lg text-center relative overflow-hidden">
-      <div id="progress-bar" class="absolute top-0 left-0 h-1.5 bg-[#e16b3b]" style="width:0%"></div>
-      <div class="w-20 h-20 mx-auto mb-5 relative">
-        <div class="absolute inset-0 rounded-full bg-[#e16b3b] opacity-20"></div>
-        <div class="absolute inset-0 rounded-full border-4 border-[#e16b3b]/30 border-t-[#e16b3b] animate-spin"></div>
-        <div class="absolute inset-3 rounded-full bg-[#1b3942] flex items-center justify-center shadow-inner">
-          <span id="step-icon">
-            <i class="fas fa-server text-white text-xl"></i>
-          </span>
-        </div>
-      </div>
-      <h3 class="text-2xl font-bold mb-2 text-[#1b3942] mt-serif">Creating Your InstructoHub LMS</h3>
-      <p id="step-message" class="text-[#4b5563] text-sm mb-5">Initializing your learning environment...</p>
+  <div class="h-12 md:block hidden"></div>
+  <div class="h-16"></div>
+  <main class="launch-page signup">
+    <section class="launch">
+      <div class="launch-form">
+        <form id="lms-form" class="launch-inner">
+          <h1>Launch Your AI-First LMS</h1>
+          <p class="lead" id="lead">Fill in this one form and watch your LMS take shape beside it.</p>
 
-      <div class="w-full bg-[#e5e7eb] rounded-full h-2.5 mb-3 overflow-hidden">
-        <div id="progress-fill" class="h-2.5 rounded-full bg-[#e16b3b]" style="width:0%"></div>
-      </div>
-      <div class="flex justify-between text-xs text-[#6b7280] mb-5">
-        <span id="progress-percent" class="font-semibold text-[#1b3942]">0% Complete</span>
-        <span id="time-remaining">~0s remaining</span>
-      </div>
+          <fieldset data-step>
+            <legend><i data-lucide="check"></i>Your institution</legend>
+            <label for="institution_name">Institution or company name</label>
+            <input class="field" type="text" id="institution_name" name="institution_name" required maxlength="100" autocomplete="organization" placeholder="Sunrise Academy" />
 
-      <div class="grid grid-cols-8 gap-1 mb-5" id="step-indicators">
-        <div class="h-1 rounded-full bg-neutral-200"></div>
-        <div class="h-1 rounded-full bg-neutral-200"></div>
-        <div class="h-1 rounded-full bg-neutral-200"></div>
-        <div class="h-1 rounded-full bg-neutral-200"></div>
-        <div class="h-1 rounded-full bg-neutral-200"></div>
-        <div class="h-1 rounded-full bg-neutral-200"></div>
-        <div class="h-1 rounded-full bg-neutral-200"></div>
-        <div class="h-1 rounded-full bg-neutral-200"></div>
-      </div>
-
-      <div class="bg-[#fdf4f0] border border-[#f9d1c1] rounded-xl p-3">
-        <div class="flex items-center text-[#b44a22]">
-          <i class="fas fa-info-circle mr-2 shrink-0"></i>
-          <span class="text-xs text-left">Please keep this window open while we set up your complete Institute
-            environment.</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-36">
-    <div class="flex flex-col gap-5">
-
-      <aside class="w-full">
-        <div class="relative rounded-2xl overflow-hidden shadow-md bg-[#1b3942] text-white">
-          <div class="absolute inset-0 grain opacity-40"></div>
-          <div class="relative p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-            <div class="max-w-xl">
-              <h1 class="text-xl font-bold mt-serif mb-1">Launch Your AI-First LMS</h1>
-              <p class="text-[#cdd8db] text-xs leading-relaxed">
-                Spin up a fully isolated Institute instance with your custom branding, subdomain routing, and admin
-                credentials instantly.
-              </p>
+            <label for="subdomain">Web address of your LMS</label>
+            <div class="address">
+              <input class="field" type="text" id="subdomain" name="subdomain" required maxlength="63" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="sunriseacademy" aria-describedby="subdomain-status" />
+              <span>.instructohub.com</span>
             </div>
-            <div
-              class="grid grid-cols-1 sm:grid-cols-3 gap-4 border-l-0 md:border-l border-white/10 md:pl-6 text-xs w-full md:w-auto">
-              <div class="flex items-center space-x-2.5">
-                <div
-                  class="flex items-center justify-center w-7 h-7 rounded-lg bg-white/10 border border-white/15 shrink-0">
-                  <i class="fas fa-school text-[#e16b3b] text-xs"></i>
-                </div>
-                <div>
-                  <p class="font-semibold text-xs">Branding</p>
-                  <p class="text-[10px] text-[#9fb1b6]">Name & Assets</p>
-                </div>
-              </div>
-              <div class="flex items-center space-x-2.5">
-                <div
-                  class="flex items-center justify-center w-7 h-7 rounded-lg bg-white/10 border border-white/15 shrink-0">
-                  <i class="fas fa-globe text-[#e16b3b] text-xs"></i>
-                </div>
-                <div>
-                  <p class="font-semibold text-xs">Domain</p>
-                  <p class="text-[10px] text-[#9fb1b6]">Subdomain routing</p>
-                </div>
-              </div>
-              <div class="flex items-center space-x-2.5">
-                <div
-                  class="flex items-center justify-center w-7 h-7 rounded-lg bg-white/10 border border-white/15 shrink-0">
-                  <i class="fas fa-user-shield text-[#e16b3b] text-xs"></i>
-                </div>
-                <div>
-                  <p class="font-semibold text-xs">Admin</p>
-                  <p class="text-[10px] text-[#9fb1b6]">Root credentials</p>
-                </div>
-              </div>
+            <p class="hint" id="subdomain-status" role="status">We fill this from your name. You can change it.</p>
+
+            <label for="logo_file">Logo <small>(optional)</small></label>
+            <div id="drop-zone" class="drop">
+              <input type="file" id="logo_file" accept="image/*" />
+              <input type="hidden" id="tenant_logo_base64" name="tenant_logo" />
+              <div id="drop-zone-prompt"><i data-lucide="image-up"></i><span>Drop your logo here or <u>browse</u><small>PNG or JPEG, up to 2 MB</small></span></div>
+              <div id="drop-zone-preview" hidden><img id="preview-img" alt="Your logo" /><span id="preview-name"></span><button type="button" id="remove-btn">Remove</button></div>
             </div>
-          </div>
-        </div>
-      </aside>
+          </fieldset>
 
-      <div class="p-4 rounded-xl flex items-start shadow-md border-l-4 animate-fadeIn hidden" id="status-message">
-        <div class="flex-shrink-0 mr-3">
-          <div class="flex items-center justify-center w-6 h-6 rounded-full" id="status-icon"></div>
-        </div>
-        <div class="flex-grow">
-          <p class="text-xs font-semibold" id="status-text"></p>
-        </div>
-        <button type="button" onclick="hideStatus()"
-          class="ml-4 text-base font-bold text-gray-500 hover:opacity-70 transition-opacity">
-          ×
-        </button>
-      </div>
+          <fieldset data-step>
+            <legend><i data-lucide="check"></i>Your colours</legend>
+            <div class="swatches" id="swatches" role="group" aria-label="Ready colour pairs"></div>
+            <p class="hint">Or set your exact brand colours.</p>
+            <div class="palette" id="palette-container"></div>
+            <button type="button" id="add-color-btn" class="plain">Add another colour</button>
+          </fieldset>
 
-      <main class="w-full">
-        <form id="lms-form" class="bg-white rounded-2xl shadow-md border border-[#eceeef] overflow-hidden">
-
-          <div
-            class="px-6 py-4 border-b border-[#f0f0f0] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <h2 class="text-lg font-bold mt-serif text-[#1b3942] inline-block">New Institute Setup</h2>
-              <p class="text-[#6b7280] text-xs">Configure your new learning management system instance parameters</p>
+          <fieldset data-step>
+            <legend><i data-lucide="check"></i>Your admin login</legend>
+            <div class="pair">
+              <div><label for="admin_firstname">First name</label><input class="field" type="text" id="admin_firstname" name="admin_firstname" required autocomplete="given-name" /></div>
+              <div><label for="admin_lastname">Last name</label><input class="field" type="text" id="admin_lastname" name="admin_lastname" required autocomplete="family-name" /></div>
+              <div><label for="admin_email">Email</label><input class="field" type="email" id="admin_email" name="admin_email" required autocomplete="email" /></div>
+              <div><label for="admin_user">Username</label><input class="field" type="text" id="admin_user" name="admin_user" required autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="username-warning" /></div>
             </div>
-            <div
-              class="text-[11px] text-[#b44a22] flex items-center bg-[#fdf4f0] px-2.5 py-1 rounded-md border border-[#f9d1c1] self-start sm:self-center">
-              <i class="fas fa-info-circle mr-1"></i> Secured Dedicated Environment
+            <p class="hint bad" id="username-warning" hidden>The username "admin" is reserved. Please choose another one.</p>
+            <div class="pair">
+              <div><label for="admin_password">Password</label><div class="secret"><input class="field" type="password" id="admin_password" name="admin_password" required autocomplete="new-password" aria-describedby="rules" /><button type="button" data-show="admin_password">Show</button></div></div>
+              <div><label for="confirm_password">Confirm password</label><div class="secret"><input class="field" type="password" id="confirm_password" name="confirm_password" required autocomplete="new-password" aria-describedby="rules" /><button type="button" data-show="confirm_password">Show</button></div></div>
             </div>
-          </div>
+            <ul class="rules" id="rules">
+              <li data-rule="length">8 characters</li><li data-rule="upper">Capital letter</li><li data-rule="lower">Small letter</li><li data-rule="digit">Number</li><li data-rule="special">Special character</li><li data-rule="match">Both match</li>
+            </ul>
+          </fieldset>
 
-          <div class="p-4 sm:p-6 space-y-6">
-
-            <section class="grid grid-cols-1 xl:grid-cols-12 gap-4 xl:gap-5 items-stretch">
-              <div class="xl:col-span-3 flex items-start">
-                <span
-                  class="w-6 h-6 rounded-md bg-[#1b3942] text-white text-[11px] font-bold flex items-center justify-center mr-2 shrink-0">1</span>
-                <h3 class="text-sm font-bold text-[#1b3942] mt-serif">Institution details</h3>
-              </div>
-              <div class="xl:col-span-9 grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
-                <div class="flex flex-col justify-between gap-4 w-full min-w-0">
-                  <div class="mt-field-wrap w-full min-w-0">
-                    <label for="institution_name" class="block text-xs font-semibold text-[#1b3942] mb-1.5">
-                      Institution Name <span class="text-[#EF4444]">*</span>
-                    </label>
-                    <div class="relative w-full min-w-0">
-                      <i
-                        class="fas fa-university mt-field-icon absolute left-3 top-1/2 -translate-y-1/2 text-[#a0acb0] text-xs"></i>
-                      <input type="text" id="institution_name" name="institution_name" required
-                        placeholder="My Learning Academy"
-                        class="mt-input w-full min-w-0 pl-9 pr-3 py-2 border border-[#e5e7eb] rounded-xl text-xs text-[#1b3942] focus:border-[#e16b3b]" />
-                    </div>
-                  </div>
-                  <div class="mt-field-wrap w-full min-w-0">
-                    <label for="subdomain" class="block text-xs font-semibold text-[#1b3942] mb-1.5">
-                      LMS Subdomain <span class="text-[#EF4444]">*</span>
-                    </label>
-                    <div class="flex flex-nowrap items-stretch mt-field-wrap w-full min-w-0">
-                      <span
-                        class="inline-flex items-center justify-center h-[34px] w-8 sm:w-9 bg-[#fdf4f0] border border-r-0 border-[#e5e7eb] rounded-l-xl text-[#e16b3b] shrink-0">
-                        <i class="fas fa-link text-xs"></i>
-                      </span>
-                      <input type="text" id="subdomain" name="subdomain" required placeholder="my-learning-site"
-                        class="mt-input flex-1 min-w-0 h-[34px] px-2 sm:px-3 py-2 border border-[#e5e7eb] text-xs text-[#1b3942] rounded-none focus:border-[#e16b3b]" />
-                      <span
-                        class="inline-flex items-center h-[34px] bg-[#f5f5f5] px-2 sm:px-3 py-2 border border-l-0 border-[#e5e7eb] rounded-r-xl text-[#4b5563] text-xs shrink-0 select-none max-w-[120px] sm:max-w-none truncate">
-                        .instructohub.com
-                      </span>
-                    </div>
-                    <p class="mt-1.5 text-xs font-medium" id="subdomain-status"></p>
-                  </div>
-                </div>
-
-                <div class="flex flex-col w-full min-w-0">
-                  <label class="block text-xs font-semibold text-[#1b3942] mb-1.5">
-                    <i class="fas fa-image text-[#a0acb0] mr-1"></i> Tenant Logo
-                  </label>
-                  <div id="drop-zone"
-                    class="relative flex-1 border border-dashed border-[#cbd5d9] bg-[#fafbfb] rounded-xl p-3 text-center cursor-pointer hover:border-[#e16b3b] hover:bg-[#fffcfb] group flex flex-col justify-center items-center min-h-[98px] w-full min-w-0">
-                    <input type="file" id="logo_file" accept="image/*" class="hidden" />
-                    <input type="hidden" id="tenant_logo_base64" name="tenant_logo" />
-                    <div id="drop-zone-prompt" class="pointer-events-none flex flex-col items-center gap-1 w-full">
-                      <i class="fas fa-cloud-upload-alt text-lg text-[#a0acb0] group-hover:text-[#e16b3b]"></i>
-                      <p class="text-[11px] font-medium text-[#1b3942] text-center">Drop logo or <span
-                          class="text-[#e16b3b] underline">browse</span></p>
-                      <p class="text-[10px] text-[#6b7280] font-normal text-center">PNG, JPEG up to 2MB</p>
-                    </div>
-                    <div id="drop-zone-preview"
-                      class="hidden w-full h-full flex items-center justify-between bg-white px-2 rounded-lg gap-2">
-                      <div class="flex items-center space-x-2 truncate min-w-0">
-                        <img id="preview-img" src=""
-                          class="h-8 w-8 object-contain rounded bg-white border border-[#e5e7eb] shrink-0" />
-                        <div class="text-left truncate min-w-0">
-                          <p id="preview-name"
-                            class="text-[11px] font-semibold text-[#1b3942] truncate max-w-[120px] sm:max-w-[140px]">
-                          </p>
-                          <p id="preview-size" class="text-[10px] text-[#6b7280]"></p>
-                        </div>
-                      </div>
-                      <button type="button" id="remove-btn" class="text-gray-400 hover:text-red-500 p-1 shrink-0">
-                        <i class="fas fa-trash-alt text-[10px]"></i>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <hr class="border-[#f0f0f0]" />
-
-            <section class="grid grid-cols-1 xl:grid-cols-12 gap-4 xl:gap-5 items-start">
-              <div class="xl:col-span-3 flex items-center">
-                <span
-                  class="w-6 h-6 rounded-md bg-[#e16b3b] text-white text-[11px] font-bold flex items-center justify-center mr-2 shrink-0">2</span>
-                <div>
-                  <h3 class="text-sm font-bold text-[#1b3942] mt-serif">Select Your Color Palette</h3>
-                </div>
-              </div>
-              <div class="xl:col-span-9 space-y-4">
-                <div id="palette-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div class="flex items-center gap-3 bg-[#f3f4f6] border border-[#e5e7eb] rounded-xl p-3">
-                    <div class="relative shrink-0">
-                      <div id="color-preview-1" class="w-10 h-10 rounded-lg shadow-sm cursor-pointer"
-                        style="background-color: #f26c38;"></div>
-                      <input type="color" id="color-picker-1" data-index="1" value="#f26c38"
-                        class="absolute inset-0 opacity-0 w-10 h-10 cursor-pointer" />
-                    </div>
-                    <div class="flex-1 min-w-0">
-                      <label class="block text-[10px] uppercase font-bold text-[#1b3942]/60 tracking-wider mb-0.5">Color
-                        1</label>
-                      <input type="text" id="color-hex-1" name="brand_colors[]" data-index="1" required value="#f26c38"
-                        placeholder="#ffffff"
-                        class="w-full bg-white px-3 py-1 border border-[#e5e7eb] rounded-lg text-xs font-mono text-[#1b3942] outline-none mt-input" />
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-3 bg-[#f3f4f6] border border-[#e5e7eb] rounded-xl p-3">
-                    <div class="relative shrink-0">
-                      <div id="color-preview-2" class="w-10 h-10 rounded-lg shadow-sm cursor-pointer"
-                        style="background-color: #1b3942;"></div>
-                      <input type="color" id="color-picker-2" data-index="2" value="#1b3942"
-                        class="absolute inset-0 opacity-0 w-10 h-10 cursor-pointer" />
-                    </div>
-                    <div class="flex-1 min-w-0">
-                      <label class="block text-[10px] uppercase font-bold text-[#1b3942]/60 tracking-wider mb-0.5">Color
-                        2</label>
-                      <input type="text" id="color-hex-2" name="brand_colors[]" data-index="2" required value="#1b3942"
-                        placeholder="#ffffff"
-                        class="w-full bg-white px-3 py-1 border border-[#e5e7eb] rounded-lg text-xs font-mono text-[#1b3942] outline-none mt-input" />
-                    </div>
-                  </div>
-                </div>
-                <button type="button" id="add-color-btn"
-                  class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white border border-dashed border-[#cbd5d9] hover:border-[#1b3942] text-[#1b3942] font-medium rounded-xl text-xs">
-                  <i class="fas fa-plus text-[10px]"></i> Add Another Color
-                </button>
-              </div>
-            </section>
-
-            <hr class="border-[#f0f0f0]" />
-
-            <section class="grid grid-cols-1 xl:grid-cols-12 gap-4 xl:gap-5 items-start">
-              <div class="xl:col-span-3 flex items-center">
-                <span
-                  class="w-6 h-6 rounded-md bg-[#1b3942] text-white text-[11px] font-bold flex items-center justify-center mr-2 shrink-0">3</span>
-                <h3 class="text-sm font-bold text-[#1b3942] mt-serif">Admin Credentials</h3>
-              </div>
-              <div class="xl:col-span-9 space-y-4 w-full min-w-0">
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div class="mt-field-wrap w-full min-w-0">
-                    <label for="admin_firstname" class="block text-xs font-semibold text-[#1b3942] mb-1.5">First Name
-                      <span class="text-[#EF4444]">*</span></label>
-                    <div class="relative w-full min-w-0">
-                      <i
-                        class="fas fa-user mt-field-icon absolute left-3 top-1/2 -translate-y-1/2 text-[#a0acb0] text-xs"></i>
-                      <input type="text" id="admin_firstname" name="admin_firstname" required placeholder="John"
-                        class="mt-input w-full min-w-0 pl-9 pr-3 py-2 border border-[#e5e7eb] rounded-xl text-xs text-[#1b3942] focus:border-[#e16b3b]" />
-                    </div>
-                  </div>
-                  <div class="mt-field-wrap w-full min-w-0">
-                    <label for="admin_lastname" class="block text-xs font-semibold text-[#1b3942] mb-1.5">Last Name
-                      <span class="text-[#EF4444]">*</span></label>
-                    <div class="relative w-full min-w-0">
-                      <i
-                        class="fas fa-user mt-field-icon absolute left-3 top-1/2 -translate-y-1/2 text-[#a0acb0] text-xs"></i>
-                      <input type="text" id="admin_lastname" name="admin_lastname" required placeholder="Doe"
-                        class="mt-input w-full min-w-0 pl-9 pr-3 py-2 border border-[#e5e7eb] rounded-xl text-xs text-[#1b3942] focus:border-[#e16b3b]" />
-                    </div>
-                  </div>
-                  <div class="mt-field-wrap w-full min-w-0">
-                    <label for="admin_email" class="block text-xs font-semibold text-[#1b3942] mb-1.5">Email <span
-                        class="text-[#EF4444]">*</span></label>
-                    <div class="relative w-full min-w-0">
-                      <i
-                        class="fas fa-envelope mt-field-icon absolute left-3 top-1/2 -translate-y-1/2 text-[#a0acb0] text-xs"></i>
-                      <input type="email" id="admin_email" name="admin_email" required
-                        placeholder="admin@organization.com"
-                        class="mt-input w-full min-w-0 pl-9 pr-3 py-2 border border-[#e5e7eb] rounded-xl text-xs text-[#1b3942] focus:border-[#e16b3b]" />
-                    </div>
-                  </div>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div class="mt-field-wrap w-full min-w-0">
-                    <label for="admin_user" class="block text-xs font-semibold text-[#1b3942] mb-1.5">Admin Username
-                      <span class="text-[#EF4444]">*</span></label>
-                    <div class="relative w-full min-w-0">
-                      <i
-                        class="fas fa-user-shield mt-field-icon absolute left-3 top-1/2 -translate-y-1/2 text-[#a0acb0] text-xs"></i>
-                      <input type="text" id="admin_user" name="admin_user" required placeholder="admin"
-                        class="mt-input w-full min-w-0 pl-9 pr-3 py-2 border border-[#e5e7eb] rounded-xl text-xs text-[#1b3942] focus:border-[#e16b3b]" />
-                    </div>
-                    <div id="username-warning" class="mt-1.5 hidden text-[11px] text-[#EF4444] flex items-center">
-                      <i class="fas fa-exclamation-circle mr-1"></i> This username is restricted and cannot be chosen.
-                    </div>
-                  </div>
-                  <div class="mt-field-wrap w-full min-w-0 sm:col-span-2">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div class="mt-field-wrap w-full min-w-0">
-                        <label for="admin_password" class="block text-xs font-semibold text-[#1b3942] mb-1.5">Admin
-                          Password
-                          <span class="text-[#EF4444]">*</span></label>
-                        <div class="relative w-full min-w-0">
-                          <i
-                            class="fas fa-lock mt-field-icon absolute left-3 top-1/2 -translate-y-1/2 text-[#a0acb0] text-xs"></i>
-                          <input type="password" id="admin_password" name="admin_password" required
-                            placeholder="Password (8+ chars)"
-                            class="mt-input w-full min-w-0 pl-9 pr-9 py-2 border border-[#e5e7eb] rounded-xl text-xs text-[#1b3942] focus:border-[#e16b3b]" />
-                          <button type="button" id="toggle-pwd-btn"
-                            class="absolute right-3 top-1/2 -translate-y-1/2 text-[#6b7280] hover:text-[#e16b3b]">
-                            <i id="passwordIcon" class="fas fa-eye text-xs"></i>
-                          </button>
-                        </div>
-                        <div class="mt-1.5 flex items-center text-[11px] text-[#4b5563]">
-                          <i id="password-rule-icon" class="fas fa-times-circle text-[#EF4444] mr-1"></i>At least 8
-                          characters with 1 uppercase, 1 lowercase, 1 digit, and 1 special character.
-                        </div>
-                      </div>
-                      <div class="mt-field-wrap w-full min-w-0">
-                        <label for="confirm_password" class="block text-xs font-semibold text-[#1b3942] mb-1.5">Confirm
-                          Password
-                          <span class="text-[#EF4444]">*</span></label>
-                        <div class="relative w-full min-w-0">
-                          <i
-                            class="fas fa-lock mt-field-icon absolute left-3 top-1/2 -translate-y-1/2 text-[#a0acb0] text-xs"></i>
-                          <input type="password" id="confirm_password" name="confirm_password" required
-                            placeholder="Confirm password"
-                            class="mt-input w-full min-w-0 pl-9 pr-9 py-2 border border-[#e5e7eb] rounded-xl text-xs text-[#1b3942] focus:border-[#e16b3b]" />
-                          <button type="button" id="toggle-confirm-pwd-btn"
-                            class="absolute right-3 top-1/2 -translate-y-1/2 text-[#6b7280] hover:text-[#e16b3b]">
-                            <i id="confirmPasswordIcon" class="fas fa-eye text-xs"></i>
-                          </button>
-                        </div>
-                        <div id="confirm-password-status" class="mt-1.5 text-[11px] text-[#4b5563] flex items-center">
-                          <i class="fas fa-times-circle text-[#EF4444] mr-1"></i>Passwords must match
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <div class="flex justify-center pt-2">
-              <div class="g-recaptcha" data-sitekey="6Lcpbs4sAAAAACtc-dUQ7IDqK_LjSXy25hW3gaMK"></div>
-            </div>
-
-          </div>
-
-          <div class="flex justify-end items-center px-6 py-3.5 bg-[#fafbfb] border-t border-[#f0f0f0] w-full">
-            <button type="submit" id="submit-btn"
-              class="group relative inline-flex items-center justify-center w-full sm:w-auto px-6 py-2.5 text-white bg-[#e16b3b] hover:bg-[#d15a2b] rounded-xl shadow-md font-semibold text-xs transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
-              <i class="fas fa-rocket mr-1.5"></i> Create InstructoHub LMS
-            </button>
-          </div>
-
+          <div class="g-recaptcha" data-sitekey="6Lcpbs4sAAAAACtc-dUQ7IDqK_LjSXy25hW3gaMK"></div>
+          <p class="status" id="status-message" role="alert" hidden></p>
+          <button type="submit" id="submit-btn" class="btn">Create my LMS</button>
         </form>
-      </main>
+      </div>
+      <div class="stage">
+        <div class="browser" role="img" aria-label="Sample of your own LMS">
+          <div class="bar"><i></i><i></i><i></i><span><b data-url></b>.instructohub.com</span></div>
+          <div class="app">
+            <div class="side">
+              <div class="mono"><span data-mono></span><img data-logo alt="" hidden /></div>
+              <div class="nav on"><i data-lucide="layout-dashboard"></i>Dashboard</div>
+              <div class="nav"><i data-lucide="book-open"></i>Courses</div>
+              <div class="nav"><i data-lucide="calendar"></i>Calendar</div>
+              <div class="nav"><i data-lucide="settings"></i>Admin</div>
+            </div>
+            <div class="body">
+              <div class="top"><strong data-name></strong><i data-lucide="bell"></i></div>
+              <p class="hello">Good morning, <span data-first>Admin</span>!</p>
+              <div class="sub"><span>My courses</span><em>Add course</em></div>
+              <div class="cards" data-cards></div>
+            </div>
+          </div>
+        </div>
+        <p class="note">A sample view. The courses are examples.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="creation-loader" class="making" hidden>
+    <div class="making-in">
+      <div class="seal"><div class="mono"><span data-mono></span><img data-logo alt="" hidden /></div></div>
+      <h2 id="making-title"><span>Creating</span> <span data-name></span></h2>
+      <p id="step-message" role="status"></p>
+      <div class="track"><div id="progress-fill"></div></div>
+      <p class="making-url"><b data-url></b><wbr>.instructohub.com</p>
+      <p id="making-note">Please keep this window open. It opens your LMS by itself when it is ready.</p>
+      <a class="btn" id="open-lms" hidden>Open my LMS</a>
     </div>
   </div>
 
@@ -542,459 +322,269 @@
 
   <script>
     let paid = false;
-    const steps = [
-      { icon: "fa-rocket", text: "Getting your information processed", delay: 0 },
-      { icon: "fa-server", text: "Our servers talking to each other to start the process", delay: 12.5 },
-      { icon: "fa-database", text: "Your dedicated database is getting ready, we understand, privacy is important", delay: 25 },
-      { icon: "fa-shield-alt", text: "Creating secure environment and configuring user permissions", delay: 37.5 },
-      { icon: "fa-school", text: "Installing essential plugins and learning tools for your LMS", delay: 50 },
-      { icon: "fa-globe", text: "Setting up your domain, for your better identity", delay: 62.5 },
-      { icon: "fa-check-circle", text: "Setting up SSL because security matters the most", delay: 75 },
-      { icon: "fa-check-circle", text: "This is the last step, hold your breath we are just getting it ready...", delay: 87.5 },
-    ];
-    let progress = 0;
-    let currentStep = 0;
-    let progressInterval;
-    let subdomainCheckTimeout;
+    const API = "https://lms.mdl.instructohub.com/local/multitenant/api/";
+    const $ = id => document.getElementById(id);
+    const form = $("lms-form"), nameInput = $("institution_name"), subInput = $("subdomain"), userInput = $("admin_user");
+    const pwdInput = $("admin_password"), confirmPwdInput = $("confirm_password"), submitBtn = $("submit-btn");
 
-    // Password Visibility Toggle Logic mapped directly from multi-tenant register page layout
-    const pwdInput = document.getElementById('admin_password');
-    const confirmPwdInput = document.getElementById('confirm_password');
-    const pwdIcon = document.getElementById('passwordIcon');
-    const confirmPwdIcon = document.getElementById('confirmPasswordIcon');
-    document.getElementById('toggle-pwd-btn').addEventListener('click', () => {
-      if (pwdInput.type === 'password') {
-        pwdInput.type = 'text';
-        pwdIcon.className = 'fas fa-eye-slash text-xs';
-      } else {
-        pwdInput.type = 'password';
-        pwdIcon.className = 'fas fa-eye text-xs';
-      }
-    });
-    document.getElementById('toggle-confirm-pwd-btn').addEventListener('click', () => {
-      if (confirmPwdInput.type === 'password') {
-        confirmPwdInput.type = 'text';
-        confirmPwdIcon.className = 'fas fa-eye-slash text-xs';
-      } else {
-        confirmPwdInput.type = 'password';
-        confirmPwdIcon.className = 'fas fa-eye text-xs';
-      }
-    });
+    /* ---------- Live sample ---------- */
+    let addressEdited = false;
+    const sampleName = Launch.kinds.School[0];
+    const colours = () => [...document.querySelectorAll('[name="brand_colors[]"]')].map(i => i.value);
+    const isHex = v => /^#[0-9a-f]{6}$/i.test(v);
 
-    function updateRequirementState(elementId, isValid, validText) {
-      document.getElementById(elementId).innerHTML = isValid
-        ? `<i class="fas fa-check-circle text-[#4CAF50] mr-1"></i>${validText}`
-        : `<i class="fas fa-times-circle text-[#EF4444] mr-1"></i>${validText}`;
-    }
-
-    function isStrongPassword(password) {
-      return password.length >= 8
-        && /\d/.test(password)
-        && /[a-z]/.test(password)
-        && /[A-Z]/.test(password)
-        && /[^A-Za-z0-9]/.test(password);
-    }
-
-    function validatePasswordMatch() {
-      const confirmPasswordStatus = document.getElementById('confirm-password-status');
-      const passwordsMatch = pwdInput.value.length > 0 && pwdInput.value === confirmPwdInput.value;
-      confirmPasswordStatus.innerHTML = passwordsMatch
-        ? '<i class="fas fa-check-circle text-[#4CAF50] mr-1"></i>Passwords match'
-        : '<i class="fas fa-times-circle text-[#EF4444] mr-1"></i>Passwords must match';
-      if (confirmPwdInput.value && !passwordsMatch) {
-        confirmPwdInput.classList.add('border-[#EF4444]', 'focus:border-[#EF4444]');
-      } else {
-        confirmPwdInput.classList.remove('border-[#EF4444]', 'focus:border-[#EF4444]');
-      }
-      return passwordsMatch;
-    }
-
-    // Real-time password requirement checkers injection
-    pwdInput.addEventListener('input', function () {
-      const password = this.value;
-      const ruleIcon = document.getElementById('password-rule-icon');
-      const isValid = isStrongPassword(password);
-      ruleIcon.className = isValid
-        ? 'fas fa-check-circle text-[#4CAF50] mr-1'
-        : 'fas fa-times-circle text-[#EF4444] mr-1';
-      validatePasswordMatch();
-    });
-    confirmPwdInput.addEventListener('input', validatePasswordMatch);
-
-    // Drag & Drop Base64 Logo Parsing Core
-    const dropZone = document.getElementById('drop-zone');
-    const fileInput = document.getElementById('logo_file');
-    const base64Input = document.getElementById('tenant_logo_base64');
-    const promptView = document.getElementById('drop-zone-prompt');
-    const previewView = document.getElementById('drop-zone-preview');
-    const previewImg = document.getElementById('preview-img');
-    const previewName = document.getElementById('preview-name');
-    const previewSize = document.getElementById('preview-size');
-    const removeBtn = document.getElementById('remove-btn');
-
-    dropZone.addEventListener('click', (e) => {
-      if (!removeBtn.contains(e.target)) fileInput.click();
-    });
-    ['dragenter', 'dragover'].forEach(eventName => {
-      dropZone.addEventListener(eventName, (e) => {
-        e.preventDefault();
-        dropZone.classList.add('border-[#e16b3b]', 'bg-[#fffcfb]');
-      }, false);
-    });
-    ['dragleave', 'drop'].forEach(eventName => {
-      dropZone.addEventListener(eventName, (e) => {
-        e.preventDefault();
-        dropZone.classList.remove('border-[#e16b3b]', 'bg-[#fffcfb]');
-      }, false);
-    });
-    dropZone.addEventListener('drop', (e) => {
-      if (e.dataTransfer.files.length) handleImageConversion(e.dataTransfer.files[0]);
-    });
-    fileInput.addEventListener('change', (e) => {
-      if (e.target.files.length) handleImageConversion(e.target.files[0]);
-    });
-
-    function handleImageConversion(file) {
-      if (!file.type.startsWith('image/')) {
-        alert('Please upload an image file format only.');
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = function (event) {
-        base64Input.value = event.target.result;
-        previewImg.src = event.target.result;
-        previewName.textContent = file.name;
-        previewSize.textContent = (file.size / 1024).toFixed(1) + ' KB';
-        promptView.classList.add('hidden');
-        previewView.classList.remove('hidden');
-      };
-      reader.readAsDataURL(file);
-    }
-    removeBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      fileInput.value = '';
-      base64Input.value = '';
-      previewImg.src = '';
-      previewView.classList.add('hidden');
-      promptView.classList.remove('hidden');
-    });
-
-    // Dynamic Multi-Color Theme Variant Stack Engine
-    const paletteContainer = document.getElementById('palette-container');
-    const addColorBtn = document.getElementById('add-color-btn');
-    let colorCount = 2;
-
-    function attachColorEvents(index) {
-      const picker = document.getElementById(`color-picker-${index}`);
-      const hexInput = document.getElementById(`color-hex-${index}`);
-      const preview = document.getElementById(`color-preview-${index}`);
-      picker.addEventListener('input', (e) => {
-        hexInput.value = e.target.value;
-        preview.style.backgroundColor = e.target.value;
-      });
-      hexInput.addEventListener('input', (e) => {
-        let val = e.target.value;
-        if (!val.startsWith('#') && val.length > 0) {
-          val = '#' + val;
-          hexInput.value = val;
-        }
-        if (/^#[0-9A-F]{6}$/i.test(val)) {
-          picker.value = val;
-          preview.style.backgroundColor = val;
-        }
+    function paint() {
+      const name = nameInput.value.trim() || sampleName;
+      Launch.setName(name);
+      Launch.setAddress(subInput.value || Launch.slug(name) || "yourname");
+      document.querySelector("[data-first]").textContent = $("admin_firstname").value.trim() || "Admin";
+      const [a, b] = colours();
+      if (isHex(a) && isHex(b)) Launch.setColours(a, b);
+      Launch.markSwatch($("swatches"), a, b);
+      document.querySelectorAll("[data-step]").forEach((step, i) => {
+        let done = [...step.querySelectorAll("input[required]")].every(f => f.value.trim() && f.checkValidity());
+        if (i === 0) done = done && !subInput.classList.contains("wrong");
+        if (i === 1) done = colours().every(isHex);
+        if (i === 2) done = done && isStrongPassword(pwdInput.value) && pwdInput.value === confirmPwdInput.value && userInput.value !== "admin";
+        step.classList.toggle("done", done);
       });
     }
-    attachColorEvents(1);
-    attachColorEvents(2);
 
-    addColorBtn.addEventListener('click', () => {
-      if (colorCount >= 5) {
-        alert('You can choose a maximum of 5 base colors.');
-        return;
-      }
-      colorCount++;
-      const defaultColors = ['#f26c38', '#1b3942', '#4b5563', '#10b981', '#ef4444'];
-      const randomColor = defaultColors[colorCount - 1] || '#3b82f6';
-      const card = document.createElement('div');
-      card.className = 'flex items-center gap-3 bg-[#f3f4f6] border border-[#e5e7eb] rounded-xl p-3';
-      card.innerHTML = `
-        <div class="relative shrink-0">
-          <div id="color-preview-${colorCount}" class="w-10 h-10 rounded-lg shadow-sm cursor-pointer" style="background-color: ${randomColor};"></div>
-          <input type="color" id="color-picker-${colorCount}" data-index="${colorCount}" value="${randomColor}" class="absolute inset-0 opacity-0 w-10 h-10 cursor-pointer" />
-        </div>
-        <div class="flex-1 min-w-0">
-          <label class="block text-[10px] uppercase font-bold text-[#1b3942]/60 tracking-wider mb-0.5">Color ${colorCount}</label>
-          <input type="text" id="color-hex-${colorCount}" name="brand_colors[]" data-index="${colorCount}" required value="${randomColor}" placeholder="#ffffff"
-            class="w-full bg-white px-3 py-1 border border-[#e5e7eb] rounded-lg text-xs font-mono text-[#1b3942] outline-none mt-input" />
-        </div>
-      `;
-      paletteContainer.appendChild(card);
-      attachColorEvents(colorCount);
-      if (colorCount >= 5) {
-        addColorBtn.style.display = 'none';
-      }
+    /* ---------- Name and web address ---------- */
+    let subdomainCheckTimeout, checkNumber = 0;
+    function queueCheck() {
+      clearTimeout(subdomainCheckTimeout);
+      checkNumber++;
+      subInput.classList.remove("wrong");
+      setHint("", subInput.value ? "Checking if it is available..." : "We fill this from your name. You can change it.");
+      if (subInput.value) subdomainCheckTimeout = setTimeout(checkSubdomainAvailability, 500);
+    }
+    function setHint(type, text) {
+      $("subdomain-status").className = "hint " + type;
+      $("subdomain-status").textContent = text;
+    }
+    nameInput.addEventListener("input", () => {
+      if (!addressEdited) { subInput.value = Launch.slug(nameInput.value); queueCheck(); }
+    });
+    subInput.addEventListener("input", () => {
+      subInput.value = Launch.slug(subInput.value);
+      addressEdited = subInput.value !== "";
+      queueCheck();
     });
 
-    // Restricted Usernames Client Validation Engine
-    const restrictedUsernames = ['admin'];
-    const usernameInput = document.getElementById('admin_user');
-    const usernameWarning = document.getElementById('username-warning');
-
-    function checkUsernameRestriction() {
-      const val = usernameInput.value.trim().toLowerCase();
-      usernameInput.value = val;
-      if (restrictedUsernames.includes(val)) {
-        usernameWarning.classList.remove('hidden');
-        usernameInput.classList.add('border-[#EF4444]', 'focus:border-[#EF4444]');
-        return false;
-      } else {
-        usernameWarning.classList.add('hidden');
-        usernameInput.classList.remove('border-[#EF4444]', 'focus:border-[#EF4444]');
-        return true;
-      }
-    }
-    usernameInput.addEventListener('input', checkUsernameRestriction);
-
-    // Messaging UI Notifications Framework
-    function showStatus(type, message) {
-      const statusDiv = document.getElementById("status-message");
-      const statusIcon = document.getElementById("status-icon");
-      const statusText = document.getElementById("status-text");
-
-      statusDiv.className = `p-4 rounded-xl flex items-start shadow-md border-l-4 animate-fadeIn ${type === "success"
-        ? "bg-[#f2faf3] text-[#2e6930] border-[#4CAF50]"
-        : "bg-[#fdf3f3] text-[#b91c1c] border-[#EF4444]"
-        }`;
-      statusIcon.className = `flex items-center justify-center w-5 h-5 rounded-md text-white text-xs ${type === "success" ? "bg-[#4CAF50]" : "bg-[#EF4444]"}`;
-      statusIcon.innerHTML = type === "success" ? '<i class="fas fa-check-circle"></i>' : '<i class="fas fa-exclamation-triangle"></i>';
-      statusText.textContent = message;
-      statusDiv.classList.remove("hidden");
-    }
-
-    function hideStatus() {
-      document.getElementById("status-message").classList.add("hidden");
-    }
-
-    // Subdomain Verification Engine
+    // Returns true when the address cannot be used.
     async function checkSubdomainAvailability() {
-      const subdomain = document.getElementById("subdomain").value.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
-      document.getElementById("subdomain").value = subdomain;
-      const statusElement = document.getElementById("subdomain-status");
-      const subInput = document.getElementById("subdomain");
-      if (!subdomain) {
-        statusElement.innerHTML = "";
-        return true;
-      }
-      statusElement.className = "mt-1.5 text-xs text-[#b44a22]";
-      statusElement.innerHTML = '<span><i class="fas fa-spinner animate-spin mr-1"></i>Checking availability…</span>';
+      const subdomain = subInput.value;
+      if (!subdomain) return true;
+      const mine = ++checkNumber;
+      let taken = false, type = "good", text = "Good news! It is available.";
       try {
-        const response = await fetch(
-          `https://lms.mdl.instructohub.com/local/multitenant/api/checkTenantExists.php?name=${encodeURIComponent(subdomain)}`,
-          { method: "GET", mode: "cors" }
-        );
+        const response = await fetch(`${API}checkTenantExists.php?name=${encodeURIComponent(subdomain)}`, { method: "GET", mode: "cors" });
         const result = await response.json();
-        if (result.success === false) {
-          statusElement.className = "mt-1.5 text-xs text-[#EF4444]";
-          statusElement.innerHTML = `<span><i class="fas fa-times-circle mr-1"></i>${result.error}</span>`;
-          subInput.classList.add('border-[#EF4444]', 'focus:border-[#EF4444]');
-          return true;
-        }
-        statusElement.className = "mt-1.5 text-xs text-[#4CAF50]";
-        statusElement.innerHTML = '<span><i class="fas fa-check-circle mr-1"></i>Good news! It\'s available.</span>';
-        subInput.classList.remove('border-[#EF4444]', 'focus:border-[#EF4444]');
-        return false;
+        if (result.success === false) { taken = true; type = "bad"; text = result.error || "This address is taken. Please try another one."; }
       } catch (error) {
         console.error("Error checking tenant:", error);
-        statusElement.className = "mt-1.5 text-xs text-amber-600";
-        statusElement.innerHTML = '<span><i class="fas fa-exclamation-circle mr-1"></i>Couldn\'t verify availability. Try again.</span>';
-        return false;
+        type = ""; text = "We could not check this address just now. You can still continue.";
       }
+      if (mine === checkNumber) {
+        setHint(type, text);
+        subInput.classList.toggle("wrong", taken);
+        paint();
+      }
+      return taken;
     }
 
-    // Interactive Creation Visual Loader Layout Engines
-    function startCreationLoader() {
-      document.getElementById("creation-loader").classList.remove("hidden");
-      progress = 0;
-      currentStep = 0;
-      const totalDuration = 70000;
-      progressInterval = setInterval(() => {
-        progress = Math.min(progress + 100 / (totalDuration / 100), 99);
-        updateProgress();
-      }, 100);
-      steps.forEach((step, index) => {
-        setTimeout(() => {
-          currentStep = index;
-          updateStep(step);
-        }, (step.delay / 100) * totalDuration);
+    /* ---------- Logo ---------- */
+    const dropZone = $("drop-zone"), fileInput = $("logo_file"), base64Input = $("tenant_logo_base64");
+    ["dragenter", "dragover"].forEach(n => dropZone.addEventListener(n, () => dropZone.classList.add("over")));
+    ["dragleave", "drop"].forEach(n => dropZone.addEventListener(n, () => dropZone.classList.remove("over")));
+    fileInput.addEventListener("change", () => { if (fileInput.files.length) useLogo(fileInput.files[0]); });
+    function useLogo(file) {
+      hideStatus();
+      if (!file.type.startsWith("image/")) { fileInput.value = ""; return showStatus("Please choose an image file for your logo."); }
+      if (file.size > 2 * 1024 * 1024) { fileInput.value = ""; return showStatus("This logo is larger than 2 MB. Please choose a smaller file."); }
+      const reader = new FileReader();
+      reader.onload = e => { $("preview-name").textContent = file.name; setLogo(e.target.result); };
+      reader.readAsDataURL(file);
+    }
+    function setLogo(data) {
+      base64Input.value = data;
+      if (data) $("preview-img").src = data; else $("preview-img").removeAttribute("src");
+      $("drop-zone-prompt").hidden = !!data;
+      $("drop-zone-preview").hidden = !data;
+      document.querySelectorAll("[data-logo]").forEach(img => {
+        if (data) img.src = data;
+        img.hidden = !data;
+        img.previousElementSibling.hidden = !!data;
       });
     }
+    $("remove-btn").addEventListener("click", () => { fileInput.value = ""; setLogo(""); });
 
-    function updateProgress() {
-      document.getElementById("progress-bar").style.width = `${progress}%`;
-      document.getElementById("progress-fill").style.width = `${progress}%`;
-      document.getElementById("progress-percent").textContent = `${Math.round(progress)}% Complete`;
-      document.getElementById("time-remaining").textContent = `~${Math.max(0, Math.round((100 - progress) * 0.7))}s remaining`;
+    /* ---------- Colours ---------- */
+    const extraColours = ["#4b5563", "#10b981", "#ef4444"];
+    function addColour(value) {
+      const n = $("palette-container").children.length + 1;
+      const row = document.createElement("div");
+      row.className = "tone";
+      row.innerHTML = `<input type="color" id="color-picker-${n}" value="${value}" aria-label="Pick colour ${n}" />
+        <input class="field" type="text" id="color-hex-${n}" name="brand_colors[]" required pattern="#[0-9A-Fa-f]{6}" maxlength="7" title="A colour code such as #e16b3b" value="${value}" aria-label="Code of colour ${n}" />`;
+      $("palette-container").append(row);
+      const [picker, hex] = row.children;
+      picker.addEventListener("input", () => { hex.value = picker.value; });
+      hex.addEventListener("input", () => {
+        if (hex.value && !hex.value.startsWith("#")) hex.value = "#" + hex.value;
+        if (isHex(hex.value)) picker.value = hex.value;
+      });
+      $("add-color-btn").hidden = n >= 5;
     }
-
-    function updateStep(step) {
-      document.getElementById("step-icon").innerHTML = `<i class="fas ${step.icon} text-white text-xl"></i>`;
-      document.getElementById("step-message").textContent = step.text;
-      const indicators = document.getElementById("step-indicators").children;
-      for (let i = 0; i < indicators.length; i++) {
-        indicators[i].className = i <= currentStep ? "h-1 rounded-full bg-[#e16b3b] transition-all duration-500" : "h-1 rounded-full bg-neutral-200";
-      }
+    function setPair(a, b) {
+      [a, b].forEach((v, i) => { $(`color-picker-${i + 1}`).value = v; $(`color-hex-${i + 1}`).value = v; });
+      paint();
     }
+    $("add-color-btn").addEventListener("click", () => { addColour(extraColours[$("palette-container").children.length - 2]); paint(); });
 
+    /* ---------- Admin login ---------- */
+    const rules = {
+      length: p => p.length >= 8, upper: p => /[A-Z]/.test(p), lower: p => /[a-z]/.test(p),
+      digit: p => /\d/.test(p), special: p => /[^A-Za-z0-9]/.test(p)
+    };
+    const isStrongPassword = p => Object.values(rules).every(ok => ok(p));
+    function paintRules() {
+      const p = pwdInput.value;
+      document.querySelectorAll("[data-rule]").forEach(li => {
+        const r = li.dataset.rule;
+        li.classList.toggle("ok", r === "match" ? p !== "" && p === confirmPwdInput.value : rules[r](p));
+      });
+    }
+    function checkUsername() {
+      userInput.value = userInput.value.trim().toLowerCase();
+      const bad = userInput.value === "admin";
+      $("username-warning").hidden = !bad;
+      userInput.classList.toggle("wrong", bad);
+      return !bad;
+    }
+    userInput.addEventListener("input", checkUsername);
+    document.querySelectorAll("[data-show]").forEach(btn => btn.addEventListener("click", () => {
+      const field = $(btn.dataset.show), show = field.type === "password";
+      field.type = show ? "text" : "password";
+      btn.textContent = show ? "Hide" : "Show";
+    }));
+
+    /* ---------- Messages ---------- */
+    function showStatus(text) { $("status-message").textContent = text; $("status-message").hidden = false; }
+    function hideStatus() { $("status-message").hidden = true; }
+
+    /* ---------- Creation screen ---------- */
+    const steps = ["Reading your details", "Starting your LMS", "Preparing your own database", "Setting up roles and permissions", "Adding the learning tools", "Setting up your web address", "Securing it with SSL", "Almost ready"];
+    let progressTimer;
+    function startCreationLoader() {
+      const started = Date.now(), total = 70000;
+      const tick = () => {
+        const part = Math.min((Date.now() - started) / total, .98);
+        $("progress-fill").style.width = part * 100 + "%";
+        const text = steps[Math.min(Math.floor(part * steps.length), steps.length - 1)];
+        if ($("step-message").textContent !== text) $("step-message").textContent = text;
+      };
+      $("creation-loader").hidden = false;
+      document.body.style.overflow = "hidden";
+      tick();
+      progressTimer = setInterval(tick, 400);
+    }
     function stopCreationLoader() {
-      if (progressInterval) clearInterval(progressInterval);
-      document.getElementById("creation-loader").classList.add("hidden");
+      clearInterval(progressTimer);
+      $("creation-loader").hidden = true;
+      document.body.style.overflow = "";
+    }
+    function showLive(url) {
+      clearInterval(progressTimer);
+      $("creation-loader").classList.add("made");
+      $("progress-fill").style.width = "100%";
+      $("making-title").firstElementChild.textContent = "Welcome to";
+      $("step-message").textContent = "Your LMS is live.";
+      $("making-note").textContent = "Sign in with the username and password you just chose.";
+      $("open-lms").href = url;
+      $("open-lms").hidden = false;
+      setTimeout(() => { window.location.href = url; }, 2500);
     }
 
-    // Main Pipeline Submissions Orchestrator
+    /* ---------- Submit ---------- */
+    function resetButton() { submitBtn.disabled = false; submitBtn.textContent = "Create my LMS"; }
+    function failed(text) {
+      stopCreationLoader();
+      resetButton();
+      if (window.grecaptcha) grecaptcha.reset();
+      showStatus(text);
+    }
+
     async function handleSubmit(event) {
       event.preventDefault();
-
-      if (!checkUsernameRestriction()) {
-        document.getElementById('admin_user').focus();
-        return;
-      }
-
-      if (!isStrongPassword(pwdInput.value)) {
-        showStatus("error", "At least 8 characters with 1 uppercase, 1 lowercase, 1 digit, and 1 special character.");
-        pwdInput.focus();
-        return;
-      }
-
-      if (!validatePasswordMatch()) {
-        showStatus("error", "Confirm password does not match.");
-        confirmPwdInput.focus();
-        return;
-      }
-
+      if (submitBtn.disabled) return;
+      hideStatus();
+      if (!checkUsername()) return userInput.focus();
+      if (!isStrongPassword(pwdInput.value)) { showStatus("Your password needs at least 8 characters, with a capital letter, a small letter, a number and a special character."); return pwdInput.focus(); }
+      if (pwdInput.value !== confirmPwdInput.value) { showStatus("The two passwords do not match."); return confirmPwdInput.focus(); }
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Checking...";
+      clearTimeout(subdomainCheckTimeout);
       if (await checkSubdomainAvailability()) {
-        showStatus("error", "Please choose a different subdomain.");
-        document.getElementById("subdomain").focus();
-        return;
+        resetButton();
+        showStatus("Please choose a different web address.");
+        return subInput.focus();
       }
-
-      const form = event.target;
-      const submitBtn = document.getElementById("submit-btn");
-      const captchaToken = grecaptcha.getResponse();
-      if (!captchaToken) {
-        showStatus("error", "Please complete the reCAPTCHA.");
-        return;
-      }
+      if (!window.grecaptcha || !grecaptcha.getResponse) { resetButton(); return showStatus("The security check did not load. Please refresh the page and try again."); }
+      if (!grecaptcha.getResponse()) { resetButton(); return showStatus("Please tick the security check above."); }
       const formData = new FormData(form);
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = `<i class="fas fa-spinner animate-spin mr-1.5"></i> Processing...`;
-      if (paid) {
-        try {
-          const orderRes = await fetch(`https://lms.mdl.instructohub.com/local/multitenant/api/create_order.php`, {
-            method: 'POST',
-            body: formData
-          });
-          const orderData = await orderRes.json();
-          if (orderData.error) {
-            showStatus("error", orderData.error);
-            resetButton(submitBtn);
-            return;
-          }
-          var options = {
-            "key": orderData.key,
-            "amount": orderData.amount,
-            "currency": "INR",
-            "order_id": orderData.order_id,
-            "handler": function (response) {
-              executeTenantCreation(form, response, null);
-            },
-            "modal": {
-              "ondismiss": function () {
-                resetButton(submitBtn);
-              }
-            }
-          };
-          var rzp = new Razorpay(options);
-          rzp.open();
-        } catch (error) {
-          showStatus("error", "Payment gateway connection failed.");
-          resetButton(submitBtn);
-        }
-      } else {
-        executeTenantCreation(form, null, formData);
+      if (!paid) return executeTenantCreation(formData);
+      try {
+        const orderRes = await fetch(`${API}create_order.php`, { method: "POST", body: formData });
+        const orderData = await orderRes.json();
+        if (orderData.error) return failed(orderData.error);
+        new Razorpay({
+          key: orderData.key, amount: orderData.amount, currency: "INR", order_id: orderData.order_id,
+          handler: r => {
+            const payment = new FormData();
+            ["razorpay_order_id", "razorpay_payment_id", "razorpay_signature"].forEach(k => payment.append(k, r[k]));
+            executeTenantCreation(payment);
+          },
+          modal: { ondismiss: resetButton }
+        }).open();
+      } catch (error) {
+        failed("We could not open the payment page. Please try again.");
       }
     }
 
-    function resetButton(btn) {
-      btn.disabled = false;
-      btn.innerHTML = `<i class="fas fa-rocket mr-1.5"></i> Create InstructoHub LMS`;
-    }
-
-    async function executeTenantCreation(form, razorpayResponse = null, originalFormData = null) {
-      const submitBtn = document.getElementById("submit-btn");
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = `<i class="fas fa-spinner animate-spin mr-1.5"></i> Creating Your LMS...`;
-      let submitData;
-      if (paid && razorpayResponse) {
-        submitData = new FormData();
-        submitData.append("razorpay_order_id", razorpayResponse.razorpay_order_id);
-        submitData.append("razorpay_payment_id", razorpayResponse.razorpay_payment_id);
-        submitData.append("razorpay_signature", razorpayResponse.razorpay_signature);
-      } else {
-        submitData = originalFormData;
-      }
+    async function executeTenantCreation(data) {
+      const url = `https://${subInput.value}.instructohub.com`;
       startCreationLoader();
       try {
-        const response = await fetch(
-          `https://lms.mdl.instructohub.com/local/multitenant/api/createTenant.php`,
-          { method: "POST", body: submitData, mode: "cors" }
-        );
-        if (response.ok) {
-          showStatus(
-            "success",
-            `🎉 Success! Your InstructoHub LMS "${form.institution_name.value}" is now live at ${form.subdomain.value}.instructohub.com`
-          );
-          setTimeout(() => {
-            window.location.href = `https://${form.subdomain.value}.instructohub.com`;
-          }, 2000);
-        } else {
-          showStatus(
-            "error",
-            "Creation failed. Please verify your configuration and try again. If the issue persists, contact support."
-          );
-        }
+        const response = await fetch(`${API}createTenant.php`, { method: "POST", body: data, mode: "cors" });
+        if (!response.ok) return failed("We could not create your LMS. Please check your details and try again, or write to info@instructohub.com.");
+        showLive(url);
       } catch (error) {
         console.error("Error creating tenant:", error);
-        showStatus("error", "Network error occurred. Please check your connection and try again.");
-      } finally {
-        stopCreationLoader();
-        resetButton(submitBtn);
+        failed("The connection was lost. Please check your internet and try again.");
       }
     }
 
-    function handleInputChange(event) {
-      const { id, value } = event.target;
-      hideStatus();
-      if (id === "subdomain") {
-        document.getElementById("subdomain-status").innerHTML = "";
-        document.getElementById("subdomain").classList.remove('border-[#EF4444]', 'focus:border-[#EF4444]');
-        if (subdomainCheckTimeout) {
-          clearTimeout(subdomainCheckTimeout);
-        }
-        if (value.trim()) {
-          subdomainCheckTimeout = setTimeout(checkSubdomainAvailability, 500);
-        }
+    /* ---------- Start ---------- */
+    // Details picked on the home page, if any.
+    function fillFromHome({ name, c1, c2, kind }) {
+      if (kind) Launch.setKind(kind);
+      if (c1 && c2) setPair(c1, c2);
+      if (name && !nameInput.value) {
+        nameInput.value = name;
+        subInput.value = Launch.slug(name);
+        queueCheck();
+        $("lead").textContent = "Your name and colours are already here. Add your login, and it goes live.";
       }
+      paint();
     }
-
-    document.addEventListener("DOMContentLoaded", function () {
-      const form = document.getElementById("lms-form");
-      form.addEventListener("submit", handleSubmit);
-      const inputs = form.querySelectorAll("input");
-      inputs.forEach((input) => {
-        input.addEventListener("input", handleInputChange);
-        input.addEventListener("keyup", handleInputChange);
-      });
-    });
+    Launch.swatches($("swatches"), setPair);
+    Launch.palettes[0].slice(1).forEach(addColour);
+    Launch.setKind("School");
+    form.addEventListener("input", e => { if (e.target !== fileInput) hideStatus(); paintRules(); paint(); });
+    form.addEventListener("submit", handleSubmit);
+    fillFromHome(Launch.load());
   </script>
 </body>
 

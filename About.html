@@ -56,12 +56,13 @@
     .path .now::before { display: none; }
     .path .now::after { width: 76px; height: 76px; top: -27px; left: -4px; border: 0; box-shadow: none; background: #e16b3b url(/assets/images/instructohub-mark-white.webp) center / 52px no-repeat; }
     .path .now b, .path .now span { position: relative; top: 26px; }
-    .story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: start; }
-    .story figure { position: sticky; top: 150px; }
+    .story::after { content: ""; display: block; clear: both; }
+    .story .txt { max-width: 1080px; }
+    .story figure { float: left; width: 360px; margin: 6px 48px 64px 0; }
     .story img { width: 100%; height: auto; border-radius: 6px; }
     .story .by { margin-top: 10px; font-weight: 600; color: #435a62; }
     .story .txt > * + * { margin-top: 20px; }
-    .story .txt p { max-width: 62ch; }
+    .story .txt p { font-size: 19px; line-height: 1.7; }
     .story h3 { font-size: 23px; font-weight: 600; color: #b44a22; padding-top: 14px; }
     .story h3 + p { margin-top: 6px !important; }
     .story .ask { font-size: clamp(24px, 2.5vw, 33px) !important; font-weight: 600; line-height: 1.25 !important; padding: 18px 0; }
@@ -69,7 +70,7 @@
     .pain .rows { margin-top: 44px; border-top: 2px solid #1b3942; }
     .pain .r { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr); gap: 12px 40px; padding: 28px 0; border-bottom: 1px solid #a3966a; }
     .pain h3 { font-size: 23px; font-weight: 600; line-height: 1.25; }
-    .pain small { display: block; font-size: 15px; font-weight: 600; color: #933c1d; margin-bottom: 4px; }
+    .pain small { display: block; font-size: 16px; font-weight: 600; color: #933c1d; margin-bottom: 4px; }
     .learn { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 40px; font-size: 18px; line-height: 1.6; }
     .learn b { display: block; font-size: 22px; margin-bottom: 6px; }
     .thanks { background: #e0d5b2; }
@@ -91,14 +92,14 @@
     .last .go a { min-height: 54px; display: inline-flex; align-items: center; padding: 0 28px; border-radius: 6px; font-weight: 700; font-size: 18px; background: #fff; color: #1b3942; }
     .last .go a + a { background: none; color: #fff; border: 2px solid #fff; }
     .last dl { display: grid; gap: 14px; }
-    .last dt { font-size: 15px; color: #cfd8e8; }
+    .last dt { font-size: 16px; color: #cfd8e8; }
     .last dd a { text-decoration: underline; text-underline-offset: 4px; }
-    .mark { font-size: 14px !important; color: #435a62; margin-top: 30px !important; }
+    .mark { font-size: 16px !important; color: #435a62; margin-top: 30px !important; }
     @media (max-width: 860px) {
       .about .in { padding-top: 60px; padding-bottom: 60px; }
-      .story, .last .in, .pain .r { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+      .last .in, .pain .r { grid-template-columns: minmax(0, 1fr); gap: 32px; }
       .pain .r { gap: 14px; }
-      .story figure { position: static; }
+      .story figure { float: none; width: min(100%, 260px); margin: 0 0 24px; }
       .path { grid-template-columns: 1fr; margin-top: 52px; }
       .path li { padding: 0 0 34px 44px; }
       .path li::before { top: 9px; bottom: -9px; left: 9px; right: auto; width: 4px; height: auto; }
@@ -239,10 +240,10 @@
 
     <section>
       <div class="in story">
-        <figure>
-          <img src="/assets/images/about/inside-an-lms.svg" width="800" height="800" alt="Drawing of an LMS screen with its side door open, showing the gears that keep the courses running, by InstructoHub" />
-        </figure>
         <div class="txt">
+          <figure>
+            <img src="/assets/images/about/inside-an-lms.svg" width="800" height="800" alt="Drawing of an LMS screen with its side door open, showing the gears that keep the courses running, by InstructoHub" />
+          </figure>
           <h2>I learned LMSs from the inside</h2>
           <p class="by">By Ankit Garg, Co-Founder</p>
           <p>I have spent most of my working life keeping learning platforms running for other people: setting them up, moving courses, training teachers and taking the call when something stopped working. Each platform taught me something.</p>
@@ -415,7 +416,7 @@
         </div>
         <div>
           <a href="/Contact"
-            class="inline-block mb-6 px-4 py-2 bg-brand text-white rounded hover:bg-brand-600 transition-colors">
+            class="inline-block mb-6 px-4 py-2 bg-[#b44a22] text-white rounded hover:bg-[#933c1d] transition-colors">
             Contact Us
           </a>
           <div class="space-y-4">

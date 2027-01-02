@@ -58,6 +58,7 @@
     .start .link { color: #fff; }
 
     .faq .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 48px; }
+    .faq-pic { width: 100%; max-width: 340px; height: auto; margin-top: 32px; }
     .faq details { border-bottom: 1px solid #cfd5d7; }
     .faq summary { cursor: pointer; padding: 18px 0; font-size: 18px; font-weight: 600; }
     .faq details p { padding: 0 0 20px 20px; color: #435a62; max-width: 66ch; }
@@ -65,6 +66,7 @@
     @media (max-width: 767px) {
       .steps ol, .shots, .shots .big, .who dl, .faq .wrap { grid-template-columns: minmax(0, 1fr); }
       .faq .wrap { gap: 20px; }
+      .faq-pic { display: none; }
     }
 
   </style>
@@ -325,7 +327,10 @@
 
     <section class="faq">
       <div class="wrap">
-        <h2>Questions people ask first</h2>
+        <div>
+          <h2>Questions people ask first</h2>
+          <img class="faq-pic" src="/assets/images/website/questions-and-answers.svg" width="400" height="400" loading="lazy" alt="" />
+        </div>
         <div>
           <details open><summary>How long does it take to launch my LMS?</summary><p>A few minutes. You fill in one form with your name, logo, colours and admin login, and the system creates your LMS while you wait.</p></details>
           <details><summary>Which is the best learning management system in India for my institution?</summary><p>The one your teachers and learners will really use. That is why you can create a free InstructoHub LMS for up to 5 users, try it with your own course, and then decide.</p></details>

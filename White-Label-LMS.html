@@ -107,9 +107,12 @@
     .qa details[open] summary::after { content: "\2212"; }
     .qa details p { padding-bottom: 24px; max-width: 72ch; }
     .end { background: #ffdace; }
+    .end .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+    .end img { width: 100%; height: auto; }
     .end p { margin-top: 16px; max-width: 56ch; }
     @media (prefers-reduced-motion: reduce) { .wl * { transition: none !important; } }
     @media (max-width: 860px) {
+      .end .in { grid-template-columns: minmax(0, 1fr); gap: 32px; }
       .wl .in { padding-top: 60px; padding-bottom: 60px; }
       .hi .in, .what .in, .many .in, .cost .in { grid-template-columns: minmax(0, 1fr); gap: 36px; }
       .hi .in { padding-top: 44px; }
@@ -358,9 +361,12 @@
 
     <section class="end">
       <div class="in">
+        <div>
         <h2>See it with your own logo</h2>
         <p>Create your LMS, add one real course and show it to your team. It is free for up to 5 users. To see the AI tools first, read about our <a class="lk" href="/AI-First-LMS">AI-First LMS</a>.</p>
         <div class="go"><a href="/register">Create my branded LMS</a><a href="/Contact">Talk to us</a></div>
+        </div>
+        <img src="/assets/images/white-label/your-logo-on-your-lms.svg" width="640" height="330" loading="lazy" alt="Placing your own logo on an InstructoHub LMS screen" />
       </div>
     </section>
   </main>

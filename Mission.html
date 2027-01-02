@@ -67,7 +67,14 @@
     .keep .go { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 56px; }
     .keep .go a { min-height: 54px; display: inline-flex; align-items: center; padding: 0 28px; border-radius: 6px; font-weight: 700; font-size: 18px; background: #b44a22; color: #fff; }
     .keep .go a + a { background: none; color: #1b3942; border: 2px solid #1b3942; }
+    .pic { display: grid; align-items: center; gap: 48px; }
+    .pic img { width: 100%; height: auto; }
+    .aim .pic { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+    .aim-next .pic { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+    .aim .pic h1 { font-size: clamp(36px, 4.7vw, 66px); }
+    .aim-next .pic h2 { font-size: clamp(34px, 4.2vw, 58px); }
     @media (max-width: 860px) {
+      .aim .pic, .aim-next .pic { grid-template-columns: minmax(0, 1fr); gap: 32px; }
       .mv p { font-size: 18px; }
       .mv .in { padding-top: 60px; padding-bottom: 60px; }
       .day .in, .keep ul { grid-template-columns: minmax(0, 1fr); gap: 32px; }
@@ -193,9 +200,12 @@
 <!-- header:end -->
   <main class="flex-1 mv">
     <section class="aim">
-      <div class="in">
+      <div class="in pic">
+        <div>
         <h1><em>Our mission</em> Give teachers their time back, and give every learner help when they need it.</h1>
         <p>Learning happens between people. Our work is to take the repeated tasks away from them, so that a teacher can teach, a learner can practise and an administrator can go home on time.</p>
+        </div>
+        <img src="/assets/images/mission/teacher-helping-learner-while-papers-sort-themselves.svg" width="640" height="600" alt="A teacher helps a learner with a book while the routine papers sort themselves into a tray" />
       </div>
     </section>
 
@@ -237,9 +247,12 @@
     </section>
 
     <section class="aim-next">
-      <div class="in">
+      <div class="in pic">
+        <div>
         <h2><em>Our vision</em> A classroom where AI does the routine work and people do the teaching.</h2>
         <p>We want that ordinary day to be normal everywhere, from a coaching centre with five learners to a university with thousands. AI will keep getting better. That makes a teacher's attention, patience and judgement even more valuable.</p>
+        </div>
+        <img src="/assets/images/mission/teacher-teaching-while-ai-does-routine-work.svg" width="600" height="600" loading="lazy" alt="A teacher explains a lesson to three students while an AI checklist on the wall completes the routine work" />
       </div>
     </section>
 
@@ -249,7 +262,7 @@
         <ul>
           <li><b>The teacher decides</b>AI prepares a draft. The teacher approves what goes into the course.</li>
           <li><b>The learner does the thinking</b>Our tools explain, ask and give feedback. The effort, and the pride, stay with the learner.</li>
-          <li><b>Every institution gets the same tools</b>Every plan has every feature, and you can start free with up to 5 users.</li>
+          <li><b>Every institution gets the same tools</b>Every plan has the same standard features, and you can start free with up to 5 users.</li>
         </ul>
         <div class="go"><a href="/register">Create my LMS</a><a href="/About">Read our story</a></div>
       </div>

@@ -58,9 +58,8 @@
     .path .now b, .path .now span { position: relative; top: 26px; }
     .story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: start; }
     .story figure { position: sticky; top: 150px; }
-    .story img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 6px; }
-    .story figcaption { margin-top: 14px; font-size: 16px; color: #435a62; }
-    .story figcaption b { display: block; font-size: 19px; color: #1b3942; }
+    .story img { width: 100%; height: auto; border-radius: 6px; }
+    .story .by { margin-top: 10px; font-weight: 600; color: #435a62; }
     .story .txt > * + * { margin-top: 20px; }
     .story .txt p { max-width: 62ch; }
     .story h3 { font-size: 23px; font-weight: 600; color: #b44a22; padding-top: 14px; }
@@ -99,9 +98,7 @@
       .about .in { padding-top: 60px; padding-bottom: 60px; }
       .story, .last .in, .pain .r { grid-template-columns: minmax(0, 1fr); gap: 32px; }
       .pain .r { gap: 14px; }
-      .story figure { position: static; display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: center; }
-      .story figcaption { margin: 0; }
-      .story img { aspect-ratio: 1; }
+      .story figure { position: static; }
       .path { grid-template-columns: 1fr; margin-top: 52px; }
       .path li { padding: 0 0 34px 44px; }
       .path li::before { top: 9px; bottom: -9px; left: 9px; right: auto; width: 4px; height: auto; }
@@ -243,11 +240,11 @@
     <section>
       <div class="in story">
         <figure>
-          <img src="/assets/images/ankit-garg-campus.webp" width="745" height="1006" alt="Ankit Garg, Co-Founder of InstructoHub" />
-          <figcaption><b>Ankit Garg</b>Co-Founder, InstructoHub</figcaption>
+          <img src="/assets/images/about/inside-an-lms.svg" width="800" height="800" alt="Drawing of an LMS screen with its side door open, showing the gears that keep the courses running, by InstructoHub" />
         </figure>
         <div class="txt">
           <h2>I learned LMSs from the inside</h2>
+          <p class="by">By Ankit Garg, Co-Founder</p>
           <p>I have spent most of my working life keeping learning platforms running for other people: setting them up, moving courses, training teachers and taking the call when something stopped working. Each platform taught me something.</p>
           <h3>Moodle taught me what is possible</h3>
           <p>I have worked with Moodle for more than 17 years. You can shape it into almost anything. I also learned how much care it needs after launch day, from hosting and updates to the many small settings only one person in the building understands.</p>

@@ -2,7 +2,7 @@
 // details a visitor picked on the home page (kept only in this browser tab).
 window.Launch = (() => {
   const KEY = "ih-launch";
-  const palettes = [["Sand and blue", "#e0d5b2", "#304b78"], ["Orange and teal", "#e16b3b", "#1b3942"], ["Yellow and navy", "#f2b705", "#14284b"], ["Green and forest", "#3fa66a", "#123524"], ["Sky and indigo", "#4aa8e0", "#2a2460"], ["Red and charcoal", "#c8323c", "#26262b"]];
+  const palettes = [["Peach and teal", "#ffdace", "#1b3942"], ["Orange and teal", "#e16b3b", "#1b3942"], ["Yellow and navy", "#f2b705", "#14284b"], ["Green and forest", "#3fa66a", "#123524"], ["Sky and indigo", "#4aa8e0", "#2a2460"], ["Red and charcoal", "#c8323c", "#26262b"]];
   const kinds = {
     School: ["Your Institution", [["calculator", "Class 8 Mathematics"], ["leaf", "Class 9 Science"], ["globe", "Social Science"]]],
     College: ["Your Institution", [["flask-conical", "Engineering Chemistry"], ["cog", "Machine Design"], ["cpu", "Computer Programming"]]],

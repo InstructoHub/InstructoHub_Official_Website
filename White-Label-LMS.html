@@ -32,7 +32,7 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="InstructoHub: launch your own branded LMS in minutes" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="/assets/css/site.css?v=8ee955f7">
+  <link rel="stylesheet" href="/assets/css/site.css?v=8a7cbf7d">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "url": "https://www.instructohub.com/White-Label-LMS", "name": "White-Label LMS in India, Free for 5 Users | InstructoHub", "description": "Launch a white-label LMS with your own name, logo and colours in minutes. Every plan has every feature, and it is free for up to 5 users. Made in India."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will my learners see the InstructoHub name?", "acceptedAnswer": {"@type": "Answer", "text": "They see your name, logo and colours on the sign-in page and inside the LMS. The InstructoHub name stays in two places: the end of your free web address, and the name of the phone app."}}, {"@type": "Question", "name": "Is a white-label LMS really free with InstructoHub?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for up to 5 users. The free plan has every feature, including your own logo, colours and web address. You pay when you need more users."}}, {"@type": "Question", "name": "How long does it take to launch?", "acceptedAnswer": {"@type": "Answer", "text": "A few minutes. You fill in one form with your name, logo, colours and admin login, and the system creates your LMS while you wait."}}, {"@type": "Question", "name": "What is the difference between a white-label and a multi-tenant LMS?", "acceptedAnswer": {"@type": "Answer", "text": "White-label means the LMS carries your brand. Multi-tenant means one platform runs many separate LMSs. Training companies often need both, so that each client gets a separate LMS with its own look."}}, {"@type": "Question", "name": "Who owns the courses and learner data?", "acceptedAnswer": {"@type": "Answer", "text": "You own the courses, files, questions and other material you add. If you close your account, you can ask for an export of your data for 30 days."}}, {"@type": "Question", "name": "Can I use my existing SCORM courses?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. InstructoHub supports SCORM and H5P content, so you can bring courses you already have."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.instructohub.com/"}, {"@type": "ListItem", "position": 2, "name": "White-Label LMS", "item": "https://www.instructohub.com/White-Label-LMS"}]}]}</script>
   <style>
     .wl { color: #1b3942; }
@@ -51,9 +51,9 @@
     .hi h1 { font-size: clamp(38px, 4.7vw, 66px); font-weight: 600; line-height: 1.04; letter-spacing: -.022em; }
     .hi .say { font-size: 20px; margin-top: 24px; max-width: 50ch; }
     .hi .fine { font-size: 16px; color: #435a62; margin-top: 16px; }
-    .show { border: 0; padding: 0; margin: 0; min-width: 0; --a: #304b78; --b: #e0d5b2; --on: #fff; }
-    .show:has(#w2:checked) { --a: #1f5c4d; --b: #f0cf7a; }
-    .show:has(#w3:checked) { --a: #7b2f3d; --b: #f5b9a2; }
+    .show { border: 0; padding: 0; margin: 0; min-width: 0; --a: #41adcd; --b: #1b3942; --on: #1b3942; --ob: #fff; }
+    .show:has(#w2:checked) { --a: #1b3942; --b: #e16b3b; --on: #fff; --ob: #1b1b1b; }
+    .show:has(#w3:checked) { --a: #ffdace; --b: #1b3942; }
     .show legend { font-size: 17px; font-weight: 600; margin-bottom: 12px; }
     .show .pick { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
     .show input { position: absolute; opacity: 0; width: 1px; height: 1px; }
@@ -72,11 +72,11 @@
     .scr .nm { font-size: 27px; font-weight: 600; line-height: 1.15; }
     .scr .wel { font-size: 24px; font-weight: 600; }
     .scr .f { border: 1px solid #a0acb0; border-radius: 6px; padding: 11px 14px; font-size: 15px; color: #435a62; }
-    .scr .s { background: var(--b); color: #1b1b1b; border-radius: 6px; padding: 12px; text-align: center; font-size: 16px; font-weight: 700; transition: background .35s; }
+    .scr .s { background: var(--b); color: var(--ob); border-radius: 6px; padding: 12px; text-align: center; font-size: 16px; font-weight: 700; transition: background .35s; }
     .show .k { display: none; }
     .show:has(#w1:checked) .k1, .show:has(#w2:checked) .k2, .show:has(#w3:checked) .k3 { display: block; }
     .show .cap { font-size: 16px; color: #435a62; margin-top: 12px; }
-    .what { background: #e0d5b2; }
+    .what { background: #ffdace; }
     .what .in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px 72px; }
     .what p { font-size: 20px; max-width: 62ch; }
     .what p + p { margin-top: 18px; }
@@ -85,7 +85,7 @@
     .wl .tb thead th { border-bottom: 2px solid #1b3942; font-weight: 600; }
     .wl .tb tbody th { font-size: 20px; font-weight: 600; width: 25%; }
     .wl .tb td:last-child { padding-right: 0; }
-    .wl .yes { white-space: nowrap; font-weight: 600; color: #1f5c4d; }
+    .wl .yes { white-space: nowrap; font-weight: 600; color: #1b3942; }
     .wl .ask { white-space: nowrap; font-weight: 600; color: #933c1d; }
     .many { background: #1b3942; color: #fff; }
     .many .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
@@ -94,7 +94,7 @@
     .many li + li { margin-top: 8px; }
     .many li::marker { color: #e16b3b; }
     .many img { width: 100%; height: auto; }
-    .cost { background: #f5b9a2; }
+    .cost { background: #dcdcdc; }
     .cost .in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 72px; align-items: start; }
     .cost p { font-size: 20px; }
     .cost p + p { margin-top: 18px; }
@@ -105,11 +105,8 @@
     .qa summary::after { content: "+"; font-size: 30px; line-height: 1; color: #b44a22; }
     .qa details[open] summary::after { content: "\2212"; }
     .qa details p { padding-bottom: 24px; max-width: 72ch; }
-    .end { background: #304b78; color: #fff; }
+    .end { background: #ffdace; }
     .end p { margin-top: 16px; max-width: 56ch; }
-    .end .go a { background: #fff; color: #1b3942; }
-    .end .go a:hover { background: #e0d5b2; }
-    .end .go a + a { background: none; color: #fff; }
     @media (prefers-reduced-motion: reduce) { .wl * { transition: none !important; } }
     @media (max-width: 860px) {
       .wl .in { padding-top: 60px; padding-bottom: 60px; }
@@ -251,11 +248,11 @@
         </div>
         <fieldset class="show">
           <legend>Same LMS, three different brands. Choose one:</legend>
-          <div class="pick"><span><input type="radio" name="w" id="w1" checked /><label for="w1"><i style="--x:#304b78;--y:#e0d5b2"></i>Coaching institute</label></span><span><input type="radio" name="w" id="w2" /><label for="w2"><i style="--x:#1f5c4d;--y:#f0cf7a"></i>Training company</label></span><span><input type="radio" name="w" id="w3" /><label for="w3"><i style="--x:#7b2f3d;--y:#f5b9a2"></i>School</label></span></div>
+          <div class="pick"><span><input type="radio" name="w" id="w1" checked /><label for="w1"><i style="--x:#41adcd;--y:#1b3942"></i>Coaching institute</label></span><span><input type="radio" name="w" id="w2" /><label for="w2"><i style="--x:#1b3942;--y:#e16b3b"></i>Training company</label></span><span><input type="radio" name="w" id="w3" /><label for="w3"><i style="--x:#ffdace;--y:#1b3942"></i>School</label></span></div>
           <div class="scr" aria-hidden="true">
             <div class="bar"><b></b><b></b><b></b><span><span class="k k1">yourcoaching.instructohub.com</span><span class="k k2">yourtraining.instructohub.com</span><span class="k k3">yourschool.instructohub.com</span></span></div>
             <div class="sign">
-              <div class="l"><div><span class="k k1"><svg viewBox="0 0 62 62"><circle cx="31" cy="31" r="25" fill="#e0d5b2"/><path d="M19 38l12-17 12 17z" fill="#304b78"/></svg></span><span class="k k2"><svg viewBox="0 0 62 62"><path d="M31 5l25 14v24L31 57 6 43V19z" fill="#f0cf7a"/><path d="M20 32l8 8 15-17" fill="none" stroke="#1f5c4d" stroke-width="6"/></svg></span><span class="k k3"><svg viewBox="0 0 62 62"><path d="M8 8h46v26c0 13-12 20-23 24C20 54 8 47 8 34z" fill="#f5b9a2"/><path d="M19 27h24M19 37h24" stroke="#7b2f3d" stroke-width="5"/></svg></span></div><div class="nm"><span class="k k1">Your Coaching Institute</span><span class="k k2">Your Training Company</span><span class="k k3">Your School</span></div></div>
+              <div class="l"><div><span class="k k1"><svg viewBox="0 0 62 62"><circle cx="31" cy="31" r="25" fill="#1b3942"/><path d="M19 38l12-17 12 17z" fill="#41adcd"/></svg></span><span class="k k2"><svg viewBox="0 0 62 62"><path d="M31 5l25 14v24L31 57 6 43V19z" fill="#e16b3b"/><path d="M20 32l8 8 15-17" fill="none" stroke="#1b3942" stroke-width="6"/></svg></span><span class="k k3"><svg viewBox="0 0 62 62"><path d="M8 8h46v26c0 13-12 20-23 24C20 54 8 47 8 34z" fill="#1b3942"/><path d="M19 27h24M19 37h24" stroke="#ffdace" stroke-width="5"/></svg></span></div><div class="nm"><span class="k k1">Your Coaching Institute</span><span class="k k2">Your Training Company</span><span class="k k3">Your School</span></div></div>
               <div class="r"><div class="wel">Sign in</div><div class="f">Username</div><div class="f">Password</div><div class="s">Sign in</div></div>
             </div>
           </div>

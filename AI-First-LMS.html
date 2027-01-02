@@ -104,11 +104,56 @@
         "@type": "Answer",
         "text": "Institutions should adopt an AI-first LMS solution to: Reduce manual administrative tasks; Improve learner engagement; Deliver personalized education at scale; Future-proof their digital learning infrastructure"
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use InstructoHub from an AI assistant like Claude?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. With the InstructoHub AI Connector, you connect once with your InstructoHub login and then ask in plain language, for example to create a course or add a quiz. The AI works with your own role’s permissions, every change is previewed and logged, and your administrator can switch it off at any time."
+      }
     }
   ]
 }
   </script>
-    <link rel="stylesheet" href="/assets/css/site.css?v=a8036e05">
+    <link rel="stylesheet" href="/assets/css/site.css?v=fb85ead3">
+  <style>
+    .ask { background: #ffdace; color: #1b3942; padding: 88px 0; }
+    .ask .g, .con .g { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    .ask .g { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 72px; align-items: start; }
+    .ask h2, .con h2 { font-size: clamp(30px, 3.6vw, 44px); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+    .ask p, .con p { font-size: 20px; line-height: 1.55; margin-top: 18px; }
+    .ask dl { border-top: 2px solid #1b3942; }
+    .ask dl div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 24px; padding: 20px 0; border-bottom: 1px solid #1b394240; }
+    .ask dt { font-size: 18px; font-weight: 600; line-height: 1.5; }
+    .ask dd { font-size: 20px; line-height: 1.4; }
+    .ask dd small { display: block; font-size: 16px; line-height: 1.5; margin-top: 4px; }
+    .con { background: #1b3942; color: #fff; padding: 88px 0; }
+    .con .hd { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px 72px; align-items: end; }
+    .con p { color: #e7eaeb; }
+    .con .flow { display: grid; grid-template-columns: minmax(0, 1fr) 132px minmax(0, 1fr); align-items: stretch; margin-top: 48px; }
+    .con .box { border-radius: 14px; padding: 28px; }
+    .con .say { background: #fff; color: #1b3942; }
+    .con .say h3, .con .do h3 { font-size: 18px; font-weight: 600; line-height: 1.4; }
+    .con .say li { background: #e7f4f9; border-radius: 14px 14px 14px 3px; padding: 12px 18px; margin-top: 12px; font-size: 18px; line-height: 1.4; width: fit-content; max-width: 100%; }
+    .con .do { background: #ffdace; color: #1b3942; }
+    .con .do li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; font-size: 18px; line-height: 1.4; margin-top: 12px; }
+    .con .do svg { flex: none; margin-top: 1px; }
+    .con .mid { display: grid; place-items: center; color: #41adcd; }
+    .con .mid svg { width: 104px; }
+    .con .safe { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 48px; }
+    .con .safe h3 { font-size: 20px; font-weight: 600; }
+    .con .safe p { font-size: 17px; margin-top: 6px; }
+    @media (max-width: 900px) {
+      .ask, .con { padding: 60px 0; }
+      .ask .g, .con .hd { grid-template-columns: minmax(0, 1fr); }
+      .con .flow { grid-template-columns: minmax(0, 1fr); }
+      .con .mid { height: 72px; } .con .mid svg { transform: rotate(90deg); width: 64px; }
+      .con .safe { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+      .con .box { padding: 22px; }
+    }
+    @media (max-width: 520px) { .ask dl div, .con .safe { grid-template-columns: minmax(0, 1fr); } }
+  </style>
 </head>
 
 <body class="min-h-screen flex flex-col text-secondary">
@@ -167,9 +212,12 @@
             <button type="button" aria-haspopup="true" class="flex items-center gap-1 relative py-2 text-[#1b3942] hover:text-[#b44a22] transition-colors aria-[current]:font-semibold aria-[current]:text-[#b44a22] group-has-[[aria-current]]:font-semibold group-has-[[aria-current]]:text-[#b44a22]"><span>Products</span><i data-lucide="chevron-down" class="h-4 w-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180"></i></button>
             <div class="invisible absolute left-0 top-full z-50 w-[21rem] whitespace-normal pt-3 opacity-0 transition-opacity duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
               <div class="rounded-xl border border-neutral-200 bg-[#fdf6f2] p-2 shadow-xl">
+                <p class="px-3 pb-1 pt-2 text-sm font-semibold text-[#435a62]">InstructoHub LMS</p>
                 <a href="/AI-First-LMS" aria-current="page" class="flex gap-3 rounded-lg p-3 text-[#1b3942] hover:bg-white aria-[current]:bg-white transition-colors"><span class="grid h-10 w-10 flex-none place-items-center rounded-lg bg-[#fce8e0] text-[#b44a22]"><i data-lucide="graduation-cap" class="h-5 w-5"></i></span><span><span class="block font-semibold leading-snug">AI-First LMS</span><span class="block text-sm leading-snug text-[#435a62]">Courses, quizzes and grading with AI built in</span></span></a>
-                <a href="/Advanced-Features" class="flex gap-3 rounded-lg p-3 text-[#1b3942] hover:bg-white aria-[current]:bg-white transition-colors"><span class="grid h-10 w-10 flex-none place-items-center rounded-lg bg-[#fce8e0] text-[#b44a22]"><i data-lucide="list-checks" class="h-5 w-5"></i></span><span><span class="block font-semibold leading-snug">Advanced Features</span><span class="block text-sm leading-snug text-[#435a62]">The full list of what the LMS can do</span></span></a>
-                <a href="/White-Label-LMS" class="flex gap-3 rounded-lg p-3 text-[#1b3942] hover:bg-white aria-[current]:bg-white transition-colors"><span class="grid h-10 w-10 flex-none place-items-center rounded-lg bg-[#fce8e0] text-[#b44a22]"><i data-lucide="palette" class="h-5 w-5"></i></span><span><span class="block font-semibold leading-snug">White-Label LMS</span><span class="block text-sm leading-snug text-[#435a62]">The LMS under your own name and logo</span></span></a>
+                <a href="/White-Label-LMS" class="flex gap-3 rounded-lg p-3 text-[#1b3942] hover:bg-white aria-[current]:bg-white transition-colors"><span class="grid h-10 w-10 flex-none place-items-center rounded-lg bg-[#fce8e0] text-[#b44a22]"><i data-lucide="palette" class="h-5 w-5"></i></span><span><span class="block font-semibold leading-snug">White-Label Branding</span><span class="block text-sm leading-snug text-[#435a62]">The same LMS, under your name and logo</span></span></a>
+                <a href="/Advanced-Features" class="flex gap-3 rounded-lg p-3 text-[#1b3942] hover:bg-white aria-[current]:bg-white transition-colors"><span class="grid h-10 w-10 flex-none place-items-center rounded-lg bg-[#fce8e0] text-[#b44a22]"><i data-lucide="list-checks" class="h-5 w-5"></i></span><span><span class="block font-semibold leading-snug">All Features</span><span class="block text-sm leading-snug text-[#435a62]">The full list of what the LMS can do</span></span></a>
+                <div class="mx-3 my-2 border-t border-[#dcdcdc]"></div>
+                <p class="px-3 pb-1 pt-2 text-sm font-semibold text-[#435a62]">For the LMS you already have</p>
                 <a href="/AI-Suite" class="flex gap-3 rounded-lg p-3 text-[#1b3942] hover:bg-white aria-[current]:bg-white transition-colors"><span class="grid h-10 w-10 flex-none place-items-center rounded-lg bg-[#fce8e0] text-[#b44a22]"><i data-lucide="sparkles" class="h-5 w-5"></i></span><span><span class="block font-semibold leading-snug">AI Suite</span><span class="block text-sm leading-snug text-[#435a62]">AI tools for the LMS you already use</span></span></a>
               </div>
             </div>
@@ -199,10 +247,12 @@
       <div class="grid gap-x-8 md:grid-cols-[2fr_3fr]">
         <a href="/" class="flex min-h-[48px] items-center gap-3 rounded-lg px-3 font-medium text-[#1b3942] hover:bg-[#fdf4f0] aria-[current]:bg-[#fdf4f0] aria-[current]:font-semibold aria-[current]:text-[#b44a22] md:col-start-1 md:row-start-1 transition-colors"><i data-lucide="house" class="h-5 w-5 flex-none text-[#b44a22]"></i>Home</a>
         <div class="my-2 rounded-xl bg-[#fdf6f2] p-2 md:col-start-2 md:row-span-6 md:row-start-1 md:my-0 md:self-start md:p-3">
-          <p class="px-3 pb-1 pt-2 text-sm font-semibold text-[#435a62]">Products</p>
+          <p class="px-3 pb-1 pt-2 text-sm font-semibold text-[#435a62]">InstructoHub LMS</p>
           <a href="/AI-First-LMS" aria-current="page" class="flex gap-3 rounded-lg p-3 text-[#1b3942] hover:bg-white aria-[current]:bg-white transition-colors"><span class="grid h-10 w-10 flex-none place-items-center rounded-lg bg-[#fce8e0] text-[#b44a22]"><i data-lucide="graduation-cap" class="h-5 w-5"></i></span><span><span class="block font-semibold leading-snug">AI-First LMS</span><span class="block text-sm leading-snug text-[#435a62]">Courses, quizzes and grading with AI built in</span></span></a>
-          <a href="/Advanced-Features" class="flex gap-3 rounded-lg p-3 text-[#1b3942] hover:bg-white aria-[current]:bg-white transition-colors"><span class="grid h-10 w-10 flex-none place-items-center rounded-lg bg-[#fce8e0] text-[#b44a22]"><i data-lucide="list-checks" class="h-5 w-5"></i></span><span><span class="block font-semibold leading-snug">Advanced Features</span><span class="block text-sm leading-snug text-[#435a62]">The full list of what the LMS can do</span></span></a>
-          <a href="/White-Label-LMS" class="flex gap-3 rounded-lg p-3 text-[#1b3942] hover:bg-white aria-[current]:bg-white transition-colors"><span class="grid h-10 w-10 flex-none place-items-center rounded-lg bg-[#fce8e0] text-[#b44a22]"><i data-lucide="palette" class="h-5 w-5"></i></span><span><span class="block font-semibold leading-snug">White-Label LMS</span><span class="block text-sm leading-snug text-[#435a62]">The LMS under your own name and logo</span></span></a>
+          <a href="/White-Label-LMS" class="flex gap-3 rounded-lg p-3 text-[#1b3942] hover:bg-white aria-[current]:bg-white transition-colors"><span class="grid h-10 w-10 flex-none place-items-center rounded-lg bg-[#fce8e0] text-[#b44a22]"><i data-lucide="palette" class="h-5 w-5"></i></span><span><span class="block font-semibold leading-snug">White-Label Branding</span><span class="block text-sm leading-snug text-[#435a62]">The same LMS, under your name and logo</span></span></a>
+          <a href="/Advanced-Features" class="flex gap-3 rounded-lg p-3 text-[#1b3942] hover:bg-white aria-[current]:bg-white transition-colors"><span class="grid h-10 w-10 flex-none place-items-center rounded-lg bg-[#fce8e0] text-[#b44a22]"><i data-lucide="list-checks" class="h-5 w-5"></i></span><span><span class="block font-semibold leading-snug">All Features</span><span class="block text-sm leading-snug text-[#435a62]">The full list of what the LMS can do</span></span></a>
+          <div class="mx-3 my-2 border-t border-[#dcdcdc]"></div>
+          <p class="px-3 pb-1 pt-2 text-sm font-semibold text-[#435a62]">For the LMS you already have</p>
           <a href="/AI-Suite" class="flex gap-3 rounded-lg p-3 text-[#1b3942] hover:bg-white aria-[current]:bg-white transition-colors"><span class="grid h-10 w-10 flex-none place-items-center rounded-lg bg-[#fce8e0] text-[#b44a22]"><i data-lucide="sparkles" class="h-5 w-5"></i></span><span><span class="block font-semibold leading-snug">AI Suite</span><span class="block text-sm leading-snug text-[#435a62]">AI tools for the LMS you already use</span></span></a>
         </div>
         <a href="/Mission" class="flex min-h-[48px] items-center gap-3 rounded-lg px-3 font-medium text-[#1b3942] hover:bg-[#fdf4f0] aria-[current]:bg-[#fdf4f0] aria-[current]:font-semibold aria-[current]:text-[#b44a22] md:col-start-1 md:row-start-2 transition-colors"><i data-lucide="target" class="h-5 w-5 flex-none text-[#b44a22]"></i>Mission & Vision</a>
@@ -342,6 +392,11 @@
                   <td class="p-4">AI drafts rubrics and helps with scoring, and the teacher reviews it</td>
                 </tr>
                 <tr class="border-t border-neutral-200 align-top">
+                  <th scope="row" class="p-4 font-semibold">Running the LMS</th>
+                  <td class="p-4">You find the right menu and fill in each screen</td>
+                  <td class="p-4">Type what you need, and the Assistant does it within your permissions</td>
+                </tr>
+                <tr class="border-t border-neutral-200 align-top">
                   <th scope="row" class="p-4 font-semibold">Managing AI</th>
                   <td class="p-4">Separate tools with separate settings</td>
                   <td class="p-4">One dashboard to turn AI on or off for each course and set usage limits by role</td>
@@ -352,6 +407,44 @@
         </div>
       </div>
     </section>
+    <!-- InstructoHub Assistant -->
+    <section class="ask" id="assistant">
+      <div class="g">
+        <div>
+          <h2>Just ask, and InstructoHub Assistant does it</h2>
+          <p>An AI assistant for administrators and teachers, built into the LMS. Ask in plain language, and it does the work for you. There are no menus to learn and no switching between screens.</p>
+          <p>It works within each person’s permissions and AI credit limit.</p>
+        </div>
+        <dl>
+          <div><dt>Courses</dt><dd>“Set up a workplace safety course with four modules.”</dd></div>
+          <div><dt>Teaching material</dt><dd>“Create a quiz and an assignment for Module 2.”<small>H5P activities and lesson plans too.</small></dd></div>
+          <div><dt>People</dt><dd>“Add these teachers to the January batch.”<small>Users, batches and roles.</small></dd></div>
+          <div><dt>Reports</dt><dd>“Show me the quiz results for Class 8.”</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- AI Connector -->
+    <section class="con" id="ai-connector">
+      <div class="g">
+        <div class="hd">
+          <h2>Run your LMS from AI assistants like Claude</h2>
+          <p style="margin-top:0">With the InstructoHub AI Connector, you connect once with your InstructoHub login. Then just ask.</p>
+        </div>
+        <div class="flow">
+          <div class="box say"><h3>You ask your AI assistant</h3><ul><li>Create a course on Class 8 Science</li><li>Add a 10-question quiz on light to Module 2</li><li>How many students completed a course today?</li></ul></div>
+          <div class="mid" aria-hidden="true"><svg viewBox="0 0 104 40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h88M84 3l10 9-10 9"/><path d="M98 30H10M20 21l-10 9 10 9" stroke="#e16b3b"/></svg></div>
+          <div class="box do"><h3>It happens in InstructoHub</h3><ul><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b3942" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>The course is set up in your LMS</li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b3942" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>The quiz is added to the right module</li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b3942" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>You get the number from your own LMS data</li></ul></div>
+        </div>
+        <div class="safe">
+          <div><h3>Your permissions</h3><p>The AI can do only what your own role allows.</p></div>
+          <div><h3>Preview first</h3><p>You see every change before it is applied.</p></div>
+          <div><h3>Logged</h3><p>Every change is recorded.</p></div>
+          <div><h3>Admin control</h3><p>Your administrator can switch it off at any time.</p></div>
+        </div>
+      </div>
+    </section>
+
     <!-- Problem/Solution Section -->
     <section class="py-20">
       <div class="container mx-auto px-4">
@@ -711,6 +804,21 @@
                 </div>
               </div>
             </div>
+            <div
+              class="faq-item bg-white border border-neutral-200 rounded-xl overflow-hidden transition-all duration-300">
+              <button class="faq-toggle w-full flex justify-between items-center p-6 text-left">
+                <span class="text-lg font-semibold text-secondary">
+                  10. Can I use InstructoHub from an AI assistant like Claude?
+                </span>
+                <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-brand transition-transform duration-300"></i>
+              </button>
+              <div
+                class="faq-content max-h-0 overflow-hidden opacity-0 px-6 bg-white text-secondary-700 text-lg transition-all duration-500 ease-in-out">
+                <div class="pb-6 pt-2 border-t border-neutral-100">
+                  Yes. With the InstructoHub AI Connector, you connect once with your InstructoHub login and then ask in plain language, for example to create a course or add a quiz. The AI works with your own role’s permissions, every change is previewed and logged, and your administrator can switch it off at any time.
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -775,10 +883,10 @@
             <span class="block text-gray-300 pt-1 font-medium">Products</span>
             <a href="/AI-First-LMS" class="block text-gray-300 hover:text-brand transition-colors pl-4">AI-First
               LMS</a>
-            <a href="/Advanced-Features" class="block text-gray-300 hover:text-brand transition-colors pl-8">Advanced
+            <a href="/White-Label-LMS" class="block text-gray-300 hover:text-brand transition-colors pl-8">White-Label
+              Branding</a>
+            <a href="/Advanced-Features" class="block text-gray-300 hover:text-brand transition-colors pl-8">All
               Features</a>
-            <a href="/White-Label-LMS" class="block text-gray-300 hover:text-brand transition-colors pl-4">White-Label
-              LMS</a>
             <a href="/AI-Suite" class="block text-gray-300 hover:text-brand transition-colors pl-4">AI
               Suite</a>
             <a href="/Mission" class="block text-gray-300 hover:text-brand transition-colors">Mission &
